@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Samahu</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --paper: #dcdcd6;
+      --card: #ecece7;
+      --ink: #12402b;
+      --soft: #4a6656;
+      --line: #c5c8bf;
+      --accent: #12402b;
+      --accent-ink: #ecece7;
+      --sale: #b3261e;
+      --dot-bg: #12402b;
+      --dot-ring: #b9c6bc;
+      --dot-on: #ecece7;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #0d1b14;
+        --card: #16291f;
+        --ink: #e4e6de;
+        --soft: #9db2a5;
+        --line: #27402f;
+        --accent: #d8dccd;
+        --accent-ink: #0d1b14;
+        --sale: #ff6b5f;
+        --dot-bg: #0a1510;
+        --dot-ring: #7f9a88;
+        --dot-on: #d8dccd;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scrollbar-width: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    #app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 16px 14px 100px;
+    }
+
+    h2 {
+      margin: 4px 0 14px;
+      font: 800 24px var(--serif);
+      letter-spacing: 0.01em;
+    }
+
+    .sub {
+      margin: 0;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .brand {
+      margin: 4px 0 18px;
+      text-align: center;
+    }
+
+    .trees {
+      display: block;
+      height: 40px;
+      margin: 0 auto 4px;
+      color: var(--ink);
+    }
+
+    .word {
+      padding-left: 0.1em;
+      font: 800 28px var(--serif);
+      letter-spacing: 0.1em;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 14px;
+      scrollbar-width: none;
+    }
+
+    .chip {
+      flex: none;
+      padding: 9px 16px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 14px;
+      transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.15s;
+    }
+
+    .chip:active {
+      transform: scale(0.94);
+    }
+
+    .chip.on {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .chip.hot {
+      border-color: var(--sale);
+      color: var(--sale);
+    }
+
+    .chip.hot.on {
+      background: var(--sale);
+      color: #ffffff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .item {
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--card);
+      transition: transform 0.2s;
+    }
+
+    .item:active {
+      transform: scale(0.97);
+    }
+
+    .pic {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 3 / 4;
+      background: var(--line) center / cover no-repeat;
+    }
+
+    .pic.ph svg {
+      width: 34%;
+      color: var(--soft);
+      opacity: 0.5;
+    }
+
+    .sale {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      z-index: 2;
+      padding: 3px 9px;
+      border-radius: 10px;
+      background: var(--sale);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .info {
+      padding: 10px 12px 12px;
+    }
+
+    .name {
+      font-weight: 600;
+    }
+
+    .price b {
+      font-size: 15px;
+    }
+
+    .price s {
+      margin-left: 4px;
+      color: var(--soft);
+      font-size: 12px;
+    }
+
+    .card {
+      margin-bottom: 12px;
+      padding: 14px;
+      border-radius: 14px;
+      background: var(--card);
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grow {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .thumb {
+      flex: none;
+      width: 56px;
+      height: 72px;
+      border-radius: 8px;
+      background: var(--line) center / cover no-repeat;
+    }
+
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty button {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 18px;
+      transition: transform 0.15s;
+    }
+
+    .qty button:active {
+      transform: scale(0.85);
+    }
+
+    label,
+    .lbl {
+      display: block;
+      margin: 12px 0 4px;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 16px;
+    }
+
+    .two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 16px;
+      font-weight: 700;
+      transition: transform 0.15s;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn.ghost {
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn.mini {
+      width: auto;
+      margin: 0;
+      padding: 10px 20px;
+    }
+
+    .link {
+      border: 0;
+      background: none;
+      color: var(--sale);
+      font-size: 14px;
+    }
+
+    .sizes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .empty {
+      padding: 48px 10px;
+      text-align: center;
+      color: var(--soft);
+    }
+
+    .empty svg {
+      display: block;
+      width: 44px;
+      margin: 0 auto 12px;
+      opacity: 0.45;
+    }
+
+    .empty .btn {
+      width: auto;
+      padding: 10px 22px;
+    }
+
+    .me {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      overflow: hidden;
+      padding: 20px 16px;
+      border-radius: 18px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .me .wm {
+      position: absolute;
+      right: -6px;
+      bottom: -14px;
+      width: 110px;
+      opacity: 0.14;
+    }
+
+    .ava {
+      display: flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      overflow: hidden;
+      border: 2px solid var(--accent-ink);
+      border-radius: 50%;
+      font: 700 26px var(--serif);
+    }
+
+    .ava img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .me .nm {
+      font: 800 20px var(--serif);
+    }
+
+    .me .sub {
+      color: var(--accent-ink);
+      opacity: 0.75;
+    }
+
+    .cr + .cr {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .sw {
+      position: relative;
+      flex: none;
+      width: 46px;
+      height: 26px;
+      border: 0;
+      border-radius: 13px;
+      background: var(--line);
+      transition: background 0.25s;
+    }
+
+    .sw::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--card);
+      transition: transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
+
+    .sw.on {
+      background: var(--accent);
+    }
+
+    .sw.on::after {
+      transform: translateX(20px);
+    }
+
+    #nav {
+      position: fixed;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: flex;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      border-top: 1px solid var(--line);
+      background: var(--card);
+    }
+
+    #nav button {
+      position: relative;
+      flex: 1;
+      padding: 15px 4px;
+      border: 0;
+      background: none;
+      color: var(--soft);
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.25s;
+    }
+
+    #nav button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 30%;
+      left: 30%;
+      height: 3px;
+      border-radius: 0 0 3px 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transition: transform 0.3s cubic-bezier(0.3, 1.3, 0.5, 1);
+    }
+
+    #nav button.on {
+      color: var(--ink);
+    }
+
+    #nav button.on::before {
+      transform: scaleX(1);
+    }
+
+    .badge {
+      display: inline-block;
+      min-width: 18px;
+      margin-left: 4px;
+      padding: 0 5px;
+      border-radius: 9px;
+      background: var(--sale);
+      color: #ffffff;
+      font-size: 11px;
+      font-style: normal;
+      line-height: 18px;
+    }
+
+    .bump {
+      animation: bump 0.45s;
+    }
+
+    #sheet {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: none;
+      align-items: flex-end;
+      background: rgba(5, 15, 10, 0.55);
+    }
+
+    #sheet.show {
+      display: flex;
+      animation: fade 0.25s both;
+    }
+
+    #sheet.out {
+      animation: fadeOut 0.22s both;
+    }
+
+    .panel {
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      margin: 0 auto;
+      overflow-y: auto;
+      padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+      border-radius: 22px 22px 0 0;
+      background: var(--card);
+      animation: slideUp 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    }
+
+    #sheet.out .panel {
+      animation: slideDown 0.22s both;
+    }
+
+    .panel .pic {
+      margin-bottom: 12px;
+      border-radius: 14px;
+      max-height: 62vh;
+    }
+
+    /* ====== RASM SLIDER ====== */
+    .gal {
+      position: relative;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: 14px;
+      background: var(--line);
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .gal-track {
+      display: flex;
+      transition: transform 0.45s cubic-bezier(0.25, 0.9, 0.3, 1);
+      will-change: transform;
+    }
+
+    .gal-slide {
+      flex: 0 0 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 62vh;
+      background: var(--line) center / cover no-repeat;
+    }
+
+    .arr {
+      position: absolute;
+      top: 50%;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      margin-top: -17px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(18, 64, 43, 0.55);
+      color: #ecece7;
+      -webkit-backdrop-filter: blur(6px);
+      backdrop-filter: blur(6px);
+      transition: transform 0.15s, background 0.25s;
+    }
+
+    .arr:active {
+      transform: scale(0.88);
+      background: rgba(18, 64, 43, 0.8);
+    }
+
+    .arr.l {
+      left: 8px;
+    }
+
+    .arr.r {
+      right: 8px;
+    }
+
+    .arr svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      z-index: 2;
+      display: block;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
+    }
+
+    .dots svg {
+      display: block;
+      overflow: hidden;
+    }
+
+    .d-bg {
+      fill: var(--dot-bg);
+    }
+
+    .d-ring {
+      fill: none;
+      stroke: var(--dot-ring);
+      stroke-width: 1.5;
+    }
+
+    .d-on {
+      fill: var(--dot-on);
+      transition: transform 0.38s cubic-bezier(0.45, 0, 0.2, 1);
+    }
+
+    /* ====== ADMIN: RASMLAR ====== */
+    .thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .th {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 84px;
+      margin: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      background: var(--line) center / cover no-repeat;
+      color: var(--soft);
+      font-size: 26px;
+    }
+
+    .th em {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      padding: 2px 0;
+      background: rgba(18, 64, 43, 0.85);
+      color: #ecece7;
+      font-size: 10px;
+      font-style: normal;
+      text-align: center;
+    }
+
+    .th .x {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 20px;
+      height: 20px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      color: #ffffff;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    .th.add {
+      border: 1.5px dashed var(--soft);
+      background: none;
+    }
+
+    .th.add input {
+      display: none;
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 90px;
+      left: 50%;
+      z-index: 9;
+      max-width: 90vw;
+      padding: 10px 18px;
+      border-radius: 20px;
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 14px;
+      opacity: 0;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.25s, transform 0.3s cubic-bezier(0.3, 1.4, 0.5, 1);
+      pointer-events: none;
+    }
+
+    #toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .anim > * {
+      animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    }
+
+    .anim > .grid {
+      animation: none;
+    }
+
+    .anim .item {
+      animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+      animation-delay: calc(var(--i, 0) * 55ms + 60ms);
+    }
+
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #12402b;
+      color: #e3e3dd;
+      transition: opacity 0.5s;
+    }
+
+    #splash.gone {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #splash .trees {
+      height: 84px;
+      margin-bottom: 14px;
+      color: #e3e3dd;
+    }
+
+    #splash .word {
+      font-size: 38px;
+      opacity: 0;
+      animation: track 0.9s 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    #splash .tr {
+      transform: scaleY(0);
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: grow 0.8s cubic-bezier(0.2, 1.3, 0.4, 1) forwards;
+      animation-delay: var(--d);
+    }
+
+    @keyframes rise {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @keyframes grow {
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    @keyframes track {
+      from {
+        opacity: 0;
+        letter-spacing: 0.4em;
+      }
+      to {
+        opacity: 1;
+        letter-spacing: 0.1em;
+      }
+    }
+
+    @keyframes bump {
+      40% {
+        transform: scale(1.6);
+      }
+    }
+
+    @keyframes fade {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeOut {
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        transform: translateY(100%);
+      }
+    }
+
+    @keyframes slideDown {
+      to {
+        transform: translateY(100%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0s !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="pine" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M0 2L13 24H7L18 44H9L21 66H3V80H-3V66H-21L-9 44H-18L-7 24H-13Z"/>
+      <!-- Suv tomchisi effekti: ikki nuqta yaqinlashganda ulanadi, uzoqlashganda uziladi -->
+      <filter id="goo" filterUnits="userSpaceOnUse" x="-30" y="-30" width="2400" height="120" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="3.6" result="b"/>
+        <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 24 -11"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div id="splash">
+    <svg class="trees" viewBox="36 0 128 82" aria-hidden="true">
+      <g transform="translate(60 22.4) scale(.72)"><use class="tr" style="--d:.3s" href="#pine"/></g>
+      <g transform="translate(140 22.4) scale(.72)"><use class="tr" style="--d:.45s" href="#pine"/></g>
+      <g transform="translate(100 0)"><use class="tr" style="--d:.05s" href="#pine"/></g>
+    </svg>
+    <div class="word">SAMAHU</div>
+  </div>
+
+  <main id="app"></main>
+  <nav id="nav"></nav>
+  <div id="sheet"></div>
+  <div id="toast"></div>
+
+  <script>
+    // ====== SOZLAMALAR (shu yerni o'zgartiring) ======
+    const ADMIN_ID = 8730231344;                        // sizning Telegram ID'ingiz (@userinfobot dan oling)
+    const ADMIN_USERNAME = "aest003"; // buyurtma shu odamga boradi (@ belgisiz)
+    const SHOP_NAME = "Samahu";
+
+    // Supabase (Project Settings > API). Bu yerga faqat ANON (public) kalit qo'yiladi.
+    const SUPABASE_URL = "https://imgswccogjwwxxestedy.supabase.co";       // masalan: https://abcdxyz.supabase.co
+    const SUPABASE_ANON_KEY = "sb_publishable_KgUhpk1Lz0o5Ogi0pt1Vbg_Jk0h5Vxy";  // anon public key (service_role EMAS!)
+
+    // index.html va /api bir joyda (Cloudflare Pages) bo'lsa bo'sh qoldiring
+    const API_BASE = "";
+
+    const MAX_IMGS = 10;       // bitta tovarga ko'pi bilan nechta rasm
+    const AUTO_MS = 3000;      // avto-slayder tezligi (3 soniya)
+
+    // Supabase ulanmagan bo'lsa shu boshlang'ich ma'lumotlar ishlaydi (faqat shu telefonda)
+    const DEFAULT_CATS = [
+      { name: "Ustki kiyim", open: true },
+      { name: "Shim", open: true },
+      { name: "Kurtka", open: true },
+      { name: "Poyabzal", open: true },
+      { name: "Aksessuar", open: false }
+    ];
+
+    const DEFAULT_PRODUCTS = [
+      { id: "p1", name: "Oversize hudi", price: 189000, discount: 15, category: "Ustki kiyim", sizes: ["M", "L", "XL", "XXL"], images: [] },
+      { id: "p2", name: "Klassik futbolka", price: 79000, discount: 0, category: "Ustki kiyim", sizes: ["S", "M", "L", "XL"], images: [] },
+      { id: "p3", name: "Kargo shim", price: 165000, discount: 0, category: "Shim", sizes: ["30", "32", "34", "36"], images: [] },
+      { id: "p4", name: "Qishki kurtka", price: 420000, discount: 25, category: "Kurtka", sizes: ["M", "L", "XL", "XXL"], images: [] },
+      { id: "p5", name: "Sport krossovka", price: 260000, discount: 0, category: "Poyabzal", sizes: ["41", "42", "43", "44"], images: [] }
+    ];
+
+    const TOP_SIZES = ["S", "M", "L", "XL", "XXL"];
+    const PANTS_SIZES = ["28", "30", "32", "34", "36", "38"];
+    const SHOE_SIZES = ["39", "40", "41", "42", "43", "44", "45"];
+
+    // ====== YORDAMCHILAR ======
+    const $ = id => document.getElementById(id);
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const tgUser = tg && tg.initDataUnsafe && tg.initDataUnsafe.user;
+    const isAdmin = Boolean(tgUser) && ADMIN_ID !== 0 && tgUser.id === ADMIN_ID;
+    const REMOTE = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY);
+
+    const load = (key, fallback) => {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    };
+
+    const save = (key, value) => {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    };
+
+    const esc = text => {
+      const d = document.createElement("div");
+      d.textContent = String(text == null ? "" : text);
+      return d.innerHTML.replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    };
+
+    const safeUrl = u => esc(String(u).replace(/['"()\s]/g, c => "%" + c.charCodeAt(0).toString(16)));
+    const money = n => Number(n).toLocaleString("ru-RU") + " so'm";
+    const fp = p => Math.round((p.price * (1 - (p.discount || 0) / 100)) / 1000) * 1000;
+    const value = id => $(id).value.trim();
+
+    // Telefon: faqat O'zbekiston (+998 XX XXX XX XX), 0 bilan boshlanmaydi, 9 ta raqam
+    const formatPhone = raw => {
+      let d = raw.replace(/\D/g, "");
+
+      if ((raw.trim().startsWith("+") || d.length >= 12) && d.startsWith("998")) {
+        d = d.slice(3);
+      }
+      if (d.startsWith("998") && d.length >= 12) {
+        d = d.slice(3);
+      }
+
+      d = d.replace(/^0+/, "").slice(0, 9);
+
+      const parts = [d.slice(0, 2), d.slice(2, 5), d.slice(5, 7), d.slice(7, 9)];
+      return "+998 " + parts.filter(Boolean).join(" ");
+    };
+
+    const phoneOk = p => /^\+998 \d{2} \d{3} \d{2} \d{2}$/.test(p || "");
+    const findProduct = id => state.products.find(p => p.id === id);
+
+    const toast = text => {
+      const el = $("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toast.t);
+      toast.t = setTimeout(() => el.classList.remove("show"), 2200);
+    };
+
+    // Rasm manzili: Telegram file_id bo'lsa proxy orqali, https havola bo'lsa o'zi
+    const imgSrc = id => (/^https?:/.test(id) ? id : `${API_BASE}/api/image?id=${encodeURIComponent(id)}`);
+    const cover = p => (p.images && p.images[0]) || "";
+
+    // ====== HOLAT ======
+    const state = {
+      tab: "catalog",
+      category: "Hammasi",
+      animate: true,
+      bump: false,
+      loading: REMOTE,
+      failed: false,
+      cats: load("samahu3_cats", REMOTE ? [] : DEFAULT_CATS),
+      products: load("samahu3_products", REMOTE ? [] : DEFAULT_PRODUCTS),
+      cart: load("samahu2_cart", []),
+      profile: load("samahu2_profile", {}),
+      orders: load("samahu2_orders", []),
+      newImgs: [],
+      openId: null,
+      size: null
+    };
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const cache = () => {
+      save("samahu3_cats", state.cats);
+      save("samahu3_products", state.products);
+    };
+
+    const openCats = () => state.cats.filter(c => c.open).map(c => c.name);
+    const visible = () => state.products.filter(p => openCats().includes(p.category));
+
+    const cartTotal = () => state.cart.reduce((sum, c) => {
+      const p = findProduct(c.id);
+      return sum + (p ? fp(p) * c.qty : 0);
+    }, 0);
+
+    // ====== SUPABASE: O'QISH (hamma uchun) ======
+    const sbGet = path => {
+      const headers = { apikey: SUPABASE_ANON_KEY };
+      if (SUPABASE_ANON_KEY.startsWith("eyJ")) {
+        headers.Authorization = "Bearer " + SUPABASE_ANON_KEY;
+      }
+      return fetch(`${SUPABASE_URL.replace(/\/+$/, "")}/rest/v1/${path}`, { headers }).then(r => {
+        if (!r.ok) {
+          throw new Error("sb " + r.status);
+        }
+        return r.json();
+      });
+    };
+
+    const loadRemote = async () => {
+      if (!REMOTE) {
+        return;
+      }
+      state.loading = !state.products.length;
+      state.failed = false;
+      try {
+        const [cats, prods] = await Promise.all([
+          sbGet("categories?select=*&order=sort.asc,name.asc"),
+          sbGet("products?select=*&order=created_at.asc")
+        ]);
+        state.cats = cats.map(c => ({ name: c.name, open: c.is_open }));
+        state.products = prods.map(p => ({
+          id: p.id,
+          name: p.name,
+          price: p.price,
+          discount: p.discount || 0,
+          category: p.category,
+          sizes: p.sizes || [],
+          images: p.images || []
+        }));
+        cache();
+      } catch (e) {
+        state.failed = !state.products.length;
+      }
+      state.loading = false;
+      if (state.tab !== "admin") {
+        render();
+      }
+    };
+
+    // ====== SUPABASE: YOZISH (faqat admin, /api/admin orqali) ======
+    const initData = () => (tg && tg.initData) || "";
+
+    const adminCall = async (action, data) => {
+      if (!REMOTE) {
+        return;
+      }
+      try {
+        const r = await fetch(`${API_BASE}/api/admin`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData() },
+          body: JSON.stringify(Object.assign({ action: action }, data))
+        });
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          throw new Error(j.error || "xato " + r.status);
+        }
+      } catch (e) {
+        toast("Saqlanmadi: " + e.message);
+        loadRemote();
+      }
+    };
+
+    const saveProductRemote = p => adminCall("saveProduct", { product: p });
+
+    // ====== RASMNI SIQISH VA YUKLASH ======
+    const compress = async (file, max, quality) => {
+      let src;
+      try {
+        src = await createImageBitmap(file, { imageOrientation: "from-image" });
+      } catch (e) {
+        src = await new Promise((ok, no) => {
+          const im = new Image();
+          im.onload = () => ok(im);
+          im.onerror = no;
+          im.src = URL.createObjectURL(file);
+        });
+      }
+
+      const w0 = src.width || src.naturalWidth;
+      const h0 = src.height || src.naturalHeight;
+      const k = Math.min(1, max / Math.max(w0, h0));
+      const c = document.createElement("canvas");
+      c.width = Math.round(w0 * k);
+      c.height = Math.round(h0 * k);
+
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, c.width, c.height);
+      ctx.drawImage(src, 0, 0, c.width, c.height);
+      if (src.close) {
+        src.close();
+      }
+
+      const blob = await new Promise(r => c.toBlob(r, "image/jpeg", quality));
+      if (!blob) {
+        throw new Error("rasm o'qilmadi");
+      }
+      return blob;
+    };
+
+    const uploadBlob = async blob => {
+      const r = await fetch(`${API_BASE}/api/upload`, {
+        method: "POST",
+        headers: { "Content-Type": "application/octet-stream", "X-Telegram-Init-Data": initData() },
+        body: blob
+      });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.file_id) {
+        throw new Error(j.error || "xato " + r.status);
+      }
+      return j.file_id;
+    };
+
+    // ====== BO'LAKLAR ======
+    const TREE = '<svg viewBox="-24 0 48 82" aria-hidden="true"><use href="#pine"/></svg>';
+
+    const LOGO = `
+      <svg class="trees" viewBox="36 0 128 82" aria-hidden="true">
+        <g transform="translate(60 22.4) scale(.72)"><use href="#pine"/></g>
+        <g transform="translate(140 22.4) scale(.72)"><use href="#pine"/></g>
+        <g transform="translate(100 0)"><use href="#pine"/></g>
+      </svg>`;
+
+    const bgOf = src => (src ? `style="background-image:url('${safeUrl(imgSrc(src))}')"` : "");
+    const bg = p => bgOf(cover(p));
+
+    const picHTML = p => `
+      <div class="pic${cover(p) ? "" : " ph"}" ${bg(p)}>
+        ${cover(p) ? "" : TREE}
+        ${p.discount > 0 ? `<span class="sale">-${p.discount}%</span>` : ""}
+      </div>`;
+
+    const priceHTML = p => (p.discount > 0
+      ? `<div class="price"><b>${money(fp(p))}</b><s>${money(p.price)}</s></div>`
+      : `<div class="price"><b>${money(p.price)}</b></div>`);
+
+    // ====== GALEREYA (cheksiz slider) ======
+    // Tuzilishi: [oxirgi klon] [1] [2] ... [n] [birinchi klon]
+    // n dan keyin klonga suriladi, so'ng animatsiyasiz 1 ga sakraydi: ko'zga bilinmaydi.
+    const DOT_STEP = 23;
+    const DOT_X0 = 16;
+    const gal = { n: 0, pos: 1, drag: null, auto: null, norm: null };
+
+    const CHEV_L = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const CHEV_R = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+    const dotsHTML = n => {
+      const w = DOT_X0 * 2 + DOT_STEP * (n - 1);
+      let rings = "";
+      let hits = "";
+      for (let i = 0; i < n; i++) {
+        const x = DOT_X0 + DOT_STEP * i;
+        rings += `<circle class="d-ring" cx="${x}" cy="13" r="5"/>`;
+        hits += `<circle cx="${x}" cy="13" r="11.5" fill="transparent" data-act="dot" data-v="${i}"/>`;
+      }
+      return `
+        <div class="dots">
+          <svg width="${w}" height="26" viewBox="0 0 ${w} 26">
+            <rect class="d-bg" width="${w}" height="26" rx="13"/>
+            ${rings}
+            <g filter="url(#goo)">
+              <circle id="dTail" class="d-on" cx="${DOT_X0}" cy="13" r="6.6" style="transform:translateX(0px)"/>
+              <circle id="dHead" class="d-on" cx="${DOT_X0}" cy="13" r="6.6" style="transform:translateX(0px)"/>
+            </g>
+            ${hits}
+          </svg>
+        </div>`;
+    };
+
+    const galleryHTML = p => {
+      const imgs = p.images || [];
+      const n = imgs.length;
+
+      if (n === 0) {
+        return picHTML(p);
+      }
+
+      const slide = src => `<div class="gal-slide" ${bgOf(src)}></div>`;
+      const sale = p.discount > 0 ? `<span class="sale">-${p.discount}%</span>` : "";
+
+      if (n === 1) {
+        return `<div class="gal"><div class="gal-track">${slide(imgs[0])}</div>${sale}</div>`;
+      }
+
+      const slides = [imgs[n - 1]].concat(imgs, [imgs[0]]).map(slide).join("");
+      return `
+        <div class="gal" id="gal">
+          <div class="gal-track" id="galTrack" style="transform:translate3d(-100%,0,0)">${slides}</div>
+          ${sale}
+          <button class="arr l" data-act="prev" aria-label="Oldingi">${CHEV_L}</button>
+          <button class="arr r" data-act="next" aria-label="Keyingi">${CHEV_R}</button>
+          ${dotsHTML(n)}
+        </div>`;
+    };
+
+    const curIdx = () => ((gal.pos - 1) % gal.n + gal.n) % gal.n;
+
+    const setX = (dx) => {
+      const t = $("galTrack");
+      if (t) {
+        t.style.transform = `translate3d(calc(${-gal.pos * 100}% + ${dx || 0}px),0,0)`;
+      }
+    };
+
+    // Klonda turgan bo'lsa, animatsiyasiz haqiqiy slaydga sakraydi
+    const normalize = () => {
+      const t = $("galTrack");
+      if (!t) {
+        return;
+      }
+      if (gal.pos === 0) {
+        gal.pos = gal.n;
+      } else if (gal.pos === gal.n + 1) {
+        gal.pos = 1;
+      } else {
+        return;
+      }
+      t.style.transition = "none";
+      setX(0);
+      void t.offsetWidth;
+      t.style.transition = "";
+    };
+
+    // Suv tomchisi: bosh (head) oldinga otiladi, dum (tail) biroz kechikib ergashadi.
+    // Orasi goo filtri bilan ulanadi va uzoqlashganda uziladi.
+    const moveDots = i => {
+      const head = $("dHead");
+      const tail = $("dTail");
+      if (!head || !tail) {
+        return;
+      }
+      const x = `translateX(${DOT_STEP * i}px)`;
+      head.style.transitionDelay = "0s";
+      tail.style.transitionDelay = "0.11s";
+      head.style.transform = x;
+      tail.style.transform = x;
+    };
+
+    const step = dir => {
+      if (gal.n < 2 || !$("galTrack")) {
+        return;
+      }
+      normalize();
+      gal.pos += dir;
+      $("galTrack").style.transition = "";
+      setX(0);
+      moveDots(curIdx());
+      clearTimeout(gal.norm);
+      gal.norm = setTimeout(normalize, 500);
+    };
+
+    const goTo = i => {
+      if (gal.n < 2 || !$("galTrack")) {
+        return;
+      }
+      normalize();
+      gal.pos = i + 1;
+      $("galTrack").style.transition = "";
+      setX(0);
+      moveDots(i);
+    };
+
+    const stopAuto = () => {
+      clearTimeout(gal.auto);
+      gal.auto = null;
+    };
+
+    const startAuto = () => {
+      stopAuto();
+      if (gal.n < 2 || !$("galTrack")) {
+        return;
+      }
+      gal.auto = setTimeout(() => {
+        if (!document.hidden && !gal.drag) {
+          step(1);
+        }
+        startAuto();
+      }, AUTO_MS);
+    };
+
+    const initGal = p => {
+      stopAuto();
+      clearTimeout(gal.norm);
+      gal.drag = null;
+      gal.n = (p.images || []).length;
+      gal.pos = 1;
+      if (gal.n >= 2) {
+        startAuto();
+      }
+    };
+
+    // Barmoq (yoki sichqoncha) bilan surish
+    document.addEventListener("pointerdown", e => {
+      const g = e.target.closest && e.target.closest("#gal");
+      if (!g || gal.n < 2 || e.target.closest(".arr") || e.target.closest(".dots")) {
+        return;
+      }
+      normalize();
+      stopAuto();
+      gal.drag = { x: e.clientX, t: Date.now(), dx: 0, id: e.pointerId, w: g.offsetWidth };
+      $("galTrack").style.transition = "none";
+      try {
+        g.setPointerCapture(e.pointerId);
+      } catch (err) {}
+    });
+
+    document.addEventListener("pointermove", e => {
+      const d = gal.drag;
+      if (!d || e.pointerId !== d.id) {
+        return;
+      }
+      d.dx = e.clientX - d.x;
+      setX(d.dx);
+    });
+
+    const endDrag = e => {
+      const d = gal.drag;
+      if (!d || e.pointerId !== d.id) {
+        return;
+      }
+      gal.drag = null;
+      const t = $("galTrack");
+      if (!t) {
+        return;
+      }
+      t.style.transition = "";
+      const v = d.dx / Math.max(1, Date.now() - d.t);
+      const far = Math.abs(d.dx) > d.w * 0.18;
+      const flick = Math.abs(v) > 0.45 && Math.abs(d.dx) > 24;
+      if (far || flick) {
+        step(d.dx < 0 ? 1 : -1);
+      } else {
+        setX(0);
+      }
+      startAuto();
+    };
+
+    document.addEventListener("pointerup", endDrag);
+    document.addEventListener("pointercancel", endDrag);
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && $("galTrack")) {
+        normalize();
+        startAuto();
+      }
+    });
+
+    // ====== KO'RINISHLAR ======
+    const catalogView = () => {
+      const all = visible();
+      const hasSale = all.some(p => p.discount > 0);
+      const names = ["Hammasi"].concat(hasSale ? ["Chegirma"] : [], openCats());
+
+      if (!names.includes(state.category)) {
+        state.category = "Hammasi";
+      }
+
+      const chips = names.map(c => {
+        const on = c === state.category ? " on" : "";
+        const hot = c === "Chegirma" ? " hot" : "";
+        return `<button class="chip${on}${hot}" data-act="cat" data-v="${esc(c)}">${esc(c)}</button>`;
+      }).join("");
+
+      const list = all.filter(p => {
+        if (state.category === "Hammasi") {
+          return true;
+        }
+        if (state.category === "Chegirma") {
+          return p.discount > 0;
+        }
+        return p.category === state.category;
+      });
+
+      const cards = list.map((p, i) => `
+        <div class="item" style="--i:${i}" data-act="open" data-v="${esc(p.id)}">
+          ${picHTML(p)}
+          <div class="info">
+            <div class="name">${esc(p.name)}</div>
+            ${priceHTML(p)}
+          </div>
+        </div>`).join("");
+
+      let body;
+      if (cards) {
+        body = `<div class="grid">${cards}</div>`;
+      } else if (state.loading) {
+        body = `<div class="empty">${TREE}Yuklanmoqda...</div>`;
+      } else if (state.failed) {
+        body = `<div class="empty">Ulanib bo'lmadi.<br><br><button class="btn" data-act="retry">Qayta urinish</button></div>`;
+      } else {
+        body = `<div class="empty">Bu bo'limda hozircha tovar yo'q</div>`;
+      }
+
+      return `
+        <header class="brand">
+          ${LOGO}
+          <div class="word">SAMAHU</div>
+        </header>
+        <div class="chips">${chips}</div>
+        ${body}`;
+    };
+
+    const cartView = () => {
+      if (!state.cart.length) {
+        return `<h2>Korzinka</h2><div class="empty">${TREE}Korzinka bo'sh. Katalogdan tovar tanlang.</div>`;
+      }
+
+      const rows = state.cart.map((c, i) => {
+        const p = findProduct(c.id);
+        if (!p) {
+          return "";
+        }
+        return `
+          <div class="card row">
+            <div class="thumb" ${bg(p)}></div>
+            <div class="grow">
+              <div class="name">${esc(p.name)}</div>
+              <p class="sub">Razmer: ${esc(c.size)}</p>
+              <div class="price"><b>${money(fp(p) * c.qty)}</b></div>
+            </div>
+            <div class="qty">
+              <button data-act="dec" data-v="${i}">−</button>
+              <span>${c.qty}</span>
+              <button data-act="inc" data-v="${i}">+</button>
+            </div>
+          </div>`;
+      }).join("");
+
+      return `
+        <h2>Korzinka</h2>
+        ${rows}
+        <div class="card row"><b>Jami</b><b>${money(cartTotal())}</b></div>
+        <button class="btn" data-act="order">Buyurtma berish</button>
+        <p class="sub" style="margin-top:10px">Buyurtma sotuvchiga Telegram orqali yuboriladi, to'lovni u bilan kelishasiz.</p>`;
+    };
+
+    const sizeGroup = (label, key, options) => `
+      <div class="card">
+        <div class="lbl" style="margin-top:0">${label}</div>
+        <div class="sizes">
+          ${options.map(o => `<button class="chip${state.profile[key] === o ? " on" : ""}" data-act="mysize" data-v="${key}:${o}">${o}</button>`).join("")}
+        </div>
+      </div>`;
+
+    const profileView = () => {
+      const pr = state.profile;
+      const name = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") : "Mijoz";
+      const ava = tgUser && tgUser.photo_url
+        ? `<img src="${esc(tgUser.photo_url)}" alt="">`
+        : esc(name.charAt(0).toUpperCase());
+
+      const orders = state.orders.length
+        ? state.orders.map(o => `
+            <div class="row cr">
+              <div class="grow"><b>${esc(o.d)}</b><p class="sub">${o.n} ta tovar</p></div>
+              <b>${money(o.total)}</b>
+            </div>`).join("")
+        : `<p class="sub">Hozircha buyurtma yo'q</p>`;
+
+      return `
+        <div class="me">
+          <div class="ava">${ava}</div>
+          <div>
+            <div class="nm">${esc(name)}</div>
+            <p class="sub">${tgUser && tgUser.username ? "@" + esc(tgUser.username) : "Samahu mijozi"}</p>
+          </div>
+          <svg class="wm" viewBox="-24 0 48 82" aria-hidden="true"><use href="#pine"/></svg>
+        </div>
+
+        <h2 style="margin-top:22px">Razmerlarim</h2>
+        <p class="sub" style="margin-bottom:10px">Bir marta tanlang, tovar ochilganda mos razmer o'zi belgilanadi.</p>
+        ${sizeGroup("Kiyim", "top", TOP_SIZES)}
+        ${sizeGroup("Shim", "pants", PANTS_SIZES)}
+        ${sizeGroup("Poyabzal", "shoes", SHOE_SIZES)}
+
+        <h2 style="margin-top:22px">Aloqa</h2>
+        <div class="card">
+          <div class="lbl" style="margin-top:0">Telefon raqam</div>
+          <input id="f_phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="+998 90 000 00 00" value="${phoneOk(pr.phone) ? esc(pr.phone) : ""}">
+          <button class="btn" data-act="savePhone">Saqlash</button>
+        </div>
+
+        <h2 style="margin-top:22px">Buyurtmalarim</h2>
+        <div class="card">${orders}</div>`;
+    };
+
+    // Admin: rasm kataklari ("new" = yangi tovar, aks holda tovar id'si)
+    const imgList = scope => (scope === "new" ? state.newImgs : (findProduct(scope) || {}).images || []);
+
+    const thumbsInner = scope => {
+      const list = imgList(scope);
+      const items = list.map((id, i) => `
+        <div class="th" ${bgOf(id)} data-act="cover" data-v="${esc(scope)}:${i}">
+          ${i === 0 ? "<em>asosiy</em>" : ""}
+          <button class="x" data-act="rmImg" data-v="${esc(scope)}:${i}">×</button>
+        </div>`).join("");
+
+      const add = list.length < MAX_IMGS
+        ? `<label class="th add">+<input type="file" accept="image/*" multiple data-scope="${esc(scope)}"></label>`
+        : "";
+
+      return items + add;
+    };
+
+    const refreshThumbs = scope => {
+      const el = $("th_" + scope);
+      if (el) {
+        el.innerHTML = thumbsInner(scope);
+      }
+    };
+
+    const imagesBlock = scope => `
+      <div class="lbl">Rasmlar (bosib asosiy qiling, × bilan o'chiring)</div>
+      <div class="thumbs" id="th_${esc(scope)}">${thumbsInner(scope)}</div>
+      <p class="sub" id="st_${esc(scope)}" style="margin-top:6px"></p>`;
+
+    const adminView = () => {
+      const catRows = state.cats.map(c => `
+        <div class="row cr">
+          <b class="grow">${esc(c.name)}</b>
+          <span class="sub">${c.open ? "Ochiq" : "Yopiq"}</span>
+          <button class="sw${c.open ? " on" : ""}" data-act="togCat" data-v="${esc(c.name)}"></button>
+          <button class="link" data-act="delCat" data-v="${esc(c.name)}">O'chirish</button>
+        </div>`).join("");
+
+      const options = state.cats.map(c => `<option>${esc(c.name)}</option>`).join("");
+
+      const prodRows = state.products.map(p => `
+        <div class="card">
+          <div class="name">${esc(p.name)}</div>
+          <p class="sub">${esc(p.category)}</p>
+          <div class="two">
+            <div><label>Narx</label><input id="pr_${esc(p.id)}" type="number" inputmode="numeric" value="${p.price}"></div>
+            <div><label>Chegirma %</label><input id="dc_${esc(p.id)}" type="number" inputmode="numeric" value="${p.discount || 0}"></div>
+          </div>
+          ${imagesBlock(p.id)}
+          <div class="row" style="margin-top:14px">
+            <button class="btn mini" data-act="saveProd" data-v="${esc(p.id)}">Saqlash</button>
+            <button class="link" data-act="del" data-v="${esc(p.id)}">O'chirish</button>
+          </div>
+        </div>`).join("");
+
+      return `
+        <h2>Admin panel</h2>
+
+        <p class="lbl" style="margin-top:0">Bo'limlar (yopilsa mijozga ko'rinmaydi)</p>
+        <div class="card">
+          ${catRows}
+          <div class="row" style="margin-top:14px">
+            <input id="c_name" placeholder="Yangi bo'lim nomi">
+            <button class="btn mini" data-act="addCat">Qo'shish</button>
+          </div>
+        </div>
+
+        <p class="lbl">Yangi tovar</p>
+        <div class="card">
+          <label style="margin-top:0">Nomi</label>
+          <input id="a_name">
+          <label>Bo'lim</label>
+          <select id="a_cat">${options}</select>
+          <div class="two">
+            <div><label>Narxi (so'm)</label><input id="a_price" type="number" inputmode="numeric"></div>
+            <div><label>Chegirma %</label><input id="a_disc" type="number" inputmode="numeric" placeholder="0"></div>
+          </div>
+          <label>Razmerlar (vergul bilan: S, M, L)</label>
+          <input id="a_sizes">
+          ${imagesBlock("new")}
+          <button class="btn" data-act="addProduct">Tovar qo'shish</button>
+        </div>
+
+        <p class="lbl">Tovarlar</p>
+        ${prodRows}`;
+    };
+
+    const sheetView = () => {
+      const p = findProduct(state.openId);
+      if (!p) {
+        return "";
+      }
+
+      const sizes = p.sizes.map(s => `
+        <button class="chip${s === state.size ? " on" : ""}" data-act="size" data-v="${esc(s)}">${esc(s)}</button>`).join("");
+
+      return `
+        <div class="panel">
+          ${galleryHTML(p)}
+          <h2 style="margin-bottom:6px">${esc(p.name)}</h2>
+          ${priceHTML(p)}
+          <p class="sub" style="margin-top:12px">Razmerni tanlang</p>
+          <div class="sizes">${sizes}</div>
+          <button class="btn" data-act="add">Korzinkaga qo'shish</button>
+          <button class="btn ghost" data-act="close">Yopish</button>
+        </div>`;
+    };
+
+    const views = {
+      catalog: catalogView,
+      cart: cartView,
+      profile: profileView,
+      admin: adminView
+    };
+
+    const render = () => {
+      const app = $("app");
+      app.className = state.animate ? "anim" : "";
+      state.animate = false;
+      app.innerHTML = views[state.tab]();
+
+      const count = state.cart.reduce((n, c) => n + c.qty, 0);
+      const badge = count ? `<i class="badge${state.bump ? " bump" : ""}">${count}</i>` : "";
+      state.bump = false;
+
+      const tabs = [
+        ["catalog", "Katalog"],
+        ["cart", "Korzinka" + badge],
+        ["profile", "Profil"]
+      ];
+      if (isAdmin) {
+        tabs.push(["admin", "Admin"]);
+      }
+
+      $("nav").innerHTML = tabs.map(t => {
+        const on = t[0] === state.tab ? ' class="on"' : "";
+        return `<button${on} data-act="tab" data-v="${t[0]}">${t[1]}</button>`;
+      }).join("");
+    };
+
+    // ====== BUYURTMA ======
+    const sendOrder = () => {
+      const phone = state.profile.phone;
+      if (!phoneOk(phone)) {
+        toast("Avval profilda telefon raqamni to'g'ri kiriting");
+        state.tab = "profile";
+        state.animate = true;
+        render();
+        return;
+      }
+
+      const items = state.cart.filter(c => findProduct(c.id));
+      if (!items.length) {
+        toast("Korzinkadagi tovarlar endi sotuvda yo'q");
+        return;
+      }
+
+      const name = tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") : "Mijoz";
+      const lines = items.map((c, i) => {
+        const p = findProduct(c.id);
+        return `${i + 1}) ${p.name}, razmer ${c.size} × ${c.qty} = ${money(fp(p) * c.qty)}`;
+      });
+
+      const text =
+        `Yangi buyurtma (${SHOP_NAME})\n` +
+        `Mijoz: ${name}${tgUser && tgUser.username ? " (@" + tgUser.username + ")" : ""}\n` +
+        `Telefon: ${phone}\n\n` +
+        `${lines.join("\n")}\n\n` +
+        `Jami: ${money(cartTotal())}`;
+
+      const url = `https://t.me/${ADMIN_USERNAME}?text=${encodeURIComponent(text)}`;
+
+      if (tg && tg.openTelegramLink) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, "_blank");
+      }
+
+      state.orders.unshift({
+        d: new Date().toLocaleDateString("ru-RU"),
+        total: cartTotal(),
+        n: items.reduce((n, c) => n + c.qty, 0)
+      });
+      state.orders = state.orders.slice(0, 20);
+      state.cart = [];
+      save("samahu2_orders", state.orders);
+      save("samahu2_cart", state.cart);
+      render();
+    };
+
+    // ====== ADMIN: RASM YUKLASH ======
+    const onFiles = async (scope, fileList) => {
+      const files = Array.from(fileList || []);
+      if (!files.length || !isAdmin) {
+        return;
+      }
+
+      const list = imgList(scope);
+      let added = 0;
+
+      for (let i = 0; i < files.length; i++) {
+        if (list.length >= MAX_IMGS) {
+          toast("Ko'pi bilan " + MAX_IMGS + " ta rasm");
+          break;
+        }
+        const st = $("st_" + scope);
+        if (st) {
+          st.textContent = `Yuklanmoqda ${i + 1}/${files.length}...`;
+        }
+        try {
+          const blob = await compress(files[i], 1000, 0.82);
+          list.push(await uploadBlob(blob));
+          added += 1;
+          refreshThumbs(scope);
+        } catch (e) {
+          toast("Rasm yuklanmadi: " + e.message);
+        }
+      }
+
+      const st = $("st_" + scope);
+      if (st) {
+        st.textContent = "";
+      }
+      if (added && scope !== "new") {
+        const p = findProduct(scope);
+        cache();
+        saveProductRemote(p);
+        toast("Rasm saqlandi");
+      }
+    };
+
+    // ====== HARAKATLAR ======
+    const actions = {
+      tab: v => {
+        state.tab = v;
+        state.animate = true;
+        window.scrollTo(0, 0);
+        render();
+      },
+      cat: v => {
+        state.category = v;
+        state.animate = true;
+        render();
+      },
+      retry: () => {
+        state.loading = true;
+        state.failed = false;
+        render();
+        loadRemote();
+      },
+      open: v => {
+        const p = findProduct(v);
+        if (!p) {
+          return;
+        }
+        const mine = [state.profile.top, state.profile.pants, state.profile.shoes];
+        state.openId = v;
+        state.size = p.sizes.find(s => mine.includes(s)) || null;
+        $("sheet").innerHTML = sheetView();
+        $("sheet").className = "show";
+        initGal(p);
+      },
+      close: () => {
+        const sheet = $("sheet");
+        if (!sheet.classList.contains("show")) {
+          return;
+        }
+        stopAuto();
+        gal.n = 0;
+        gal.drag = null;
+        sheet.className = "show out";
+        setTimeout(() => {
+          sheet.className = "";
+          sheet.innerHTML = "";
+          state.openId = null;
+        }, 220);
+      },
+      prev: () => {
+        step(-1);
+        startAuto();
+      },
+      next: () => {
+        step(1);
+        startAuto();
+      },
+      dot: v => {
+        goTo(Number(v));
+        startAuto();
+      },
+      size: v => {
+        state.size = v;
+        document.querySelectorAll('[data-act="size"]').forEach(b => {
+          b.classList.toggle("on", b.dataset.v === v);
+        });
+      },
+      add: () => {
+        if (!state.size) {
+          toast("Razmerni tanlang");
+          return;
+        }
+        const found = state.cart.find(c => c.id === state.openId && c.size === state.size);
+        if (found) {
+          found.qty += 1;
+        } else {
+          state.cart.push({ id: state.openId, size: state.size, qty: 1 });
+        }
+        save("samahu2_cart", state.cart);
+        state.bump = true;
+        actions.close();
+        toast("Korzinkaga qo'shildi");
+        render();
+      },
+      inc: v => {
+        state.cart[Number(v)].qty += 1;
+        save("samahu2_cart", state.cart);
+        render();
+      },
+      dec: v => {
+        const item = state.cart[Number(v)];
+        item.qty -= 1;
+        if (item.qty <= 0) {
+          state.cart.splice(Number(v), 1);
+        }
+        save("samahu2_cart", state.cart);
+        render();
+      },
+      order: sendOrder,
+      mysize: v => {
+        const [key, val] = v.split(":");
+        state.profile[key] = state.profile[key] === val ? "" : val;
+        save("samahu2_profile", state.profile);
+        document.querySelectorAll(`[data-v^="${key}:"]`).forEach(b => {
+          b.classList.toggle("on", b.dataset.v === `${key}:${state.profile[key]}`);
+        });
+      },
+      savePhone: () => {
+        const phone = formatPhone(value("f_phone"));
+        if (!phoneOk(phone)) {
+          toast("Raqam to'liq emas: +998 dan keyin 9 ta raqam kerak");
+          return;
+        }
+        state.profile.phone = phone;
+        save("samahu2_profile", state.profile);
+        toast("Saqlandi");
+      },
+      togCat: v => {
+        const cat = state.cats.find(c => c.name === v);
+        cat.open = !cat.open;
+        cache();
+        render();
+        adminCall("saveCategory", { name: cat.name, open: cat.open, sort: state.cats.indexOf(cat) });
+      },
+      addCat: () => {
+        const name = value("c_name");
+        if (!name || state.cats.some(c => c.name === name)) {
+          toast("Boshqa nom kiriting");
+          return;
+        }
+        state.cats.push({ name: name, open: true });
+        cache();
+        render();
+        adminCall("saveCategory", { name: name, open: true, sort: state.cats.length - 1 });
+      },
+      delCat: v => {
+        if (state.products.some(p => p.category === v)) {
+          toast("Bu bo'limda tovar bor. Uni yoping yoki tovarlarni o'chiring");
+          return;
+        }
+        state.cats = state.cats.filter(c => c.name !== v);
+        cache();
+        render();
+        adminCall("deleteCategory", { name: v });
+      },
+      addProduct: () => {
+        const name = value("a_name");
+        const price = Number(value("a_price"));
+        const discount = Math.min(90, Math.max(0, Number(value("a_disc")) || 0));
+        const sizes = value("a_sizes").split(",").map(s => s.trim()).filter(Boolean);
+
+        if (!name || !price || !sizes.length || !state.cats.length) {
+          toast("Nomi, narxi va razmerlarni kiriting");
+          return;
+        }
+
+        const p = {
+          id: "p" + Date.now(),
+          name: name,
+          price: price,
+          discount: discount,
+          category: value("a_cat"),
+          sizes: sizes,
+          images: state.newImgs.slice()
+        };
+
+        state.products.push(p);
+        state.newImgs = [];
+        cache();
+        toast("Tovar qo'shildi");
+        render();
+        saveProductRemote(p);
+      },
+      saveProd: v => {
+        const p = findProduct(v);
+        const price = Number(value("pr_" + v));
+        if (!p || !price) {
+          toast("Narxni to'g'ri kiriting");
+          return;
+        }
+        p.price = price;
+        p.discount = Math.min(90, Math.max(0, Number(value("dc_" + v)) || 0));
+        cache();
+        toast("Saqlandi");
+        saveProductRemote(p);
+      },
+      del: v => {
+        state.products = state.products.filter(p => p.id !== v);
+        cache();
+        render();
+        adminCall("deleteProduct", { id: v });
+      },
+      cover: v => {
+        const [scope, idx] = v.split(":");
+        const list = imgList(scope);
+        const i = Number(idx);
+        if (i > 0 && list[i]) {
+          list.unshift(list.splice(i, 1)[0]);
+          refreshThumbs(scope);
+          if (scope !== "new") {
+            cache();
+            saveProductRemote(findProduct(scope));
+          }
+        }
+      },
+      rmImg: v => {
+        const [scope, idx] = v.split(":");
+        const list = imgList(scope);
+        list.splice(Number(idx), 1);
+        refreshThumbs(scope);
+        if (scope !== "new") {
+          cache();
+          saveProductRemote(findProduct(scope));
+        }
+      }
+    };
+
+    document.addEventListener("click", e => {
+      if (e.target.id === "sheet") {
+        actions.close();
+        return;
+      }
+      const el = e.target.closest("[data-act]");
+      if (!el || !actions[el.dataset.act]) {
+        return;
+      }
+      if (tg && tg.HapticFeedback) {
+        tg.HapticFeedback.selectionChanged();
+      }
+      actions[el.dataset.act](el.dataset.v);
+    });
+
+    document.addEventListener("change", e => {
+      const t = e.target;
+      if (t && t.matches && t.matches('input[type="file"][data-scope]')) {
+        onFiles(t.dataset.scope, t.files);
+      }
+    });
+
+    document.addEventListener("input", e => {
+      if (e.target.id === "f_phone") {
+        e.target.value = formatPhone(e.target.value);
+      }
+    });
+
+    document.addEventListener("focusin", e => {
+      if (e.target.id === "f_phone" && !e.target.value) {
+        e.target.value = "+998 ";
+      }
+    });
+
+    document.addEventListener("focusout", e => {
+      if (e.target.id === "f_phone" && formatPhone(e.target.value) === "+998 ") {
+        e.target.value = "";
+      }
+    });
+
+    // ====== BOSHLASH ======
+    const hideSplash = () => {
+      $("splash").classList.add("gone");
+      setTimeout(() => $("splash").remove(), 600);
+    };
+
+    $("splash").addEventListener("click", hideSplash);
+    setTimeout(hideSplash, 2300);
+
+    render();
+    loadRemote();
+  </script>
+</body>
+</html>

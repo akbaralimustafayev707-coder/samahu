@@ -1,26 +1,59 @@
 // POST /api/order  (JSON, header: X-Telegram-Init-Data)
-// Mijoz buyurtmasini bot orqali to'g'ridan-to'g'ri ADMIN'ga yuboradi.
-// Narxlar iloji bo'lsa Supabase'dan qayta hisoblanadi (mijoz narxni o'zgartira olmasin).
+// Buyurtmani qabul qiladi: narx va qoldiqni bazadan QAYTA hisoblaydi, qoldiqni atomik ayiradi,
+// so'ng adminga bot orqali yuboradi. Mijoz yuborgan narx/nom e'tiborga olinmaydi.
 import { getUser, json } from "../_lib/auth.js";
 import { sb } from "../_lib/sb.js";
+import { unitPrice } from "../_lib/pricing.js";
 
 const PHONE = /^\+998 \d{2} \d{3} \d{2} \d{2}$/;
 const ID = /^[A-Za-z0-9_-]{1,40}$/;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const MAX_QTY = 999;
+const MAX_LINES = 40;
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
-const int = (v, min, max) => {
-  const n = Math.round(Number(v));
-  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : min;
-};
 const money = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
 const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const finalPrice = (price, discount) =>
-  Math.round((price * (1 - (discount || 0) / 100)) / 1000) * 1000;
+const conflict = msg => json({ error: msg }, 409);
+
+// Bir xil (tovar + variant + razmer) qatorlar birlashtiriladi. Xato bo'lsa matn qaytadi.
+function parseLines(raw) {
+  const list = Array.isArray(raw) ? raw : [];
+  if (!list.length) return { error: "Korzinka bo'sh" };
+  if (list.length > MAX_LINES) return { error: "Juda ko'p qator" };
+
+  const merged = new Map();
+
+  for (const i of list) {
+    const id = str(i && i.id, 40);
+    const variantId = str(i && i.variantId, 40).toLowerCase();
+    const size = str(i && i.size, 8);
+    const qty = Number(i && i.qty);
+
+    if (!ID.test(id) || (variantId && !UUID.test(variantId))) return { error: "Tovar ma'lumoti noto'g'ri" };
+    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return { error: "Miqdor 1 dan 999 gacha bo'lishi kerak" };
+
+    const key = [id, variantId, size].join("|");
+    const old = merged.get(key);
+    const sum = (old ? old.qty : 0) + qty;
+    if (sum > MAX_QTY) return { error: "Bitta qatorda ko'pi bilan 999 ta" };
+
+    merged.set(key, { id, variantId, size, qty: sum });
+  }
+  return { lines: [...merged.values()] };
+}
+
+const rpcStock = (env, lines, sign) =>
+  sb(env, "rpc/adjust_stock", "POST", {
+    p_sign: sign,
+    p_lines: lines.map(l => ({ variant_id: l.variantId, size: l.size, qty: l.qty }))
+  });
 
 export async function onRequestPost({ request, env }) {
   const user = await getUser(request, env);
   if (!user) return json({ error: "Mini App'ni Telegram ichida qayta oching" }, 401);
   if (!env.BOT_TOKEN || !env.ADMIN_ID) return json({ error: "Server sozlanmagan" }, 500);
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) return json({ error: "Server sozlanmagan" }, 500);
 
   let b;
   try {
@@ -41,45 +74,97 @@ export async function onRequestPost({ request, env }) {
   if (!PHONE.test(phone)) return json({ error: "Telefon raqam noto'g'ri" }, 400);
   if (delivery === "delivery" && address.length < 5) return json({ error: "Manzil kiritilmagan" }, 400);
 
-  let items = (Array.isArray(b.items) ? b.items : []).slice(0, 30).map(i => ({
-    id: str(i && i.id, 40),
-    name: str(i && i.name, 80),
-    size: str(i && i.size, 8),
-    qty: int(i && i.qty, 1, 20),
-    price: int(i && i.price, 0, 1000000000)
-  })).filter(i => ID.test(i.id) && i.name);
+  const parsed = parseLines(b.items);
+  if (parsed.error) return json({ error: parsed.error }, 400);
+  const lines = parsed.lines;
 
-  if (!items.length) return json({ error: "Korzinka bo'sh" }, 400);
+  // 1) Bazadan tovar va faol variantlarni olish
+  let products;
+  let variants;
+  try {
+    const ids = [...new Set(lines.map(l => l.id))].join(",");
+    const [pr, vr] = await Promise.all([
+      sb(env, `products?select=id,name,price,discount,sizes,bulk_tiers&id=in.(${ids})`),
+      sb(env, `product_variants?select=*&product_id=in.(${ids})&is_active=eq.true`)
+    ]);
+    if (!pr.ok || !vr.ok) throw new Error("db");
+    products = new Map((await pr.json()).map(x => [x.id, x]));
+    variants = await vr.json();
+  } catch (e) {
+    return json({ error: "Narxlarni tekshirib bo'lmadi, qayta urinib ko'ring" }, 503);
+  }
 
-  // Narx va nomni bazadan tekshirish
-  if (env.SUPABASE_URL && env.SUPABASE_SERVICE_KEY) {
-    try {
-      const ids = [...new Set(items.map(i => i.id))].map(encodeURIComponent).join(",");
-      const r = await sb(env, `products?select=id,name,price,discount&id=in.(${ids})`);
-      if (!r.ok) throw new Error("db");
-      const rows = await r.json();
-      const map = new Map(rows.map(x => [x.id, x]));
-      if (items.some(i => !map.has(i.id))) {
-        return json({ error: "Ba'zi tovarlar sotuvdan olingan. Savatni yangilang" }, 409);
+  const variantMap = new Map(variants.map(v => [v.id, v]));
+  const hasVariants = new Set(variants.map(v => v.product_id));
+
+  // Ulgurji pog'ona: tovarning jami miqdori (barcha variant va razmerlar yig'indisi)
+  const totalQty = new Map();
+  lines.forEach(l => totalQty.set(l.id, (totalQty.get(l.id) || 0) + l.qty));
+
+  // 2) Har qatorni tekshirish va narxlash
+  const items = [];
+
+  for (const l of lines) {
+    const p = products.get(l.id);
+    if (!p) return conflict("Ba'zi tovarlar sotuvdan olingan. Savatni yangilang");
+
+    let v = null;
+    if (l.variantId) {
+      v = variantMap.get(l.variantId);
+      if (!v || v.product_id !== p.id) {
+        return conflict(`«${p.name}» varianti endi mavjud emas. Savatni yangilang`);
       }
-      items = items.map(i => {
-        const p = map.get(i.id);
-        return { ...i, name: p.name, price: finalPrice(p.price, p.discount) };
-      });
+    } else if (hasVariants.has(p.id)) {
+      return conflict(`«${p.name}» yangilangan: versiya va rangni qayta tanlang`);
+    }
+
+    const sizes = Array.isArray(p.sizes) ? p.sizes : [];
+    if (sizes.length ? !sizes.includes(l.size) : l.size !== "") {
+      return conflict(`«${p.name}»: razmer topilmadi. Savatni yangilang`);
+    }
+
+    const label = v ? `${p.name} (${[v.version, v.color_name].filter(Boolean).join(", ")}, ${l.size})` : p.name;
+    const left = v && v.stock && typeof v.stock[l.size] === "number" ? v.stock[l.size] : null;
+
+    if (left !== null && left < l.qty) {
+      return conflict(left <= 0 ? `«${label}» tugagan` : `«${label}»: faqat ${left} ta qoldi`);
+    }
+
+    const price = unitPrice(p, v, totalQty.get(p.id));
+    items.push({
+      name: p.name,
+      version: v ? v.version : null,
+      color: v ? v.color_name : null,
+      variantId: l.variantId,
+      size: l.size,
+      qty: l.qty,
+      unit: price.unit,
+      pct: price.pct
+    });
+  }
+
+  const total = items.reduce((s, i) => s + i.unit * i.qty, 0);
+
+  // 3) Qoldiqni atomik ayirish. Buyurtma qabul qilinganda ayiriladi (rezerv): shunda
+  //    ikki mijoz oxirgi donani bir vaqtda ololmaydi. Funksiya qatorni qulflaydi.
+  const tracked = items.filter(i => i.variantId);
+  if (tracked.length) {
+    try {
+      const r = await rpcStock(env, tracked, -1);
+      if (!r.ok) {
+        const t = await r.text().catch(() => "");
+        if (t.includes("STOCK:")) return conflict("Ba'zi tovarlar qoldig'i yetmaydi. Savatni yangilang");
+        if (t.includes("VARIANT_GONE")) return conflict("Ba'zi variantlar endi mavjud emas. Savatni yangilang");
+        return json({ error: "Qoldiqni tekshirib bo'lmadi, qayta urinib ko'ring" }, 503);
+      }
     } catch (e) {
-      // Narxni tekshirib bo'lmasa, mijoz yuborgan narxga ishonmaymiz.
-      // Mini App buyurtmani zaxira yo'l (Telegram xabari) orqali yuboradi.
-      return json({ error: "Narxlarni tekshirib bo'lmadi, qayta urinib ko'ring" }, 503);
+      return json({ error: "Qoldiqni tekshirib bo'lmadi, qayta urinib ko'ring" }, 503);
     }
   }
 
-  const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+  // 4) Adminga yuborish
   const uname = user.username ? ` (@${h(user.username)})` : "";
   const full = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Mijoz";
-
-  const lines = items
-    .map((i, k) => `${k + 1}) ${h(i.name)}, razmer ${h(i.size)} × ${i.qty} = ${money(i.price * i.qty)}`)
-    .join("\n");
 
   const text =
     `🛍 <b>Yangi buyurtma</b>\n\n` +
@@ -90,23 +175,33 @@ export async function onRequestPost({ request, env }) {
     (delivery === "delivery" ? `📍 ${h(address)}\n` : "") +
     `💳 ${pay === "card" ? "Karta" : "Naqd pul"}\n` +
     (comment ? `📝 ${h(comment)}\n` : "") +
-    `\n${lines}\n\n<b>Jami: ${money(total)}</b>`;
+    `\n` +
+    items.map((i, k) => {
+      const opts = [i.version, i.color, i.size && `razmer ${i.size}`].filter(Boolean).map(h).join(", ");
+      const bulk = i.pct ? ` (ulgurji −${i.pct}%)` : "";
+      return `${k + 1}) ${h(i.name)}${opts ? " — " + opts : ""} × ${i.qty} = ${money(i.unit * i.qty)}${bulk}`;
+    }).join("\n") +
+    `\n\n<b>Jami: ${money(total)}</b>`;
 
+  let ok = false;
   try {
     const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: env.ADMIN_ID,
-        text,
-        parse_mode: "HTML",
-        disable_web_page_preview: true
-      })
+      body: JSON.stringify({ chat_id: env.ADMIN_ID, text, parse_mode: "HTML", disable_web_page_preview: true })
     });
     const j = await r.json();
-    if (!j.ok) return json({ error: "Telegram: " + (j.description || "xatolik") }, 502);
-    return json({ ok: true, total });
+    ok = Boolean(j.ok);
   } catch (e) {
+    ok = false;
+  }
+
+  if (!ok) {
+    // Admin xabari ketmadi: ayirilgan qoldiqni qaytaramiz (urinib ko'ramiz)
+    if (tracked.length) {
+      await rpcStock(env, tracked, 1).catch(() => {});
+    }
     return json({ error: "Telegram'ga ulanib bo'lmadi" }, 502);
   }
+  return json({ ok: true, total });
 }

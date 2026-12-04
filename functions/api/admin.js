@@ -1,22 +1,10 @@
 // POST /api/admin  (JSON: { action, ... }, header: X-Telegram-Init-Data)
 // Tovar va bo'limlarni Supabase'ga FAQAT admin yozadi (service key serverda qoladi).
 import { requireAdmin, json } from "../_lib/auth.js";
+import { sb } from "../_lib/sb.js";
 
 const FILE_ID = /^[A-Za-z0-9_-]{20,250}$/;
 const URL_OK = /^https:\/\/\S{3,500}$/;
-
-function sb(env, path, method, body, prefer) {
-  const base = String(env.SUPABASE_URL || "").replace(/\/+$/, "");
-  const key = String(env.SUPABASE_SERVICE_KEY || "");
-  const headers = { apikey: key, "Content-Type": "application/json" };
-  if (key.startsWith("eyJ")) headers.Authorization = "Bearer " + key;
-  if (prefer) headers.Prefer = prefer;
-  return fetch(`${base}/rest/v1/${path}`, {
-    method,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body)
-  });
-}
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const int = (v, min, max) => {

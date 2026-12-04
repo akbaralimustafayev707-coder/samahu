@@ -56,9 +56,13 @@ async function parseUser(initData, token) {
   }
 }
 
+// Telegram ichidan kirgan har qanday haqiqiy foydalanuvchi (imzosi to'g'ri bo'lsa)
+export const getUser = (request, env) =>
+  parseUser(request.headers.get("x-telegram-init-data") || "", env.BOT_TOKEN);
+
 // Admin bo'lsa { user }, bo'lmasa { error: Response } qaytaradi
 export async function requireAdmin(request, env) {
-  const user = await parseUser(request.headers.get("x-telegram-init-data") || "", env.BOT_TOKEN);
+  const user = await getUser(request, env);
   if (!user) {
     return { error: json({ error: "Mini App'ni Telegram ichida qayta oching" }, 401) };
   }

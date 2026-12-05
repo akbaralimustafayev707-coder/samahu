@@ -93,9 +93,21 @@ function cleanVariant(v) {
     }
   }
 
+  const sizePrices = {};
+  const rawPrices = v.size_prices && typeof v.size_prices === "object" && !Array.isArray(v.size_prices)
+    ? v.size_prices
+    : {};
+
+  for (const key of Object.keys(rawPrices).slice(0, 20)) {
+    const k = str(key, 8);
+    if (SIZE_KEY.test(k) && rawPrices[key] !== null && rawPrices[key] !== "") {
+      sizePrices[k] = int(rawPrices[key], 0, 1000000000);
+    }
+  }
+
   const hex = str(v.color_hex, 7);
 
-  return {
+  const out = {
     id: id || crypto.randomUUID(),
     product_id: productId,
     version: str(v.version, 30) || null,
@@ -108,6 +120,12 @@ function cleanVariant(v) {
     sort: int(v.sort, 0, 10000),
     is_active: v.is_active !== false
   };
+
+  // Kalit kelmasa tegilmaydi (eski klient razmer narxlarini o'chirib yubormasin)
+  if (v.size_prices !== undefined) {
+    out.size_prices = sizePrices;
+  }
+  return out;
 }
 
 const upsert = (env, table, conflict, row) =>

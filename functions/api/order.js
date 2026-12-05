@@ -4,6 +4,8 @@
 import { getUser, json } from "../_lib/auth.js";
 import { sb } from "../_lib/sb.js";
 import { unitPrice } from "../_lib/pricing.js";
+import { tg, adminKeyboard } from "../_lib/tg.js";
+import { STATUS, NOTIFY, pickLang } from "../_lib/i18n.js";
 
 const PHONE = /^\+998 \d{2} \d{3} \d{2} \d{2}$/;
 const ID = /^[A-Za-z0-9_-]{1,40}$/;
@@ -130,8 +132,9 @@ export async function onRequestPost({ request, env }) {
       return conflict(left <= 0 ? `«${label}» tugagan` : `«${label}»: faqat ${left} ta qoldi`);
     }
 
-    const price = unitPrice(p, v, totalQty.get(p.id));
+    const price = unitPrice(p, v, totalQty.get(p.id), l.size);
     items.push({
+      id: p.id,
       name: p.name,
       version: v ? v.version : null,
       color: v ? v.color_name : null,
@@ -162,12 +165,46 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
-  // 4) Adminga yuborish
+  // 4) Buyurtmani bazaga yozish (mijoz o'zinikini /api/orders orqali ko'radi)
+  const lang = pickLang(b.lang);
+  let orderId;
+  try {
+    const r = await sb(env, "orders", "POST", {
+      tg_user_id: Number(user.id),
+      items: items.map(i => ({
+        id: i.id,
+        variantId: i.variantId || null,
+        name: i.name,
+        version: i.version,
+        color: i.color,
+        size: i.size,
+        qty: i.qty,
+        unit: i.unit
+      })),
+      total: total,
+      delivery: delivery,
+      address: delivery === "delivery" ? address : null,
+      pay: pay,
+      name: name,
+      phone: phone,
+      comment: comment || null,
+      lang: lang
+    }, "return=representation");
+    if (!r.ok) throw new Error("db");
+    orderId = (await r.json())[0].id;
+  } catch (e) {
+    if (tracked.length) {
+      await rpcStock(env, tracked, 1).catch(() => {});
+    }
+    return json({ error: "Buyurtmani saqlab bo'lmadi, qayta urinib ko'ring" }, 503);
+  }
+
+  // 5) Adminga yuborish
   const uname = user.username ? ` (@${h(user.username)})` : "";
   const full = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Mijoz";
 
   const text =
-    `🛍 <b>Yangi buyurtma</b>\n\n` +
+    `🛍 <b>Yangi buyurtma №${orderId}</b>\n\n` +
     `👤 ${h(name)}${uname}\n` +
     `📞 ${h(phone)}\n` +
     `💬 <a href="tg://user?id=${Number(user.id)}">${h(full)}</a> bilan Telegram'da yozish\n\n` +
@@ -183,25 +220,25 @@ export async function onRequestPost({ request, env }) {
     }).join("\n") +
     `\n\n<b>Jami: ${money(total)}</b>`;
 
-  let ok = false;
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: env.ADMIN_ID, text, parse_mode: "HTML", disable_web_page_preview: true })
-    });
-    const j = await r.json();
-    ok = Boolean(j.ok);
-  } catch (e) {
-    ok = false;
-  }
+  const sent = await tg(env, "sendMessage", {
+    chat_id: env.ADMIN_ID,
+    text: text,
+    parse_mode: "HTML",
+    disable_web_page_preview: true,
+    reply_markup: adminKeyboard(orderId, "new")
+  });
 
-  if (!ok) {
-    // Admin xabari ketmadi: ayirilgan qoldiqni qaytaramiz (urinib ko'ramiz)
-    if (tracked.length) {
-      await rpcStock(env, tracked, 1).catch(() => {});
-    }
+  if (!sent.ok) {
+    // Admin xabari ketmadi: buyurtma bekor qilinadi, qoldiq atomik qaytadi
+    await sb(env, "rpc/set_order_status", "POST", { p_id: orderId, p_status: "cancelled" }).catch(() => {});
     return json({ error: "Telegram'ga ulanib bo'lmadi" }, 502);
   }
-  return json({ ok: true, total });
+
+  // Mijozga tasdiq (u botni ishga tushirmagan bo'lsa jim o'tadi)
+  await tg(env, "sendMessage", {
+    chat_id: Number(user.id),
+    text: NOTIFY[lang](orderId, STATUS.new[lang])
+  });
+
+  return json({ ok: true, id: orderId, total });
 }

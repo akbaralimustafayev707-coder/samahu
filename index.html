@@ -1084,7 +1084,8 @@
     }
 
     /* ====== TOVAR OYNASI ====== */
-    #sheet {
+    #sheet,
+    #sheet2 {
       position: fixed;
       inset: 0;
       z-index: 6;
@@ -1093,12 +1094,14 @@
       background: rgba(5, 15, 10, 0.55);
     }
 
-    #sheet.show {
+    #sheet.show,
+    #sheet2.show {
       display: flex;
       animation: fade 0.25s both;
     }
 
-    #sheet.out {
+    #sheet.out,
+    #sheet2.out {
       animation: fadeOut 0.22s both;
     }
 
@@ -1114,7 +1117,8 @@
       animation: slideUp 0.4s cubic-bezier(0.2, 0.9, 0.3, 1) both;
     }
 
-    #sheet.out .panel {
+    #sheet.out .panel,
+    #sheet2.out .panel {
       animation: slideDown 0.22s both;
     }
 
@@ -1166,7 +1170,7 @@
     }
 
     .gw .pic {
-      max-height: 52vh;
+      max-height: 36vh;
       aspect-ratio: 3 / 4;
       width: 100%;
     }
@@ -1214,7 +1218,7 @@
     .gal-slide {
       flex: 0 0 100%;
       aspect-ratio: 3 / 4;
-      max-height: 52vh;
+      max-height: 36vh;
       background: var(--line) center / cover no-repeat;
     }
 
@@ -1513,6 +1517,473 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    /* ====== VARIANTLAR, MIQDOR, SAVAT ====== */
+    #sheet2 {
+      z-index: 7;
+    }
+
+    .galwrap {
+      transition: opacity 0.16s;
+    }
+
+    .vhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 16px;
+    }
+
+    .vhead b {
+      font: 700 16px var(--serif);
+    }
+
+    .vhead button {
+      min-height: 44px;
+      padding: 0 4px;
+      border: 0;
+      background: none;
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .vgrid {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .vt {
+      flex: none;
+      width: 104px;
+      padding: 0;
+      overflow: hidden;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--ink);
+      text-align: center;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+
+    .vt:active {
+      transform: scale(0.97);
+    }
+
+    .vt.on,
+    .vr.on {
+      border-color: var(--ink);
+    }
+
+    .vt .vimg {
+      position: relative;
+      display: block;
+      aspect-ratio: 3 / 4;
+      background: var(--line) center / cover no-repeat;
+    }
+
+    .vt .vn {
+      display: block;
+      min-height: 44px;
+      padding: 8px 6px;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .vlist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .vr {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 6px 10px 6px 6px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      text-align: left;
+    }
+
+    .vr .vimg {
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: var(--line) center / cover no-repeat;
+    }
+
+    .vr .vn {
+      flex: 1;
+    }
+
+    .vr small {
+      color: var(--soft);
+    }
+
+    .tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 7px;
+      border-radius: 9px;
+      background: var(--sale);
+      color: #ffffff;
+      font: 700 10px/1.4 -apple-system, sans-serif;
+      font-style: normal;
+    }
+
+    .vr .tag {
+      position: static;
+      flex: none;
+    }
+
+    .vt.out,
+    .vr.out {
+      opacity: 0.55;
+    }
+
+    .chip.off {
+      opacity: 0.35;
+      text-decoration: line-through;
+    }
+
+    .chip sup {
+      margin-left: 3px;
+      color: var(--sale);
+      font-size: 10px;
+    }
+
+    .sizes .chip,
+    .qchips .chip {
+      min-height: 44px;
+      min-width: 48px;
+    }
+
+    .qrow {
+      margin-top: 4px;
+    }
+
+    .qline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .qstep {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+
+    .qstep button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 22px;
+    }
+
+    .qstep input {
+      width: 56px;
+      padding: 0;
+      border: 0;
+      background: none;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .qstep.sm button {
+      width: 38px;
+    }
+
+    .qstep.sm input {
+      width: 44px;
+    }
+
+    .qchips {
+      display: flex;
+      gap: 8px;
+    }
+
+    .tier {
+      margin: 10px 0 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .multi {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      padding: 0;
+      border: 0;
+      border-top: 1px solid var(--hair);
+      background: none;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .addbar {
+      position: sticky;
+      bottom: -16px;
+      z-index: 3;
+      margin: 12px -14px -16px;
+      padding: 10px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+      background: var(--card);
+    }
+
+    .addbar .btn {
+      margin-top: 0;
+    }
+
+    .mg {
+      margin-top: 14px;
+    }
+
+    .mh {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mh .thumb {
+      width: 44px;
+      height: 56px;
+    }
+
+    .mr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .mr.off {
+      opacity: 0.45;
+    }
+
+    .mr em {
+      color: var(--sale);
+      font-size: 11px;
+      font-style: normal;
+    }
+
+    .swipe {
+      position: relative;
+      margin-bottom: 12px;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    .sw-del {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 96px;
+      border: 0;
+      background: var(--sale);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .sw-front {
+      position: relative;
+      margin: 0;
+      touch-action: pan-y;
+      transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1);
+    }
+
+    .sw-front.open {
+      transform: translateX(-96px);
+    }
+
+    .cl {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      margin-top: 8px;
+      padding: 0 0 0 10px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+    }
+
+    .cl.bad {
+      border-color: var(--sale);
+    }
+
+    .cl-m {
+      flex: 1;
+      min-width: 0;
+      padding: 6px 0;
+    }
+
+    .cl-t {
+      display: block;
+      line-height: 1.25;
+    }
+
+    .cl-p {
+      display: block;
+      margin-top: 2px;
+      color: var(--soft);
+      font-size: 12px;
+    }
+
+    .cl .ic svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .cl-x {
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--soft);
+    }
+
+    .cl-x svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .warn {
+      margin: 4px 0 0;
+      color: var(--sale);
+      font-size: 12px;
+    }
+
+    .more {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      margin-top: 6px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .more svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .gtot {
+      display: flex;
+      align-items: baseline;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .gtot s {
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .gtot b {
+      font-size: 16px;
+    }
+
+    .vc {
+      margin-top: 2px;
+      color: var(--soft);
+      font-size: 12px;
+    }
+
+    /* ====== ADMIN: VARIANTLAR ====== */
+    .vdet {
+      margin-top: 16px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .vdet summary {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      font: 700 16px var(--serif);
+      cursor: pointer;
+    }
+
+    .vcard {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+    }
+
+    .vcard.add {
+      background: var(--paper);
+    }
+
+    .vcard.hid {
+      opacity: 0.6;
+    }
+
+    .sks {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+      gap: 8px;
+    }
+
+    .sks small {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--soft);
+      text-align: center;
+    }
+
+    .sks input {
+      padding: 10px 6px;
+      text-align: center;
+    }
+
+    .mv {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--ink);
+      font-size: 18px;
+    }
+
+    .mv[disabled] {
+      opacity: 0.3;
+    }
   </style>
 </head>
 <body>
@@ -1539,6 +2010,7 @@
   <main id="app"></main>
   <nav id="nav"></nav>
   <div id="sheet"></div>
+  <div id="sheet2"></div>
   <div id="toast"></div>
 
   <script>
@@ -1569,9 +2041,21 @@
 
     const DEFAULT_PRODUCTS = [
       { id: "p1", name: "Oversize hudi", price: 189000, discount: 15, category: "Ustki kiyim", sizes: ["M", "L", "XL", "XXL"], images: [] },
-      { id: "p2", name: "Klassik futbolka", price: 79000, discount: 0, category: "Ustki kiyim", sizes: ["S", "M", "L", "XL"], images: [] },
+      {
+        id: "p2", name: "Klassik futbolka", price: 79000, discount: 0, category: "Ustki kiyim",
+        sizes: ["S", "M", "L", "XL"], images: [], bulk_tiers: [{ min: 5, percent: 5 }, { min: 10, percent: 10 }]
+      },
       { id: "p3", name: "Kargo shim", price: 165000, discount: 0, category: "Shim", sizes: ["30", "32", "34", "36"], images: [] },
-      { id: "p4", name: "Qishki kurtka", price: 420000, discount: 25, category: "Kurtka", sizes: ["M", "L", "XL", "XXL"], images: [] },
+      {
+        id: "p4", name: "Qishki kurtka", price: 420000, discount: 25, category: "Kurtka",
+        sizes: ["M", "L", "XL", "XXL"], images: [],
+        variants: [
+          { id: "v4a", version: "Oddiy", color: "Qora", price: null, discount: null, images: [], stock: { M: 10, L: 2, XL: 0 }, active: true },
+          { id: "v4b", version: "Oddiy", color: "Jigarrang", price: null, discount: null, images: [], stock: { M: 5 }, active: true },
+          { id: "v4c", version: "Junli", color: "Qora", price: 520000, discount: null, images: [], stock: { M: 4, L: 0, XL: 3 }, active: true },
+          { id: "v4d", version: "Junli", color: "Jigarrang", price: 520000, discount: null, images: [], stock: {}, active: true }
+        ]
+      },
       { id: "p5", name: "Sport krossovka", price: 260000, discount: 0, category: "Poyabzal", sizes: ["41", "42", "43", "44"], images: [] }
     ];
 
@@ -1628,6 +2112,85 @@
     const phoneOk = p => /^\+998 \d{2} \d{3} \d{2} \d{2}$/.test(p || "");
     const findProduct = id => state.products.find(p => p.id === id);
 
+    // ====== VARIANTLAR VA NARX ======
+    // Narx hisobi serverdagi functions/_lib/pricing.js bilan AYNAN bir xil bo'lishi shart.
+    const MAXQ = 99;
+    const activeVars = p => (p.variants || []).filter(v => v.active);
+    const findVariant = (p, id) => (p.variants || []).find(v => v.id === id);
+    const vlabel = v => [v.version, v.color].filter(Boolean).join(" · ");
+    const vimg = (p, v) => (v && v.images && v.images[0]) || cover(p);
+    const galImgs = (p, v) => (v && v.images && v.images.length ? v.images : p.images || []);
+    const stockOf = (v, size) => (v && v.stock && typeof v.stock[size] === "number" ? v.stock[size] : null);
+
+    const maxQty = (v, size) => {
+      const left = stockOf(v, size);
+      return left === null ? MAXQ : Math.max(0, Math.min(MAXQ, left));
+    };
+
+    const variantOut = (p, v) => p.sizes.length > 0 && p.sizes.every(z => stockOf(v, z) === 0);
+
+    const variantLow = (p, v) => {
+      if (!p.sizes.length || p.sizes.some(z => stockOf(v, z) === null)) {
+        return false;
+      }
+      return p.sizes.reduce((n, z) => n + stockOf(v, z), 0) <= 5;
+    };
+
+    const tierPct = (p, qty) =>
+      (p.bulk_tiers || []).reduce((best, t) => (qty >= t.min && t.percent > best ? t.percent : best), 0);
+
+    const origOf = (p, v) => (v && v.price != null ? v.price : p.price);
+
+    const baseOf = (p, v) => fp({
+      price: origOf(p, v),
+      discount: v && v.discount != null ? v.discount : p.discount
+    });
+
+    const unitOf = (p, v, totalQty) => {
+      const base = baseOf(p, v);
+      const pct = tierPct(p, totalQty);
+      return pct ? Math.round((base * (1 - pct / 100)) / 1000) * 1000 : base;
+    };
+
+    const cartQtyOf = (pid, skip) =>
+      state.cart.reduce((n, c, i) => (c.id === pid && i !== skip ? n + c.qty : n), 0);
+
+    const lineUnit = c => {
+      const p = findProduct(c.id);
+      return p ? unitOf(p, findVariant(p, c.variantId), cartQtyOf(c.id, -1)) : 0;
+    };
+
+    // Savat qatoridagi muammo (bo'sh matn = muammo yo'q)
+    const lineWarn = c => {
+      const p = findProduct(c.id);
+      if (!p) {
+        return "Tovar sotuvdan olingan";
+      }
+      const v = findVariant(p, c.variantId);
+      if (activeVars(p).length) {
+        if (!c.variantId || !v || !v.active) {
+          return "Variantni qayta tanlang";
+        }
+      } else if (c.variantId) {
+        return "Variantni qayta tanlang";
+      }
+      const left = stockOf(v, c.size);
+      if (left !== null && left < c.qty) {
+        return left <= 0 ? "Tugagan" : `Omborda faqat ${left} ta qoldi`;
+      }
+      return "";
+    };
+
+    const addLine = line => {
+      const same = state.cart.find(c =>
+        c.id === line.id && (c.variantId || "") === (line.variantId || "") && c.size === line.size);
+      if (same) {
+        same.qty = Math.min(999, same.qty + line.qty);
+      } else {
+        state.cart.push(line);
+      }
+    };
+
     const toast = text => {
       const el = $("toast");
       el.textContent = text;
@@ -1681,7 +2244,11 @@
       favs: load("samahu3_favs", []),
       newImgs: [],
       openId: null,
-      size: null
+      sel: null,
+      multi: {},
+      vlist: false,
+      admOpen: {},
+      draft: {}
     };
 
     if (tg) {
@@ -1708,10 +2275,7 @@
     const validCart = () => state.cart.filter(c => findProduct(c.id));
     const cartCount = () => validCart().reduce((n, c) => n + c.qty, 0);
 
-    const cartTotal = () => state.cart.reduce((sum, c) => {
-      const p = findProduct(c.id);
-      return sum + (p ? fp(p) * c.qty : 0);
-    }, 0);
+    const cartTotal = () => state.cart.reduce((sum, c) => sum + lineUnit(c) * c.qty, 0);
 
     const isFav = id => state.favs.includes(id);
     const sheetOpen = () => $("sheet").classList.contains("show") && !$("sheet").classList.contains("out");
@@ -1737,9 +2301,10 @@
       state.loading = !state.products.length;
       state.failed = false;
       try {
-        const [cats, prods] = await Promise.all([
+        const [cats, prods, vars] = await Promise.all([
           sbGet("categories?select=*&order=sort.asc,name.asc"),
-          sbGet("products?select=*&order=created_at.asc")
+          sbGet("products?select=*&order=created_at.asc"),
+          sbGet("product_variants?select=*&order=sort.asc,created_at.asc").catch(() => [])
         ]);
         state.cats = cats.map(c => ({ name: c.name, open: c.is_open }));
         state.products = prods.map(p => ({
@@ -1749,7 +2314,19 @@
           discount: p.discount || 0,
           category: p.category,
           sizes: p.sizes || [],
-          images: p.images || []
+          images: p.images || [],
+          bulk_tiers: p.bulk_tiers || null,
+          variants: vars.filter(v => v.product_id === p.id).map(v => ({
+            id: v.id,
+            version: v.version || "",
+            color: v.color_name,
+            hex: v.color_hex || "",
+            price: v.price,
+            discount: v.discount,
+            images: v.images || [],
+            stock: v.stock || {},
+            active: v.is_active
+          }))
         }));
         cache();
       } catch (e) {
@@ -1784,7 +2361,11 @@
       }
     };
 
-    const saveProductRemote = p => adminCall("saveProduct", { product: p });
+    const saveProductRemote = p => {
+      const q = Object.assign({}, p, { bulk_tiers: p.bulk_tiers || [] });
+      delete q.variants;
+      return adminCall("saveProduct", { product: q });
+    };
 
     // ====== RASMNI SIQISH VA YUKLASH ======
     const compress = async (file, max, quality) => {
@@ -1881,12 +2462,35 @@
       ? `<div class="price"><b>${money(fp(p))}</b><s>${money(p.price)}</s></div>`
       : `<div class="price"><b>${money(p.price)}</b></div>`);
 
+    const cardPrice = p => {
+      const vars = activeVars(p);
+      if (!vars.length) {
+        return priceHTML(p);
+      }
+      const bases = vars.map(v => baseOf(p, v));
+      const lo = Math.min(...bases);
+      const differs = Math.max(...bases) !== lo;
+      if (!differs && vars.every(v => v.price == null && v.discount == null)) {
+        return priceHTML(p);
+      }
+      return `<div class="price"><b>${money(lo)}${differs ? "dan" : ""}</b></div>`;
+    };
+
+    const variantCount = p => {
+      const n = activeVars(p).length;
+      if (n < 2) {
+        return "";
+      }
+      return `<div class="vc">${n} ta ${activeVars(p).some(v => v.version) ? "variant" : "rang"}</div>`;
+    };
+
     const cardHTML = (p, i) => `
       <div class="item" style="--i:${i}" data-act="open" data-v="${esc(p.id)}">
         ${picHTML(p)}
         <div class="info">
           <div class="name">${esc(p.name)}</div>
-          ${priceHTML(p)}
+          ${variantCount(p)}
+          ${cardPrice(p)}
         </div>
       </div>`;
 
@@ -1898,7 +2502,7 @@
         <div class="hero-txt">
           <small>${esc(p.category)}</small>
           <div class="name">${esc(p.name)}</div>
-          ${priceHTML(p)}
+          ${cardPrice(p)}
         </div>
       </div>`;
 
@@ -1938,8 +2542,8 @@
         </div>`;
     };
 
-    const galleryHTML = p => {
-      const imgs = p.images || [];
+    const galleryHTML = list => {
+      const imgs = list || [];
       const n = imgs.length;
 
       if (n === 0) {
@@ -2047,11 +2651,11 @@
       }, AUTO_MS);
     };
 
-    const initGal = p => {
+    const initGal = list => {
       stopAuto();
       clearTimeout(gal.norm);
       gal.drag = null;
-      gal.n = (p.images || []).length;
+      gal.n = (list || []).length;
       gal.pos = 1;
       if (gal.n >= 2) {
         startAuto();
@@ -2219,28 +2823,72 @@
       return `<h2>Saralangan</h2><div class="grid">${list.map(cardHTML).join("")}</div>`;
     };
 
+    const cartGroups = () => {
+      const order = [];
+      const map = new Map();
+      state.cart.forEach((c, i) => {
+        if (!findProduct(c.id)) {
+          return;
+        }
+        if (!map.has(c.id)) {
+          map.set(c.id, []);
+          order.push(c.id);
+        }
+        map.get(c.id).push(i);
+      });
+      return order.map(id => ({ p: findProduct(id), idx: map.get(id) }));
+    };
+
+    const lineText = (p, c, sep) => {
+      const v = findVariant(p, c.variantId);
+      return [v ? vlabel(v) : "", c.size].filter(Boolean).join(sep);
+    };
+
     const cartView = () => {
-      if (!validCart().length) {
+      const groups = cartGroups();
+      if (!groups.length) {
         return `<h2>Savat</h2><div class="empty">${TREE}Savat bo'sh.<br><br><button class="btn" data-act="tab" data-v="catalog">Katalogga o'tish</button></div>`;
       }
 
-      const rows = state.cart.map((c, i) => {
-        const p = findProduct(c.id);
-        if (!p) {
-          return "";
-        }
-        return `
-          <div class="card row">
-            <div class="thumb">${cover(p) ? imgTag(cover(p)) : ""}</div>
-            <div class="grow">
-              <div class="name">${esc(p.name)}</div>
-              <p class="sub">Razmer: ${esc(c.size)}</p>
-              <div class="price"><b>${money(fp(p) * c.qty)}</b></div>
+      const rows = groups.map(g => {
+        let sum = 0;
+        let was = 0;
+        const first = state.cart[g.idx[0]];
+
+        const lines = g.idx.map(i => {
+          const c = state.cart[i];
+          const v = findVariant(g.p, c.variantId);
+          const u = lineUnit(c);
+          const warn = lineWarn(c);
+          sum += u * c.qty;
+          was += origOf(g.p, v) * c.qty;
+          return `
+            <div class="cl${warn ? " bad" : ""}" data-act="editLine" data-v="${i}">
+              <span class="cl-m">
+                <span class="cl-t">${esc(lineText(g.p, c, "; ") || "Tanlash")}</span>
+                <span class="cl-p">${money(u)} × ${c.qty}</span>
+              </span>
+              <i class="ic">${IC.chev}</i>
+              <button class="cl-x" data-act="rmLine" data-v="${i}" aria-label="O'chirish"><i class="ic">${IC.close}</i></button>
             </div>
-            <div class="qty">
-              <button data-act="dec" data-v="${i}">−</button>
-              <span>${c.qty}</span>
-              <button data-act="inc" data-v="${i}">+</button>
+            ${warn ? `<p class="warn">${esc(warn)}</p>` : ""}`;
+        }).join("");
+
+        const img = vimg(g.p, findVariant(g.p, first.variantId));
+
+        return `
+          <div class="swipe">
+            <button class="sw-del" data-act="delGroup" data-v="${esc(g.p.id)}">O'chirish</button>
+            <div class="card sw-front">
+              <div class="row" style="align-items:flex-start">
+                <div class="thumb">${img ? imgTag(img) : ""}</div>
+                <div class="grow">
+                  <div class="name">${esc(g.p.name)}</div>
+                  ${lines}
+                  <button class="more" data-act="addMore" data-v="${esc(g.p.id)}">Yana tanlash <i class="ic">${IC.plus}</i></button>
+                  <div class="gtot">${was > sum ? `<s>${money(was)}</s>` : ""}<b>${money(sum)}</b></div>
+                </div>
+              </div>
             </div>
           </div>`;
       }).join("");
@@ -2252,20 +2900,24 @@
         <button class="btn" data-act="checkout">Rasmiylashtirish</button>`;
     };
 
-    const checkoutView = () => {
+        const checkoutView = () => {
       const pr = state.profile;
       const name = pr.name || (tgUser ? [tgUser.first_name, tgUser.last_name].filter(Boolean).join(" ") : "");
-      const items = validCart().map(c => {
+      const items = state.cart.map(c => {
         const p = findProduct(c.id);
+        if (!p) {
+          return "";
+        }
+        const img = vimg(p, findVariant(p, c.variantId));
         return `
           <div class="sum-row">
-            <div class="thumb">${cover(p) ? imgTag(cover(p)) : ""}</div>
-            <div class="grow"><div class="name">${esc(p.name)}</div><p class="sub">${esc(c.size)} × ${c.qty}</p></div>
-            <b>${money(fp(p) * c.qty)}</b>
+            <div class="thumb">${img ? imgTag(img) : ""}</div>
+            <div class="grow"><div class="name">${esc(p.name)}</div><p class="sub">${esc(lineText(p, c, " · "))} × ${c.qty}</p></div>
+            <b>${money(lineUnit(c) * c.qty)}</b>
           </div>`;
       }).join("");
 
-      const d = state.delivery;
+            const d = state.delivery;
       const pay = state.pay;
 
       return `
@@ -2375,7 +3027,20 @@
     };
 
     // Admin: rasm kataklari ("new" = yangi tovar, aks holda tovar id'si)
-    const imgList = scope => (scope === "new" ? state.newImgs : (findProduct(scope) || {}).images || []);
+    // Rasm kataklari: "new" = yangi tovar, "+id" = yangi variant qoralamasi, "~id" = variant, aks holda tovar
+    const imgList = scope => {
+      if (scope === "new") {
+        return state.newImgs;
+      }
+      if (scope[0] === "+") {
+        return draftOf(scope.slice(1)).images;
+      }
+      if (scope[0] === "~") {
+        const f = findVarAny(scope.slice(1));
+        return f ? f.v.images : [];
+      }
+      return (findProduct(scope) || {}).images || [];
+    };
 
     const thumbsInner = scope => {
       const list = imgList(scope);
@@ -2426,6 +3091,8 @@
             <div><label>Chegirma %</label><input id="dc_${esc(p.id)}" type="number" inputmode="numeric" value="${p.discount || 0}"></div>
           </div>
           ${imagesBlock(p.id)}
+          ${tiersBlock(p)}
+          ${varsBlock(p)}
           <div class="row" style="margin-top:14px">
             <button class="btn mini" data-act="saveProd" data-v="${esc(p.id)}">Saqlash</button>
             <button class="link" data-act="del" data-v="${esc(p.id)}">O'chirish</button>
@@ -2467,32 +3134,177 @@
         ${prodRows}`;
     };
 
+    const selUnit = p => {
+      const s = state.sel;
+      const skip = s.mode === "edit" ? s.idx : -1;
+      return unitOf(p, findVariant(p, s.variantId), s.qty + cartQtyOf(p.id, skip));
+    };
+
+    const priceRowHTML = p => {
+      const unit = selUnit(p);
+      const orig = origOf(p, findVariant(p, state.sel.variantId));
+      const off = unit < orig ? Math.round((1 - unit / orig) * 100) : 0;
+      return `<div class="price"><b>${money(unit)}</b>${off ? `<s>${money(orig)}</s>` : ""}</div>${off ? `<span class="pill">-${off}%</span>` : ""}`;
+    };
+
+    const btnText = p => {
+      const s = state.sel;
+      const u = selUnit(p);
+      const plain = Number(u).toLocaleString("ru-RU");
+      return `${s.mode === "edit" ? "Yangilash" : "Savatga"} · ${s.qty} × ${plain} = ${money(u * s.qty)}`;
+    };
+
+    const variantsHTML = (p, vars) => {
+      const s = state.sel;
+      const item = x => {
+        const out = variantOut(p, x);
+        const tag = out ? "Tugagan" : (variantLow(p, x) ? "Oz qoldi" : "");
+        const on = x.id === s.variantId ? " on" : "";
+        const img = vimg(p, x);
+        const tagHTML = tag ? `<em class="tag">${tag}</em>` : "";
+
+        if (state.vlist) {
+          const price = baseOf(p, x) !== baseOf(p, null) ? `<small>${money(baseOf(p, x))}</small>` : "";
+          return `
+            <button class="vr${on}${out ? " out" : ""}" data-act="vpick" data-v="${esc(x.id)}">
+              <span class="vimg" ${bgOf(img)}></span>
+              <span class="vn">${esc(vlabel(x))}</span>${price}${tagHTML}
+            </button>`;
+        }
+        return `
+          <button class="vt${on}${out ? " out" : ""}" data-act="vpick" data-v="${esc(x.id)}">
+            <span class="vimg" ${bgOf(img)}>${tagHTML}</span>
+            <span class="vn">${esc(vlabel(x))}</span>
+          </button>`;
+      };
+
+      return `
+        <div class="vhead">
+          <b>${activeVars(p).some(x => x.version) ? "Variant" : "Rang"} (${vars.length})</b>
+          <button data-act="vmode">${state.vlist ? "Katta rasmlar" : "Ro'yxat"}</button>
+        </div>
+        <div class="${state.vlist ? "vlist" : "vgrid"}">${vars.map(item).join("")}</div>`;
+    };
+
+    const selHTML = p => {
+      const s = state.sel;
+      const vars = activeVars(p);
+      const v = findVariant(p, s.variantId);
+      const max = maxQty(v, s.size);
+
+      const sizes = p.sizes.map(z => {
+        const left = stockOf(v, z);
+        const off = left === 0 || (vars.length > 0 && !v);
+        const sup = left !== null && left > 0 && left <= 3 ? `<sup>${left} ta</sup>` : "";
+        return `<button class="chip${z === s.size ? " on" : ""}${off ? " off" : ""}" data-act="size" data-v="${esc(z)}"${off ? " disabled" : ""}>${esc(z)}${sup}</button>`;
+      }).join("");
+
+      const chips = [5, 10, 20].filter(n => n <= max).map(n =>
+        `<button class="chip${s.qty === n ? " on" : ""}" data-act="qchip" data-v="${n}">${n}</button>`).join("");
+
+      const tiers = (p.bulk_tiers || []).length
+        ? `<p class="tier">${Math.min(...p.bulk_tiers.map(t => t.min))} ta va undan ko'pida arzonroq: ${p.bulk_tiers.slice().sort((a, b) => a.min - b.min).map(t => `${t.min}+ −${t.percent}%`).join(" · ")}</p>`
+        : "";
+
+      const picked = [v ? vlabel(v) : "", s.size].filter(Boolean).join(", ");
+
+      return `
+        <div class="prow" id="priceRow">${priceRowHTML(p)}</div>
+        <p class="sub" style="margin-top:6px">${picked ? "Tanlangan: " + esc(picked) : "Variant va razmerni tanlang"}</p>
+        ${vars.length ? variantsHTML(p, vars) : ""}
+        ${p.sizes.length ? `<div class="vhead"><b>Razmer</b></div><div class="sizes">${sizes}</div>` : ""}
+        <div class="qrow">
+          <div class="vhead" style="margin-top:0"><b>Miqdor</b></div>
+          <div class="qline">
+            <div class="qstep">
+              <button data-act="qdec" aria-label="Kamaytirish">−</button>
+              <input id="qin" type="text" inputmode="numeric" value="${s.qty}" aria-label="Miqdor">
+              <button data-act="qinc" aria-label="Ko'paytirish">+</button>
+            </div>
+          </div>
+          ${tiers}
+        </div>
+        <button class="multi" data-act="multi"><i class="ic">${IC.plus}</i><span style="flex:1;text-align:left">Bir nechta tanlash</span><i class="ic">${IC.chev}</i></button>
+        <div class="addbar"><button class="btn" id="addBtn" data-act="add">${btnText(p)}</button></div>`;
+    };
+
     const sheetView = () => {
       const p = findProduct(state.openId);
       if (!p) {
         return "";
       }
-
-      const sizes = p.sizes.map(s => `
-        <button class="chip${s === state.size ? " on" : ""}" data-act="size" data-v="${esc(s)}">${esc(s)}</button>`).join("");
+      const imgs = galImgs(p, findVariant(p, state.sel.variantId));
 
       return `
         <div class="panel">
           <div class="grab"></div>
           <div class="gw">
-            ${galleryHTML(p)}
+            <div class="galwrap" id="galWrap">${galleryHTML(imgs)}</div>
             <button class="ov l x" data-act="close" aria-label="Yopish">${IC.close}</button>
             <span class="ov r">${heartBtn(p)}</span>
           </div>
           <h2 style="margin-bottom:6px">${esc(p.name)}</h2>
-          <div class="prow">${priceHTML(p)}${p.discount > 0 ? `<span class="pill">-${p.discount}%</span>` : ""}</div>
-          <p class="sub" style="margin-top:14px">Razmerni tanlang</p>
-          <div class="sizes">${sizes}</div>
-          <button class="btn" data-act="add">Savatga qo'shish</button>
+          <div id="sel">${selHTML(p)}</div>
         </div>`;
     };
 
-    const views = {
+    // "Bir nechta tanlash": har variant va razmer uchun alohida miqdor
+    const multiLines = p => Object.keys(state.multi)
+      .filter(k => state.multi[k] > 0)
+      .map(k => {
+        const at = k.indexOf("|");
+        const vid = k.slice(0, at);
+        return { id: p.id, variantId: vid || undefined, size: k.slice(at + 1), qty: state.multi[k] };
+      });
+
+    const multiBtnText = p => {
+      const lines = multiLines(p);
+      const total = lines.reduce((n, l) => n + l.qty, 0);
+      const all = total + cartQtyOf(p.id, -1);
+      const sum = lines.reduce((n, l) => n + unitOf(p, findVariant(p, l.variantId), all) * l.qty, 0);
+      return total ? `Savatga · ${total} dona = ${money(sum)}` : "Miqdorni tanlang";
+    };
+
+    const multiView = () => {
+      const p = findProduct(state.openId);
+      const vars = activeVars(p);
+      const groups = vars.length ? vars : [null];
+
+      const blocks = groups.map(v => {
+        const img = vimg(p, v);
+        const rows = p.sizes.map(z => {
+          const k = (v ? v.id : "") + "|" + z;
+          const left = stockOf(v, z);
+          const off = left === 0;
+          const note = off ? " <em>Tugagan</em>" : (left !== null && left <= 3 ? ` <em>${left} ta qoldi</em>` : "");
+          return `
+            <div class="mr${off ? " off" : ""}">
+              <span>${esc(z)}${note}</span>
+              <div class="qstep sm">
+                <button data-act="mdec" data-v="${esc(k)}">−</button>
+                <input type="text" inputmode="numeric" data-k="${esc(k)}" value="${state.multi[k] || 0}"${off ? " disabled" : ""}>
+                <button data-act="minc" data-v="${esc(k)}">+</button>
+              </div>
+            </div>`;
+        }).join("");
+
+        return `
+          <div class="mg">
+            <div class="mh"><div class="thumb">${img ? imgTag(img) : ""}</div><b>${esc(v ? vlabel(v) : p.name)}</b></div>
+            ${rows}
+          </div>`;
+      }).join("");
+
+      return `
+        <div class="panel">
+          <div class="grab"></div>
+          <div class="row"><h2 style="margin:0">Bir nechta tanlash</h2><button class="icon-btn" data-act="close2" aria-label="Yopish">${IC.close}</button></div>
+          ${blocks}
+          <div class="addbar"><button class="btn" id="mBtn" data-act="multiAdd">${multiBtnText(p)}</button></div>
+        </div>`;
+    };
+
+        const views = {
       catalog: catalogView,
       cats: catsView,
       favs: favsView,
@@ -2599,9 +3411,23 @@
         return bad("o_addr");
       }
 
-      const items = validCart().map(c => {
+      if (state.cart.some(c => lineWarn(c))) {
+        toast("Savatdagi ba'zi tovarlar tugagan yoki o'zgargan");
+        go("cart");
+        return;
+      }
+
+      const items = state.cart.filter(c => findProduct(c.id)).map(c => {
         const p = findProduct(c.id);
-        return { id: p.id, name: p.name, size: c.size, qty: c.qty, price: fp(p) };
+        const label = lineText(p, { variantId: c.variantId, size: "" }, "");
+        return {
+          id: p.id,
+          variantId: c.variantId,
+          name: label ? `${p.name} (${label})` : p.name,
+          size: c.size,
+          qty: c.qty,
+          price: lineUnit(c)
+        };
       });
       if (!items.length) {
         toast("Savatdagi tovarlar endi sotuvda yo'q");
@@ -2681,6 +3507,194 @@
       go("done");
     };
 
+    // ====== ADMIN: VARIANTLAR ======
+    const uid = () => {
+      if (crypto.randomUUID) {
+        return crypto.randomUUID();
+      }
+      return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+        const r = Math.floor(Math.random() * 16);
+        return (c === "x" ? r : (r % 4) + 8).toString(16);
+      });
+    };
+
+    const findVarAny = id => {
+      for (const p of state.products) {
+        const v = (p.variants || []).find(x => x.id === id);
+        if (v) {
+          return { p: p, v: v };
+        }
+      }
+      return null;
+    };
+
+    const draftOf = pid => state.draft[pid] || (state.draft[pid] = { images: [] });
+
+    const ask = (text, ok) => {
+      if (tg && tg.showConfirm) {
+        tg.showConfirm(text, yes => yes && ok());
+      } else if (window.confirm(text)) {
+        ok();
+      }
+    };
+
+    const saveVariantRemote = (p, v) => adminCall("saveVariant", {
+      variant: {
+        id: v.id,
+        product_id: p.id,
+        version: v.version,
+        color_name: v.color,
+        color_hex: v.hex,
+        price: v.price,
+        discount: v.discount,
+        images: v.images,
+        stock: v.stock,
+        sort: (p.variants || []).indexOf(v),
+        is_active: v.active
+      }
+    });
+
+    const persistScope = scope => {
+      if (scope === "new" || scope[0] === "+") {
+        return;
+      }
+      cache();
+      if (scope[0] === "~") {
+        const f = findVarAny(scope.slice(1));
+        if (f) {
+          saveVariantRemote(f.p, f.v);
+        }
+      } else {
+        saveProductRemote(findProduct(scope));
+      }
+    };
+
+    const numOrNull = id => {
+      const t = value(id);
+      return t === "" ? null : Math.max(0, Math.round(Number(t)) || 0);
+    };
+
+    // Maydonlardagi qiymatlarni variant obyektiga o'qiydi
+    const readVar = v => {
+      if (!$("vc_" + v.id)) {
+        return;
+      }
+      const hex = value("vx_" + v.id);
+      v.version = value("vv_" + v.id);
+      v.color = value("vc_" + v.id) || v.color;
+      v.hex = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "";
+      v.price = numOrNull("vp_" + v.id);
+      v.discount = numOrNull("vd_" + v.id) === null ? null : Math.min(90, numOrNull("vd_" + v.id));
+
+      const stock = {};
+      document.querySelectorAll(`[data-sk="${v.id}"]`).forEach(el => {
+        const t = el.value.trim();
+        if (t !== "") {
+          stock[el.dataset.size] = Math.max(0, Math.round(Number(t)) || 0);
+        }
+      });
+      v.stock = stock;
+    };
+
+    const refreshVars = pid => {
+      const p = findProduct(pid);
+      const box = $("vbox_" + pid);
+      if (p && box) {
+        (p.variants || []).forEach(readVar);
+        box.innerHTML = varsInner(p);
+        const sum = box.parentElement.querySelector("summary");
+        sum.textContent = `Variantlar (${(p.variants || []).length})`;
+      }
+    };
+
+    const tiersBlock = p => {
+      const t = p.bulk_tiers || [];
+      const row = i => `
+        <div class="two">
+          <div><label>${i + 1}-pog'ona: nechta va undan ko'p</label><input id="tm_${esc(p.id)}_${i}" type="number" inputmode="numeric" placeholder="masalan 5" value="${t[i] ? t[i].min : ""}"></div>
+          <div><label>Chegirma %</label><input id="tp_${esc(p.id)}_${i}" type="number" inputmode="numeric" placeholder="masalan 5" value="${t[i] ? t[i].percent : ""}"></div>
+        </div>`;
+      return `<div class="lbl" style="margin-top:16px"><b>Ulgurji narx</b> (ixtiyoriy, bo'sh qoldirsangiz o'chadi)</div>${[0, 1, 2].map(row).join("")}`;
+    };
+
+    const varCard = (p, v, i, n) => {
+      const id = esc(v.id);
+      const stockInputs = p.sizes.map(z => `
+        <div>
+          <small>${esc(z)}</small>
+          <input type="number" inputmode="numeric" placeholder="∞" data-sk="${id}" data-size="${esc(z)}" value="${typeof v.stock[z] === "number" ? v.stock[z] : ""}">
+        </div>`).join("");
+
+      return `
+        <div class="vcard${v.active ? "" : " hid"}">
+          <div class="row">
+            <b class="grow">${esc(vlabel(v) || "Variant")}${v.active ? "" : " (yashirin)"}</b>
+            <button class="mv" data-act="moveVar" data-v="${id}:-1"${i === 0 ? " disabled" : ""} aria-label="Yuqoriga">↑</button>
+            <button class="mv" data-act="moveVar" data-v="${id}:1"${i === n - 1 ? " disabled" : ""} aria-label="Pastga">↓</button>
+          </div>
+          <div class="two">
+            <div><label>Versiya</label><input id="vv_${id}" list="vers_${esc(p.id)}" placeholder="Oddiy, Junli" value="${esc(v.version)}"></div>
+            <div><label>Rang nomi</label><input id="vc_${id}" value="${esc(v.color)}"></div>
+          </div>
+          <div class="two">
+            <div><label>Rang kodi (ixtiyoriy)</label><input id="vx_${id}" placeholder="#1c1c1c" value="${esc(v.hex)}"></div>
+            <div><label>Narx (bo'sh = tovarniki)</label><input id="vp_${id}" type="number" inputmode="numeric" value="${v.price == null ? "" : v.price}"></div>
+          </div>
+          <label>Chegirma % (bo'sh = tovarniki)</label>
+          <input id="vd_${id}" type="number" inputmode="numeric" value="${v.discount == null ? "" : v.discount}">
+          <label>Qoldiq (bo'sh = cheksiz, 0 = tugagan)</label>
+          <div class="sks">${stockInputs}</div>
+          ${imagesBlock("~" + v.id)}
+          <div class="row" style="margin-top:12px;flex-wrap:wrap;justify-content:flex-start">
+            <button class="btn mini" data-act="saveVar" data-v="${id}">Saqlash</button>
+            <button class="btn mini ghost" data-act="togVar" data-v="${id}">${v.active ? "Yashirish" : "Ko'rsatish"}</button>
+            <button class="link" data-act="delVar" data-v="${id}">O'chirish</button>
+          </div>
+        </div>`;
+    };
+
+    const varsInner = p => {
+      const list = p.variants || [];
+      const pid = esc(p.id);
+      const versions = [...new Set(list.map(v => v.version).filter(Boolean))];
+
+      const copy = versions.length ? `
+        <div class="vcard add">
+          <b>Ranglarni boshqa versiyaga ko'chirish</b>
+          <div class="two">
+            <div><label>Qaysi versiyadan</label><select id="cps_${pid}">${versions.map(x => `<option>${esc(x)}</option>`).join("")}</select></div>
+            <div><label>Yangi versiya nomi</label><input id="cpt_${pid}" placeholder="Junli"></div>
+          </div>
+          <button class="btn ghost" data-act="copyVers" data-v="${pid}">Ko'chirish</button>
+        </div>` : "";
+
+      return `
+        <datalist id="vers_${pid}">${versions.map(x => `<option value="${esc(x)}">`).join("")}</datalist>
+        ${list.map((v, i) => varCard(p, v, i, list.length)).join("")}
+        <div class="vcard add">
+          <b>Yangi variant</b>
+          <div class="two">
+            <div><label>Versiya (ixtiyoriy)</label><input id="dvv_${pid}" list="vers_${pid}" placeholder="Oddiy"></div>
+            <div><label>Rang nomi</label><input id="dvc_${pid}" placeholder="Qora"></div>
+          </div>
+          ${imagesBlock("+" + p.id)}
+          <button class="btn" data-act="addVar" data-v="${pid}">Variant qo'shish</button>
+        </div>
+        ${copy}`;
+    };
+
+    const varsBlock = p => `
+      <details class="vdet" data-pid="${esc(p.id)}"${state.admOpen[p.id] ? " open" : ""}>
+        <summary>Variantlar (${(p.variants || []).length})</summary>
+        <div id="vbox_${esc(p.id)}">${varsInner(p)}</div>
+      </details>`;
+
+    document.addEventListener("toggle", e => {
+      if (e.target.dataset && e.target.dataset.pid) {
+        state.admOpen[e.target.dataset.pid] = e.target.open;
+      }
+    }, true);
+
     // ====== ADMIN: RASM YUKLASH ======
     const onFiles = async (scope, fileList) => {
       const files = Array.from(fileList || []);
@@ -2714,11 +3728,123 @@
       if (st) {
         st.textContent = "";
       }
-      if (added && scope !== "new") {
-        const p = findProduct(scope);
-        cache();
-        saveProductRemote(p);
-        toast("Rasm saqlandi");
+      if (added) {
+        persistScope(scope);
+        if (scope !== "new" && scope[0] !== "+") {
+          toast("Rasm saqlandi");
+        }
+      }
+    };
+
+
+    // ====== TOVAR OYNASI MANTIQI ======
+    const openSheet = (id, preset) => {
+      const p = findProduct(id);
+      if (!p) {
+        return;
+      }
+
+      let sel = preset;
+      if (!sel) {
+        const vars = activeVars(p);
+        const v = vars.find(x => !variantOut(p, x)) || vars[0] || null;
+        const last = (state.profile.last || {})[p.category];
+        const size = p.sizes.includes(last) && stockOf(v, last) !== 0 ? last : null;
+        sel = { variantId: v ? v.id : null, size, qty: 1, mode: "add", idx: -1 };
+      }
+
+      state.openId = id;
+      state.sel = sel;
+      clampQty(p);
+      $("sheet").innerHTML = sheetView();
+      $("sheet").className = "show";
+      initGal(galImgs(p, findVariant(p, sel.variantId)));
+      syncBack();
+    };
+
+    const clampQty = p => {
+      const max = maxQty(findVariant(p, state.sel.variantId), state.sel.size);
+      state.sel.qty = Math.max(1, Math.min(max || 1, state.sel.qty));
+    };
+
+    const refreshSel = p => {
+      const el = $("sel");
+      if (el) {
+        el.innerHTML = selHTML(p);
+      }
+    };
+
+    // Rang almashganda galereya o'sha rangning rasmlariga silliq almashadi (klonlar qayta quriladi)
+    const swapGal = p => {
+      const w = $("galWrap");
+      if (!w) {
+        return;
+      }
+      const imgs = galImgs(p, findVariant(p, state.sel.variantId));
+      w.style.opacity = "0";
+      setTimeout(() => {
+        if ($("galWrap") !== w) {
+          return;
+        }
+        w.innerHTML = galleryHTML(imgs);
+        initGal(imgs);
+        w.style.opacity = "1";
+      }, 160);
+    };
+
+    const updateQty = p => {
+      const qin = $("qin");
+      if (qin && document.activeElement !== qin) {
+        qin.value = state.sel.qty;
+      }
+      $("priceRow").innerHTML = priceRowHTML(p);
+      $("addBtn").textContent = btnText(p);
+      document.querySelectorAll('[data-act="qchip"]').forEach(b => {
+        b.classList.toggle("on", Number(b.dataset.v) === state.sel.qty);
+      });
+    };
+
+    const setQty = n => {
+      const p = findProduct(state.openId);
+      const max = maxQty(findVariant(p, state.sel.variantId), state.sel.size) || 1;
+      if (n > max) {
+        toast(`Omborda faqat ${max} ta bor`);
+      }
+      state.sel.qty = Math.max(1, Math.min(max, Math.round(n) || 1));
+      updateQty(p);
+      const qin = $("qin");
+      if (qin && document.activeElement === qin && Number(qin.value) > max) {
+        qin.value = state.sel.qty;
+      }
+    };
+
+    const setMulti = (k, n) => {
+      const p = findProduct(state.openId);
+      const at = k.indexOf("|");
+      const max = maxQty(findVariant(p, k.slice(0, at)), k.slice(at + 1));
+      const q = Math.max(0, Math.min(max, Math.round(n) || 0));
+      if (n > max) {
+        toast(`Omborda faqat ${max} ta bor`);
+      }
+      state.multi[k] = q;
+      document.querySelectorAll("[data-k]").forEach(el => {
+        if (el.dataset.k === k && document.activeElement !== el) {
+          el.value = q;
+        }
+      });
+      $("mBtn").textContent = multiBtnText(p);
+    };
+
+    const afterAdd = text => {
+      save("samahu2_cart", state.cart);
+      state.bump = true;
+      haptic("ok");
+      actions.close();
+      toast(text);
+      if (state.tab === "cart") {
+        render();
+      } else {
+        renderNav();
       }
     };
 
@@ -2726,7 +3852,9 @@
     const actions = {
       tab: v => go(v),
       back: () => {
-        if (sheetOpen()) {
+        if ($("sheet2").classList.contains("show")) {
+          actions.close2();
+        } else if (sheetOpen()) {
           actions.close();
         } else if (state.tab === "checkout") {
           go("cart");
@@ -2793,24 +3921,30 @@
           render();
         }
       },
-      open: v => {
-        const p = findProduct(v);
-        if (!p) {
-          return;
+      open: v => openSheet(v),
+      addMore: v => openSheet(v),
+      editLine: v => {
+        const c = state.cart[Number(v)];
+        if (c) {
+          openSheet(c.id, { variantId: c.variantId || null, size: c.size || null, qty: c.qty, mode: "edit", idx: Number(v) });
         }
-        const last = (state.profile.last || {})[p.category];
-        state.openId = v;
-        state.size = p.sizes.includes(last) ? last : null;
-        $("sheet").innerHTML = sheetView();
-        $("sheet").className = "show";
-        initGal(p);
-        syncBack();
+      },
+      rmLine: v => {
+        state.cart.splice(Number(v), 1);
+        save("samahu2_cart", state.cart);
+        render();
+      },
+      delGroup: v => {
+        state.cart = state.cart.filter(c => c.id !== v);
+        save("samahu2_cart", state.cart);
+        render();
       },
       close: () => {
         const sheet = $("sheet");
         if (!sheetOpen()) {
           return;
         }
+        $("sheet2").className = "";
         stopAuto();
         gal.n = 0;
         gal.drag = null;
@@ -2835,54 +3969,194 @@
         goTo(Number(v));
         startAuto();
       },
-      size: v => {
-        state.size = v;
-        document.querySelectorAll('[data-act="size"]').forEach(b => {
-          b.classList.toggle("on", b.dataset.v === v);
-        });
+      vpick: v => {
+        const p = findProduct(state.openId);
+        state.sel.variantId = v;
+        if (state.sel.size && stockOf(findVariant(p, v), state.sel.size) === 0) {
+          state.sel.size = null;
+        }
+        clampQty(p);
+        refreshSel(p);
+        swapGal(p);
       },
+      vmode: () => {
+        state.vlist = !state.vlist;
+        refreshSel(findProduct(state.openId));
+      },
+      size: v => {
+        const p = findProduct(state.openId);
+        state.sel.size = v;
+        clampQty(p);
+        refreshSel(p);
+      },
+      qinc: () => setQty(state.sel.qty + 1),
+      qdec: () => setQty(state.sel.qty - 1),
+      qchip: v => setQty(Number(v)),
       add: () => {
-        if (!state.size) {
+        const p = findProduct(state.openId);
+        const s = state.sel;
+        const v = findVariant(p, s.variantId);
+
+        if (activeVars(p).length && !v) {
+          toast("Variantni tanlang");
+          return;
+        }
+        if (p.sizes.length && !s.size) {
           toast("Razmerni tanlang");
           return;
         }
+        if (stockOf(v, s.size) === 0) {
+          toast("Bu variant tugagan");
+          return;
+        }
+
+        if (s.mode === "edit") {
+          state.cart.splice(s.idx, 1);
+        }
+        addLine({ id: p.id, variantId: v ? v.id : undefined, size: s.size || "", qty: s.qty });
+
+        if (s.size) {
+          state.profile.last = Object.assign({}, state.profile.last, { [p.category]: s.size });
+          save("samahu2_profile", state.profile);
+        }
+        afterAdd(s.mode === "edit" ? "Savat yangilandi" : "Savatga qo'shildi");
+      },
+      addVar: pid => {
+        const p = findProduct(pid);
+        const color = value("dvc_" + pid);
+        if (!color) {
+          toast("Rang nomini kiriting");
+          return;
+        }
+        const v = {
+          id: uid(),
+          version: value("dvv_" + pid),
+          color: color,
+          hex: "",
+          price: null,
+          discount: null,
+          images: draftOf(pid).images.slice(),
+          stock: {},
+          active: true
+        };
+        p.variants = (p.variants || []).concat(v);
+        state.draft[pid] = { images: [] };
+        cache();
+        refreshVars(pid);
+        toast("Variant qo'shildi");
+        saveVariantRemote(p, v);
+      },
+      saveVar: id => {
+        const f = findVarAny(id);
+        if (!f) {
+          return;
+        }
+        readVar(f.v);
+        cache();
+        toast("Saqlandi");
+        saveVariantRemote(f.p, f.v);
+      },
+      togVar: id => {
+        const f = findVarAny(id);
+        if (!f) {
+          return;
+        }
+        readVar(f.v);
+        f.v.active = !f.v.active;
+        cache();
+        refreshVars(f.p.id);
+        saveVariantRemote(f.p, f.v);
+      },
+      moveVar: v => {
+        const [id, dir] = v.split(":");
+        const f = findVarAny(id);
+        if (!f) {
+          return;
+        }
+        const list = f.p.variants;
+        const i = list.indexOf(f.v);
+        const j = i + Number(dir);
+        if (j < 0 || j >= list.length) {
+          return;
+        }
+        (f.p.variants || []).forEach(readVar);
+        [list[i], list[j]] = [list[j], list[i]];
+        cache();
+        refreshVars(f.p.id);
+        adminCall("reorderVariants", { product_id: f.p.id, ids: list.map(x => x.id) });
+      },
+      delVar: id => {
+        const f = findVarAny(id);
+        if (!f) {
+          return;
+        }
+        ask("Variantni o'chirasizmi?", () => {
+          f.p.variants = f.p.variants.filter(x => x.id !== id);
+          cache();
+          refreshVars(f.p.id);
+          adminCall("deleteVariant", { id: id });
+        });
+      },
+      copyVers: pid => {
+        const p = findProduct(pid);
+        const from = $("cps_" + pid).value;
+        const to = value("cpt_" + pid);
+        if (!to || to === from) {
+          toast("Yangi versiya nomini kiriting");
+          return;
+        }
+        (p.variants || []).forEach(readVar);
+        const copies = p.variants.filter(x => x.version === from).map(x => ({
+          id: uid(),
+          version: to,
+          color: x.color,
+          hex: x.hex,
+          price: null,
+          discount: null,
+          images: x.images.slice(),
+          stock: {},
+          active: true
+        }));
+        p.variants = p.variants.concat(copies);
+        cache();
+        refreshVars(pid);
+        toast(`${copies.length} ta rang ko'chirildi: narx va qoldiqni kiriting`);
+        copies.forEach(c => saveVariantRemote(p, c));
+      },
+      multi: () => {
+        state.multi = {};
+        $("sheet2").innerHTML = multiView();
+        $("sheet2").className = "show";
+      },
+      close2: () => {
+        const el = $("sheet2");
+        el.className = "show out";
+        setTimeout(() => {
+          el.className = "";
+          el.innerHTML = "";
+        }, 220);
+      },
+      minc: v => setMulti(v, (state.multi[v] || 0) + 1),
+      mdec: v => setMulti(v, (state.multi[v] || 0) - 1),
+      multiAdd: () => {
         const p = findProduct(state.openId);
-        const found = state.cart.find(c => c.id === state.openId && c.size === state.size);
-        if (found) {
-          found.qty += 1;
-        } else {
-          state.cart.push({ id: state.openId, size: state.size, qty: 1 });
+        const lines = multiLines(p);
+        if (!lines.length) {
+          toast("Miqdorni tanlang");
+          return;
         }
-        state.profile.last = Object.assign({}, state.profile.last, { [p.category]: state.size });
-        save("samahu2_profile", state.profile);
-        save("samahu2_cart", state.cart);
-        state.bump = true;
-        haptic("ok");
-        actions.close();
-        toast("Savatga qo'shildi");
-        if (state.tab === "cart") {
-          render();
-        } else {
-          renderNav();
-        }
+        lines.forEach(addLine);
+        $("sheet2").className = "";
+        $("sheet2").innerHTML = "";
+        afterAdd("Savatga qo'shildi");
       },
-      inc: v => {
-        state.cart[Number(v)].qty += 1;
-        save("samahu2_cart", state.cart);
-        render();
-      },
-      dec: v => {
-        const item = state.cart[Number(v)];
-        item.qty -= 1;
-        if (item.qty <= 0) {
-          state.cart.splice(Number(v), 1);
-        }
-        save("samahu2_cart", state.cart);
-        render();
-      },
-      checkout: () => {
+            checkout: () => {
         if (!validCart().length) {
           toast("Savat bo'sh");
+          return;
+        }
+        if (state.cart.some(c => lineWarn(c))) {
+          toast("Savatdagi qizil qatorlarni tuzating");
           return;
         }
         go("checkout");
@@ -2965,6 +4239,16 @@
         p.category = $("cg_" + v).value;
         p.price = price;
         p.discount = Math.min(90, Math.max(0, Number(value("dc_" + v)) || 0));
+
+        const tiers = [];
+        [0, 1, 2].forEach(i => {
+          const min = Math.round(Number(value(`tm_${v}_${i}`)));
+          const pct = Math.round(Number(value(`tp_${v}_${i}`)));
+          if (min >= 2 && pct >= 1 && pct <= 90) {
+            tiers.push({ min: min, percent: pct });
+          }
+        });
+        p.bulk_tiers = tiers.length ? tiers.sort((a, b) => a.min - b.min) : null;
         cache();
         toast("Saqlandi");
         saveProductRemote(p);
@@ -2984,10 +4268,7 @@
         if (i > 0 && list[i]) {
           list.unshift(list.splice(i, 1)[0]);
           refreshThumbs(scope);
-          if (scope !== "new") {
-            cache();
-            saveProductRemote(findProduct(scope));
-          }
+          persistScope(scope);
         }
       },
       rmImg: v => {
@@ -2995,10 +4276,7 @@
         const list = imgList(scope);
         list.splice(Number(idx), 1);
         refreshThumbs(scope);
-        if (scope !== "new") {
-          cache();
-          saveProductRemote(findProduct(scope));
-        }
+        persistScope(scope);
       }
     };
 
@@ -3009,6 +4287,13 @@
     }
 
     document.addEventListener("click", e => {
+      if (sw.suppress) {
+        return;
+      }
+      if (e.target.id === "sheet2") {
+        actions.close2();
+        return;
+      }
       if (e.target.id === "sheet") {
         actions.close();
         return;
@@ -3036,6 +4321,11 @@
       } else if (e.target.id === "q") {
         state.q = e.target.value;
         $("list").innerHTML = listHTML();
+      } else if (e.target.id === "qin") {
+        const raw = e.target.value.replace(/\D/g, "");
+        setQty(raw === "" ? 1 : Number(raw));
+      } else if (e.target.dataset && e.target.dataset.k) {
+        setMulti(e.target.dataset.k, Number(e.target.value.replace(/\D/g, "")) || 0);
       }
     });
 
@@ -3048,6 +4338,73 @@
     document.addEventListener("focusout", e => {
       if (e.target.id === "f_phone" && formatPhone(e.target.value) === "+998 ") {
         e.target.value = "";
+      }
+    });
+
+    // ====== SAVAT: CHETGA SURIB O'CHIRISH ======
+    const sw = { el: null, x: 0, dx: 0, on: false, id: null, base: 0, suppress: false };
+
+    document.addEventListener("pointerdown", e => {
+      const f = e.target.closest ? e.target.closest(".sw-front") : null;
+      document.querySelectorAll(".sw-front.open").forEach(x => {
+        if (x !== f) {
+          x.classList.remove("open");
+        }
+      });
+      if (!f || e.target.closest("button")) {
+        return;
+      }
+      sw.el = f;
+      sw.x = e.clientX;
+      sw.dx = 0;
+      sw.on = false;
+      sw.id = e.pointerId;
+      sw.base = f.classList.contains("open") ? -96 : 0;
+    });
+
+    document.addEventListener("pointermove", e => {
+      if (!sw.el || e.pointerId !== sw.id) {
+        return;
+      }
+      const dx = e.clientX - sw.x;
+      if (!sw.on) {
+        if (Math.abs(dx) < 10) {
+          return;
+        }
+        sw.on = true;
+        sw.el.style.transition = "none";
+      }
+      sw.dx = dx;
+      sw.el.style.transform = `translateX(${Math.max(-96, Math.min(0, sw.base + dx))}px)`;
+    });
+
+    const swEnd = e => {
+      if (!sw.el || e.pointerId !== sw.id) {
+        return;
+      }
+      const f = sw.el;
+      sw.el = null;
+      if (!sw.on) {
+        return;
+      }
+      f.style.transition = "";
+      f.style.transform = "";
+      f.classList.toggle("open", sw.base + sw.dx < -48);
+      sw.suppress = true;
+      setTimeout(() => {
+        sw.suppress = false;
+      }, 60);
+    };
+
+    document.addEventListener("pointerup", swEnd);
+    document.addEventListener("pointercancel", swEnd);
+
+    document.addEventListener("focusout", e => {
+      if (e.target.id === "qin" && state.sel) {
+        e.target.value = state.sel.qty;
+      }
+      if (e.target.dataset && e.target.dataset.k) {
+        e.target.value = state.multi[e.target.dataset.k] || 0;
       }
     });
 

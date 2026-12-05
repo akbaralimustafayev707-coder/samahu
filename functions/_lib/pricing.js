@@ -17,9 +17,13 @@ export function tierPercent(tiers, qty) {
   return best;
 }
 
-// variant.price / variant.discount null bo'lsa tovarniki olinadi
-export function unitPrice(product, variant, totalQty) {
-  const price = variant && variant.price != null ? variant.price : product.price;
+// Narx ustuvorligi: razmer narxi > variant narxi > tovar narxi. Chegirma: variant > tovar.
+export function unitPrice(product, variant, totalQty, size) {
+  const sizePrice = variant && variant.size_prices && typeof variant.size_prices[size] === "number"
+    ? variant.size_prices[size]
+    : null;
+  const own = variant && variant.price != null ? variant.price : product.price;
+  const price = sizePrice !== null ? sizePrice : own;
   const discount = variant && variant.discount != null ? variant.discount : product.discount;
   const base = finalPrice(price, discount);
   const pct = tierPercent(product.bulk_tiers, totalQty);

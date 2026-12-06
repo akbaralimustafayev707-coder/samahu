@@ -5,7 +5,7 @@ import { getUser, json } from "../_lib/auth.js";
 import { sb } from "../_lib/sb.js";
 import { unitPrice } from "../_lib/pricing.js";
 import { tg, adminKeyboard } from "../_lib/tg.js";
-import { STATUS, NOTIFY, pickLang } from "../_lib/i18n.js";
+import { STATUS, NOTIFY, pickLang, err } from "../_lib/i18n.js";
 
 const PHONE = /^\+998 \d{2} \d{3} \d{2} \d{2}$/;
 const ID = /^[A-Za-z0-9_-]{1,40}$/;
@@ -19,10 +19,10 @@ const h = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>
 const conflict = msg => json({ error: msg }, 409);
 
 // Bir xil (tovar + variant + razmer) qatorlar birlashtiriladi. Xato bo'lsa matn qaytadi.
-function parseLines(raw) {
+function parseLines(raw, lang) {
   const list = Array.isArray(raw) ? raw : [];
-  if (!list.length) return { error: "Korzinka bo'sh" };
-  if (list.length > MAX_LINES) return { error: "Juda ko'p qator" };
+  if (!list.length) return { error: err(lang, "emptyCart") };
+  if (list.length > MAX_LINES) return { error: err(lang, "tooManyLines") };
 
   const merged = new Map();
 
@@ -32,13 +32,13 @@ function parseLines(raw) {
     const size = str(i && i.size, 8);
     const qty = Number(i && i.qty);
 
-    if (!ID.test(id) || (variantId && !UUID.test(variantId))) return { error: "Tovar ma'lumoti noto'g'ri" };
-    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return { error: "Miqdor 1 dan 999 gacha bo'lishi kerak" };
+    if (!ID.test(id) || (variantId && !UUID.test(variantId))) return { error: err(lang, "badItem") };
+    if (!Number.isInteger(qty) || qty < 1 || qty > MAX_QTY) return { error: err(lang, "badQty") };
 
     const key = [id, variantId, size].join("|");
     const old = merged.get(key);
     const sum = (old ? old.qty : 0) + qty;
-    if (sum > MAX_QTY) return { error: "Bitta qatorda ko'pi bilan 999 ta" };
+    if (sum > MAX_QTY) return { error: err(lang, "lineMax") };
 
     merged.set(key, { id, variantId, size, qty: sum });
   }
@@ -52,18 +52,21 @@ const rpcStock = (env, lines, sign) =>
   });
 
 export async function onRequestPost({ request, env }) {
+  // Xabarlar tili: tanadagi lang (noto'g'ri bo'lsa uz). Tana o'qilguncha uz.
+  let lang = "uz";
   const user = await getUser(request, env);
-  if (!user) return json({ error: "Mini App'ni Telegram ichida qayta oching" }, 401);
-  if (!env.BOT_TOKEN || !env.ADMIN_ID) return json({ error: "Server sozlanmagan" }, 500);
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) return json({ error: "Server sozlanmagan" }, 500);
+  if (!user) return json({ error: err(lang, "authFail") }, 401);
+  if (!env.BOT_TOKEN || !env.ADMIN_ID) return json({ error: err(lang, "notConfigured") }, 500);
+  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_KEY) return json({ error: err(lang, "notConfigured") }, 500);
 
   let b;
   try {
     b = await request.json();
   } catch (e) {
-    return json({ error: "Noto'g'ri so'rov" }, 400);
+    return json({ error: err(lang, "badRequest") }, 400);
   }
-  if (!b || typeof b !== "object") return json({ error: "Noto'g'ri so'rov" }, 400);
+  if (!b || typeof b !== "object") return json({ error: err(lang, "badRequest") }, 400);
+  lang = pickLang(b.lang);
 
   const name = str(b.name, 60);
   const phone = str(b.phone, 20);
@@ -72,11 +75,11 @@ export async function onRequestPost({ request, env }) {
   const pay = b.pay === "card" ? "card" : "cash";
   const comment = str(b.comment, 300);
 
-  if (name.length < 2) return json({ error: "Ism kiritilmagan" }, 400);
-  if (!PHONE.test(phone)) return json({ error: "Telefon raqam noto'g'ri" }, 400);
-  if (delivery === "delivery" && address.length < 5) return json({ error: "Manzil kiritilmagan" }, 400);
+  if (name.length < 2) return json({ error: err(lang, "noName") }, 400);
+  if (!PHONE.test(phone)) return json({ error: err(lang, "badPhone") }, 400);
+  if (delivery === "delivery" && address.length < 5) return json({ error: err(lang, "noAddress") }, 400);
 
-  const parsed = parseLines(b.items);
+  const parsed = parseLines(b.items, lang);
   if (parsed.error) return json({ error: parsed.error }, 400);
   const lines = parsed.lines;
 
@@ -93,7 +96,7 @@ export async function onRequestPost({ request, env }) {
     products = new Map((await pr.json()).map(x => [x.id, x]));
     variants = await vr.json();
   } catch (e) {
-    return json({ error: "Narxlarni tekshirib bo'lmadi, qayta urinib ko'ring" }, 503);
+    return json({ error: err(lang, "priceCheckFail") }, 503);
   }
 
   const variantMap = new Map(variants.map(v => [v.id, v]));
@@ -108,28 +111,28 @@ export async function onRequestPost({ request, env }) {
 
   for (const l of lines) {
     const p = products.get(l.id);
-    if (!p) return conflict("Ba'zi tovarlar sotuvdan olingan. Savatni yangilang");
+    if (!p) return conflict(err(lang, "productGone"));
 
     let v = null;
     if (l.variantId) {
       v = variantMap.get(l.variantId);
       if (!v || v.product_id !== p.id) {
-        return conflict(`«${p.name}» varianti endi mavjud emas. Savatni yangilang`);
+        return conflict(err(lang, "variantGone", { x: p.name }));
       }
     } else if (hasVariants.has(p.id)) {
-      return conflict(`«${p.name}» yangilangan: versiya va rangni qayta tanlang`);
+      return conflict(err(lang, "pickVariant", { x: p.name }));
     }
 
     const sizes = Array.isArray(p.sizes) ? p.sizes : [];
     if (sizes.length ? !sizes.includes(l.size) : l.size !== "") {
-      return conflict(`«${p.name}»: razmer topilmadi. Savatni yangilang`);
+      return conflict(err(lang, "sizeGone", { x: p.name }));
     }
 
     const label = v ? `${p.name} (${[v.version, v.color_name].filter(Boolean).join(", ")}, ${l.size})` : p.name;
     const left = v && v.stock && typeof v.stock[l.size] === "number" ? v.stock[l.size] : null;
 
     if (left !== null && left < l.qty) {
-      return conflict(left <= 0 ? `«${label}» tugagan` : `«${label}»: faqat ${left} ta qoldi`);
+      return conflict(left <= 0 ? err(lang, "soldOut", { x: label }) : err(lang, "onlyLeft", { x: label, n: left }));
     }
 
     const price = unitPrice(p, v, totalQty.get(p.id), l.size);
@@ -156,17 +159,16 @@ export async function onRequestPost({ request, env }) {
       const r = await rpcStock(env, tracked, -1);
       if (!r.ok) {
         const t = await r.text().catch(() => "");
-        if (t.includes("STOCK:")) return conflict("Ba'zi tovarlar qoldig'i yetmaydi. Savatni yangilang");
-        if (t.includes("VARIANT_GONE")) return conflict("Ba'zi variantlar endi mavjud emas. Savatni yangilang");
-        return json({ error: "Qoldiqni tekshirib bo'lmadi, qayta urinib ko'ring" }, 503);
+        if (t.includes("STOCK:")) return conflict(err(lang, "stockShort"));
+        if (t.includes("VARIANT_GONE")) return conflict(err(lang, "variantsGone"));
+        return json({ error: err(lang, "stockCheckFail") }, 503);
       }
     } catch (e) {
-      return json({ error: "Qoldiqni tekshirib bo'lmadi, qayta urinib ko'ring" }, 503);
+      return json({ error: err(lang, "stockCheckFail") }, 503);
     }
   }
 
   // 4) Buyurtmani bazaga yozish (mijoz o'zinikini /api/orders orqali ko'radi)
-  const lang = pickLang(b.lang);
   let orderId;
   try {
     const r = await sb(env, "orders", "POST", {
@@ -196,7 +198,7 @@ export async function onRequestPost({ request, env }) {
     if (tracked.length) {
       await rpcStock(env, tracked, 1).catch(() => {});
     }
-    return json({ error: "Buyurtmani saqlab bo'lmadi, qayta urinib ko'ring" }, 503);
+    return json({ error: err(lang, "saveFail") }, 503);
   }
 
   // 5) Adminga yuborish
@@ -231,7 +233,7 @@ export async function onRequestPost({ request, env }) {
   if (!sent.ok) {
     // Admin xabari ketmadi: buyurtma bekor qilinadi, qoldiq atomik qaytadi
     await sb(env, "rpc/set_order_status", "POST", { p_id: orderId, p_status: "cancelled" }).catch(() => {});
-    return json({ error: "Telegram'ga ulanib bo'lmadi" }, 502);
+    return json({ error: err(lang, "tgFail") }, 502);
   }
 
   // Mijozga tasdiq (u botni ishga tushirmagan bo'lsa jim o'tadi)

@@ -15,7 +15,7 @@ export async function tg(env, method, body) {
 }
 
 // Admin xabaridagi holat tugmalari. Yakuniy holatda faqat belgi qoladi.
-export function adminKeyboard(id, current) {
+export function adminKeyboard(id, current, paid) {
   if (current === "delivered" || current === "cancelled") {
     return { inline_keyboard: [[{ text: "✅ " + STATUS[current].uz, callback_data: "noop" }]] };
   }
@@ -26,7 +26,10 @@ export function adminKeyboard(id, current) {
   return {
     inline_keyboard: [
       [btn("preparing"), btn("shipping")],
-      [btn("delivered"), btn("cancelled")]
+      [btn("delivered"), btn("cancelled")],
+      [paid
+        ? { text: "✅ To'langan (bekor qilish)", callback_data: `op:${id}:0` }
+        : { text: "💰 To'landi", callback_data: `op:${id}:1` }]
     ]
   };
 }

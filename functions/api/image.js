@@ -20,8 +20,9 @@ export async function onRequestGet(context) {
     const j = await g.json();
     const path = j && j.ok && j.result && j.result.file_path;
 
-    // Faqat rasmlar: boshqa fayllar tashqariga chiqmasin
-    if (!path || !path.startsWith("photos/")) return new Response("Topilmadi", { status: 404 });
+    // Faqat rasmlar (foto yoki PNG hujjat): boshqa fayllar tashqariga chiqmasin
+    const isPng = Boolean(path) && /^documents\/[\w.-]+\.png$/i.test(path);
+    if (!path || !(path.startsWith("photos/") || isPng)) return new Response("Topilmadi", { status: 404 });
 
     const f = await fetch(`https://api.telegram.org/file/bot${env.BOT_TOKEN}/${path}`);
     if (!f.ok) return new Response("Telegram xatosi", { status: 502 });
@@ -29,7 +30,7 @@ export async function onRequestGet(context) {
     const res = new Response(f.body, {
       status: 200,
       headers: {
-        "Content-Type": "image/jpeg",
+        "Content-Type": isPng ? "image/png" : "image/jpeg",
         "Cache-Control": "public, max-age=31536000, immutable"
       }
     });

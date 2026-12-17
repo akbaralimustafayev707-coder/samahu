@@ -2,12 +2,15 @@
 // Tovar, variant va bo'limlarni Supabase'ga FAQAT admin yozadi (service key serverda qoladi).
 import { requireAdmin, json } from "../_lib/auth.js";
 import { sb } from "../_lib/sb.js";
+import { buildStats, sinceIso } from "../_lib/stats.js";
+import { cleanCode, DEFAULTS } from "../_lib/bonus.js";
 
 const FILE_ID = /^[A-Za-z0-9_-]{20,250}$/;
 const URL_OK = /^https:\/\/\S{3,500}$/;
 const PID = /^[A-Za-z0-9_-]{1,40}$/;
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const HEX = /^#[0-9a-fA-F]{6}$/;
+const SLOTS = ["top", "acc1", "acc2", "bottom", "shoes"];
 const SIZE_KEY = /^[A-Za-z0-9._+\/-]{1,8}$/;
 
 const str = (v, max) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -19,6 +22,11 @@ const int = (v, min, max) => {
 
 // null / bo'sh = "tovarniki" (override yo'q)
 const optInt = (v, min, max) => (v === null || v === undefined || v === "" ? null : int(v, min, max));
+
+const cleanOne = v => {
+  const s = str(v, 500);
+  return FILE_ID.test(s) || URL_OK.test(s) ? s : null;
+};
 
 const cleanImages = list =>
   (Array.isArray(list) ? list : [])
@@ -64,6 +72,11 @@ function cleanProduct(p) {
     sizes,
     images: cleanImages(p.images)
   };
+
+  // Fonsiz rasm (set shabloni uchun). Kalit kelmasa tegilmaydi; bo'sh = olib tashlash
+  if (p.cutout !== undefined) {
+    clean.cutout = cleanOne(p.cutout);
+  }
 
   // Kalit kelmasa tegilmaydi (eski klient chegirma pog'onalarini o'chirib yubormasin)
   if (Array.isArray(p.bulk_tiers)) {
@@ -125,7 +138,69 @@ function cleanVariant(v) {
   if (v.size_prices !== undefined) {
     out.size_prices = sizePrices;
   }
+  if (v.cutout !== undefined) {
+    out.cutout = cleanOne(v.cutout);
+  }
   return out;
+}
+
+function cleanPromo(p) {
+  if (!p || typeof p !== "object") return null;
+
+  const code = cleanCode(p.code);
+  if (!code) return null;
+
+  let expires = null;
+  if (p.expires_at) {
+    const t = new Date(p.expires_at);
+    if (Number.isNaN(t.getTime())) return null;
+    expires = t.toISOString();
+  }
+
+  const out = {
+    code,
+    percent: int(p.percent, 1, 90),
+    active: p.active !== false,
+    max_uses: optInt(p.max_uses, 1, 1000000),
+    expires_at: expires
+  };
+  return out;
+}
+
+function cleanLook(l) {
+  if (!l || typeof l !== "object") return null;
+
+  const id = str(l.id, 40);
+  const styleId = str(l.style_id, 40);
+  const name = str(l.name, 60);
+  if (!PID.test(id) || !PID.test(styleId) || !name) return null;
+
+  const items = [];
+  const slots = new Set();
+  const pids = new Set();
+
+  for (const x of (Array.isArray(l.items) ? l.items : []).slice(0, 5)) {
+    const pid = str(x && x.pid, 40);
+    const slot = str(x && x.slot, 10);
+    const vid = str(x && x.vid, 40).toLowerCase();
+    if (!PID.test(pid) || !SLOTS.includes(slot) || slots.has(slot) || pids.has(pid)) return null;
+    if (vid && !UUID.test(vid)) return null;
+
+    slots.add(slot);
+    pids.add(pid);
+    items.push({ pid, slot, vid: vid || null });
+  }
+  if (items.length < 2) return null;
+
+  return {
+    id,
+    style_id: styleId,
+    name,
+    discount: int(l.discount, 0, 90),
+    items,
+    is_active: l.is_active !== false,
+    sort: int(l.sort, 0, 10000)
+  };
 }
 
 const upsert = (env, table, conflict, row) =>
@@ -183,11 +258,71 @@ export async function onRequestPost({ request, env }) {
     } else if (body.action === "saveCategory") {
       const name = str(body.name, 40);
       if (!name) return json({ error: "Nom yo'q" }, 400);
-      r = await upsert(env, "categories", "name", { name, is_open: Boolean(body.open), sort: int(body.sort, 0, 1000) });
+      const row = { name, is_open: Boolean(body.open), sort: int(body.sort, 0, 1000) };
+      // Rasm kaliti kelmasa tegilmaydi; bo'sh qator = rasmni olib tashlash
+      if (body.image !== undefined) {
+        const img = str(body.image, 500);
+        row.image = FILE_ID.test(img) || URL_OK.test(img) ? img : null;
+      }
+      r = await upsert(env, "categories", "name", row);
     } else if (body.action === "deleteCategory") {
       const name = str(body.name, 40);
       if (!name) return json({ error: "Nom yo'q" }, 400);
       r = await sb(env, `categories?name=eq.${encodeURIComponent(name)}`, "DELETE");
+    } else if (body.action === "saveStyle") {
+      const id = str(body.id, 40);
+      const name = str(body.name, 40);
+      if (!PID.test(id) || !name) return json({ error: "Stil ma'lumoti noto'g'ri" }, 400);
+      const row = { id, name, is_open: body.open !== false, sort: int(body.sort, 0, 1000) };
+      if (body.image !== undefined) row.image = cleanOne(body.image);
+      r = await upsert(env, "styles", "id", row);
+    } else if (body.action === "deleteStyle") {
+      const id = str(body.id, 40);
+      if (!PID.test(id)) return json({ error: "id yo'q" }, 400);
+      r = await sb(env, `styles?id=eq.${encodeURIComponent(id)}`, "DELETE");
+    } else if (body.action === "saveLook") {
+      const l = cleanLook(body.look);
+      if (!l) return json({ error: "Set ma'lumoti noto'g'ri (kamida 2 ta kiyim, har joyda bittadan)" }, 400);
+      r = await upsert(env, "looks", "id", l);
+    } else if (body.action === "deleteLook") {
+      const id = str(body.id, 40);
+      if (!PID.test(id)) return json({ error: "id yo'q" }, 400);
+      r = await sb(env, `looks?id=eq.${encodeURIComponent(id)}`, "DELETE");
+    } else if (body.action === "listPromos") {
+      r = await sb(env, "promo_codes?select=*&order=created_at.desc&limit=200");
+      if (r.ok) extra = { promos: await r.json() };
+    } else if (body.action === "savePromo") {
+      const p = cleanPromo(body.promo);
+      if (!p) return json({ error: "Promokod ma'lumoti noto'g'ri" }, 400);
+      r = await upsert(env, "promo_codes", "code", p);
+    } else if (body.action === "deletePromo") {
+      const code = cleanCode(body.code);
+      if (!code) return json({ error: "Kod noto'g'ri" }, 400);
+      r = await sb(env, `promo_codes?code=eq.${encodeURIComponent(code)}`, "DELETE");
+    } else if (body.action === "saveSettings") {
+      const rows = [
+        { key: "cashback_percent", value: String(int(body.cashback_percent, 0, 50)) },
+        { key: "referral_bonus", value: String(int(body.referral_bonus, 0, 10000000)) },
+        { key: "bonus_max_percent", value: String(int(body.bonus_max_percent, 0, 100)) }
+      ];
+      r = await upsert(env, "app_settings", "key", rows);
+    } else if (body.action === "getSettings") {
+      r = await sb(env, "app_settings?select=key,value");
+      if (r.ok) {
+        const out = { ...DEFAULTS };
+        for (const row of await r.json()) {
+          if (row.key in out && /^\d{1,9}$/.test(String(row.value))) out[row.key] = Number(row.value);
+        }
+        extra = { settings: out };
+      }
+    } else if (body.action === "stats") {
+      const now = Date.now();
+      r = await sb(
+        env,
+        "orders?select=id,tg_user_id,total,status,items,created_at,discount,bonus_used,cashback,ref_reward" +
+          `&created_at=gte.${encodeURIComponent(sinceIso(now))}&order=created_at.desc&limit=5000`
+      );
+      if (r.ok) extra = { stats: buildStats(await r.json(), now) };
     } else {
       return json({ error: "Noma'lum amal" }, 400);
     }

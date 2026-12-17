@@ -16,23 +16,28 @@ export async function onRequestPost({ request, env }) {
   if (buf.length < 100) return json({ error: "Rasm noto'g'ri" }, 400);
   if (buf.length > MAX_BYTES) return json({ error: "Rasm juda katta" }, 413);
 
-  // JPEG imzosi: FF D8 FF
-  if (!(buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff)) {
-    return json({ error: "Faqat JPEG qabul qilinadi" }, 400);
+  // JPEG imzosi: FF D8 FF. PNG imzosi: 89 50 4E 47 (fonsiz rasm; shaffoflik saqlansin uchun hujjat sifatida yuboriladi)
+  const jpeg = buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  const png = buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  if (!jpeg && !png) {
+    return json({ error: "Faqat JPEG yoki PNG qabul qilinadi" }, 400);
   }
 
   try {
     const form = new FormData();
     form.append("chat_id", env.CHANNEL_ID);
     form.append("disable_notification", "true");
-    form.append("photo", new Blob([buf], { type: "image/jpeg" }), "p.jpg");
+    form.append(png ? "document" : "photo", new Blob([buf], { type: png ? "image/png" : "image/jpeg" }), png ? "p.png" : "p.jpg");
 
-    const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendPhoto`, {
+    const r = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/${png ? "sendDocument" : "sendPhoto"}`, {
       method: "POST",
       body: form
     });
     const j = await r.json();
 
+    if (png && j.ok && j.result && j.result.document) {
+      return json({ file_id: j.result.document.file_id });
+    }
     if (!j.ok || !j.result || !j.result.photo || !j.result.photo.length) {
       return json({ error: "Telegram: " + (j.description || "xatolik") }, 502);
     }

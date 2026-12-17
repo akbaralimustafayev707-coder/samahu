@@ -14,7 +14,7 @@ export async function onRequestGet({ request, env }) {
   try {
     const r = await sb(
       env,
-      `orders?select=id,items,total,delivery,address,pay,status,created_at&tg_user_id=eq.${uid}&order=created_at.desc&limit=50`
+      `orders?select=id,items,total,paid,discount,promo_code,bonus_used,cashback,delivery,address,pay,status,created_at&tg_user_id=eq.${uid}&order=created_at.desc&limit=50`
     );
     if (!r.ok) throw new Error("db");
     return json({ orders: await r.json() });

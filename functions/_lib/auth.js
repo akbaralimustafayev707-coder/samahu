@@ -29,7 +29,7 @@ export const json = (data, status = 200) =>
     headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" }
   });
 
-async function parseUser(initData, token) {
+async function parseInit(initData, token) {
   if (!token || !initData || initData.length > 4096) return null;
 
   const params = new URLSearchParams(initData);
@@ -50,15 +50,22 @@ async function parseUser(initData, token) {
   if (!(age < 86400)) return null; // 24 soatdan eski bo'lsa yaroqsiz
 
   try {
-    return JSON.parse(params.get("user") || "null");
+    const user = JSON.parse(params.get("user") || "null");
+    return user ? { user, startParam: String(params.get("start_param") || "").slice(0, 64) } : null;
   } catch (e) {
     return null;
   }
 }
 
+// Imzosi to'g'ri bo'lsa { user, startParam }: startParam = t.me/bot/app?startapp=... dagi qiymat
+export const getInit = (request, env) =>
+  parseInit(request.headers.get("x-telegram-init-data") || "", env.BOT_TOKEN);
+
 // Telegram ichidan kirgan har qanday haqiqiy foydalanuvchi (imzosi to'g'ri bo'lsa)
-export const getUser = (request, env) =>
-  parseUser(request.headers.get("x-telegram-init-data") || "", env.BOT_TOKEN);
+export const getUser = async (request, env) => {
+  const init = await getInit(request, env);
+  return init ? init.user : null;
+};
 
 // Admin bo'lsa { user }, bo'lmasa { error: Response } qaytaradi
 export async function requireAdmin(request, env) {

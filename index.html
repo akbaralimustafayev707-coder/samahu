@@ -2960,6 +2960,488 @@
       border: 0;
       padding: 0;
     }
+
+    /* ===== Bonus, promokod, checkout qatorlari, statistika ===== */
+    .co-sw {
+      margin-bottom: 0;
+      border-radius: 0;
+    }
+
+    .co-sw + .co-sw {
+      margin-top: 12px;
+    }
+
+    .co-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--card);
+    }
+
+    .co-row .thumb {
+      width: 52px;
+      height: 68px;
+      flex: none;
+    }
+
+    .co-row.bad .name {
+      color: var(--sale);
+    }
+
+    .co-end {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .co-x {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin: -10px -10px -4px 0;
+      border: 0;
+      background: none;
+      color: var(--soft);
+    }
+
+    .co-x svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .cq {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+    }
+
+    .cq button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 20px;
+    }
+
+    .cq button:disabled {
+      opacity: 0.3;
+    }
+
+    .cq b {
+      min-width: 22px;
+      text-align: center;
+    }
+
+    .tot2 {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: var(--soft);
+    }
+
+    .tot2 b {
+      color: var(--ink);
+    }
+
+    .promo-ok {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--chip);
+      font-weight: 600;
+    }
+
+    .promo-ok .link {
+      min-height: 44px;
+    }
+
+    .bonus-card .bn-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .bn-sum {
+      font-family: var(--serif, Georgia, serif);
+      font-size: 26px;
+    }
+
+    .bn-inv {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hair);
+    }
+
+    .bn-inv .btn {
+      margin-top: 10px;
+    }
+
+    .stg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .stg > div {
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: var(--chip);
+      text-align: center;
+    }
+
+    .stg b {
+      display: block;
+      font-size: 17px;
+    }
+
+    .stg .sub {
+      font-size: 12px;
+    }
+
+    .bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 96px;
+      margin-top: 8px;
+    }
+
+    .bars > div {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      height: 100%;
+      gap: 4px;
+      font-size: 11px;
+      color: var(--soft);
+    }
+
+    .bars i {
+      display: block;
+      width: 100%;
+      min-height: 3px;
+      border-radius: 6px 6px 2px 2px;
+      background: var(--accent);
+    }
+
+    .prow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--hair);
+    }
+
+    .prow:first-of-type {
+      border-top: 0;
+    }
+
+    .adgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ===== To'lov belgisi, bekor qilish, bo'lim rasmi ===== */
+    .pd {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      background: var(--chip);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pd.on {
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .ord-cancel {
+      margin-top: 10px;
+      color: var(--sale);
+    }
+
+    .cat-th {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 52px;
+      height: 52px;
+      overflow: hidden;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      background: var(--chip) center / cover no-repeat;
+      color: var(--soft);
+    }
+
+    .cat-th svg {
+      width: 20px;
+      height: 20px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+    }
+
+    .cr {
+      flex-wrap: wrap;
+    }
+
+    /* ===== Stillar, setlar, shablon ===== */
+    .tpl {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      background: var(--chip);
+      overflow: hidden;
+    }
+
+    .slot {
+      position: absolute;
+      transition: opacity 0.25s, filter 0.25s;
+    }
+
+    .slot.off {
+      opacity: 0.18;
+      filter: grayscale(1);
+    }
+
+    .slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: opacity 0.28s;
+    }
+
+    .slot img.in {
+      opacity: 0;
+    }
+
+    .slot img.nocut {
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .s-top { left: 4%; top: 3%; width: 56%; height: 42%; }
+    .s-acc1 { right: 4%; top: 3%; width: 34%; height: 18%; }
+    .s-acc2 { right: 4%; top: 23%; width: 34%; height: 24%; }
+    .s-bottom { left: 6%; bottom: 3%; width: 48%; height: 50%; }
+    .s-shoes { right: 4%; bottom: 3%; width: 40%; height: 36%; }
+
+    .tpl.edit .slot {
+      display: grid;
+      place-items: center;
+      border: 2px dashed var(--line);
+      border-radius: 14px;
+      background: none;
+      color: var(--soft);
+      font-size: 12px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .tpl.edit .slot.sel {
+      border-color: var(--accent);
+    }
+
+    .tpl.edit .slot img {
+      padding: 4px;
+    }
+
+    .lkgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .lkcard {
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .lkcard .tpl {
+      border: 1px solid var(--line);
+    }
+
+    .lkcard b,
+    .lkcard span {
+      display: block;
+      margin-top: 6px;
+    }
+
+    .lkcard s {
+      color: var(--soft);
+      font-size: 13px;
+    }
+
+    .lkcard .pr {
+      font-weight: 700;
+    }
+
+    .lk-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: var(--sale);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .lk-item {
+      padding: 12px 0;
+      border-top: 1px solid var(--hair);
+    }
+
+    .lk-item:first-child {
+      border-top: 0;
+    }
+
+    .lk-item.off .lk-opts {
+      opacity: 0.4;
+    }
+
+    .lk-h {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .chk {
+      display: grid;
+      place-items: center;
+      flex: none;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: none;
+      padding: 0;
+    }
+
+    .chk i {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      border: 2px solid var(--line);
+      border-radius: 8px;
+      color: transparent;
+      font-style: normal;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .chk.on i {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .lk-opts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 4px 0 0 54px;
+    }
+
+    .lk-opts .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--line) center / cover;
+    }
+
+    .lk-total {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .lk-total b {
+      font-family: var(--serif, Georgia, serif);
+      font-size: 26px;
+    }
+
+    .cutth {
+      width: 72px;
+      height: 72px;
+      flex: none;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      background: repeating-conic-gradient(var(--chip) 0 25%, transparent 0 50%) 0 0 / 14px 14px;
+      color: var(--soft);
+      font-size: 24px;
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+
+    .cutth img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .cutbox {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .pk {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 6px 4px;
+      border: 0;
+      border-top: 1px solid var(--hair);
+      background: none;
+      color: var(--ink);
+      text-align: left;
+    }
+
+    .pk:disabled {
+      opacity: 0.45;
+    }
+
+    .pk .th {
+      width: 40px;
+      height: 50px;
+      flex: none;
+    }
   </style>
 </head>
 <body>
@@ -2991,14 +3473,14 @@
 
   <script>
     // ====== SOZLAMALAR (shu yerni o'zgartiring) ======
-    const ADMIN_ID = 8730231344;                        // sizning Telegram ID'ingiz (@userinfobot dan oling)
-    const ADMIN_USERNAME = "aest003"; // mijoz yozadigan akkaunt (@ belgisiz)
+    const ADMIN_ID = 0;                        // sizning Telegram ID'ingiz (@userinfobot dan oling)
+    const ADMIN_USERNAME = "sizning_username"; // mijoz yozadigan akkaunt (@ belgisiz)
     const CHANNEL_USERNAME = "";               // Telegram kanalingiz (@ belgisiz), bo'sh bo'lsa tugma chiqmaydi
     const SHOP_NAME = "Samahu";
 
     // Supabase (Project Settings > API). Bu yerga faqat ANON (public) kalit qo'yiladi.
-    const SUPABASE_URL = "https://imgswccogjwwxxestedy.supabase.co";       // masalan: https://abcdxyz.supabase.co
-    const SUPABASE_ANON_KEY = "sb_publishable_KgUhpk1Lz0o5Ogi0pt1Vbg_Jk0h5Vxy";  // anon public key (service_role EMAS!)
+    const SUPABASE_URL = "";       // masalan: https://abcdxyz.supabase.co
+    const SUPABASE_ANON_KEY = "";  // anon public key (service_role EMAS!)
 
     // index.html va /api bir joyda (Cloudflare Pages) bo'lsa bo'sh qoldiring
     const API_BASE = "";
@@ -3405,7 +3887,133 @@
         "ad.tierQtyLbl": "Necha dona va undan ko'p",
         "ad.tierPctLbl": "Necha % arzon",
         "ad.stockLbl": "Qoldiq:",
-        "ad.stockUnl": "Qoldiq cheksiz"
+        "ad.stockUnl": "Qoldiq cheksiz",
+
+        // ----- Bonus, promokod, statistika -----
+        "co.promo": "Promokod",
+        "co.promoPh": "Promokodni yozing",
+        "co.promoApply": "Qo'llash",
+        "co.promoOk": "Promokod qo'llandi",
+        "co.promoLine": "Promokod {c} (−{p}%)",
+        "co.useBonus": "Bonus bilan to'lash",
+        "co.bonusInfo": "Balans: {b}. Bu buyurtmada −{a}",
+        "co.bonusLine": "Bonus",
+        "co.toPay": "To'lanadi",
+        "co.qtyMax": "Omborda faqat {n} ta bor",
+        "bn.title": "Bonus balansi",
+        "bn.info": "Har bir yetkazilgan buyurtmadan {p}% bonus qaytadi. Buyurtmaning {m}% igacha bonus bilan to'lash mumkin.",
+        "bn.inviteTitle": "Do'stni taklif qiling",
+        "bn.inviteInfo": "Do'stingiz birinchi buyurtmasini olsa, sizga {x} bonus beriladi. Taklif qilganlar: {n}",
+        "bn.inviteBtn": "Havolani ulashish",
+        "bn.inviteText": "SAMAHU do'koniga taklif qilaman!",
+        "bn.copied": "Havola nusxalandi",
+        "or.bonusUsed": "Bonus: −{x}",
+        "or.promoUsed": "Promokod {c}: −{x}",
+        "or.cashback": "Keshbek: +{x}",
+        "ad.stats": "Statistika",
+        "ad.promos": "Promokod va bonus",
+        "st2.today": "Bugun",
+        "st2.week": "7 kun",
+        "st2.month": "30 kun",
+        "st2.orders": "buyurtma",
+        "st2.days": "Oxirgi 7 kun (so'm)",
+        "st2.status": "Holatlar (30 kun)",
+        "st2.top": "Eng ko'p sotilgan",
+        "st2.pcs": "{n} dona",
+        "st2.bonus": "Bonus va chegirmalar (30 kun)",
+        "st2.spent": "Bonus ishlatildi",
+        "st2.cashback": "Keshbek berildi",
+        "st2.referral": "Taklif mukofoti",
+        "st2.promoDisc": "Promokod chegirmasi",
+        "st2.customers": "Mijozlar (30 kun)",
+        "st2.sumNote": "Bekor qilinganlar hisobga olinmagan",
+        "st2.delivered": "yetkazildi",
+        "pm.title": "Promokodlar",
+        "pm.code": "Kod (harf, raqam)",
+        "pm.pct": "Necha % arzon",
+        "pm.max": "Necha marta (bo'sh = cheksiz)",
+        "pm.exp": "Muddati (ixtiyoriy)",
+        "pm.add": "Promokod qo'shish",
+        "pm.uses": "ishlatildi {n}",
+        "pm.until": "{d} gacha",
+        "pm.empty": "Hali promokod yo'q",
+        "pm.bad": "Kod 3-20 ta harf/raqam bo'lsin, foiz 1-90",
+        "pm.delQ": "Promokod o'chirilsinmi?",
+        "pm.settings": "Bonus sozlamalari",
+        "pm.cb": "Keshbek, %",
+        "pm.ref": "Taklif mukofoti (so'm)",
+        "pm.maxp": "Bonus bilan to'lash chegarasi, %",
+        "pm.save": "Saqlash",
+        "pm.saved": "Saqlandi ✓",
+        "ad.loadFail": "Yuklab bo'lmadi",
+
+        // ----- To'lov, bekor qilish, bo'lim rasmi -----
+        "or.paid": "To'langan",
+        "or.unpaid": "To'lanmagan",
+        "or.cancel": "Buyurtmani bekor qilish",
+        "or.cancelQ": "Buyurtma bekor qilinsinmi?",
+        "or.cancelDone": "Buyurtma bekor qilindi",
+        "or.paidNote": "Buyurtma to'langan. Bekor qilish uchun menejer bilan bog'laning.",
+        "or.contact": "Menejerga yozish",
+        "or.changed": "Buyurtma №{id}: {s}",
+        "ad.catPhoto": "Rasm qo'yish",
+        "ad.catPhotoDel": "Rasmni olib tashlash",
+        "ad.catPhotoSet": "Bo'lim rasmi saqlandi",
+
+        // ----- Stillar va setlar -----
+        "nav.styles": "Stillar",
+        "lk.title": "Stillar",
+        "lk.empty": "Hozircha stillar yo'q",
+        "lk.sets": "{n} ta set",
+        "lk.noSets": "Bu stilda hozircha set yo'q",
+        "lk.contains": "Set tarkibi",
+        "lk.only": "Faqat shuni olish",
+        "lk.add": "Savatga · {p}",
+        "lk.none": "Kamida bitta kiyimni tanlang",
+        "lk.pickSize": "{n}: razmer tanlang",
+        "lk.out": "{n}: tugagan",
+        "lk.partial": "Chegirma faqat to'liq set uchun ({d}%)",
+        "lk.full": "To'liq set: −{d}%",
+        "lk.tag": "Set −{d}%",
+        "lk.slot.top": "Ustki kiyim",
+        "lk.slot.acc1": "Aksessuar 1",
+        "lk.slot.acc2": "Aksessuar 2",
+        "lk.slot.bottom": "Shim / yubka",
+        "lk.slot.shoes": "Oyoq kiyim",
+        "lk.added": "Set savatga qo'shildi",
+        "ad.looks": "Stillar va setlar",
+        "al.styles": "Stillar",
+        "al.styleName": "Yangi stil nomi (masalan: Old money)",
+        "al.addStyle": "Stil qo'shish",
+        "al.sets": "Setlar",
+        "al.newSet": "Yangi set",
+        "al.needStyle": "Avval stil qo'shing",
+        "al.noSets": "Hali set yo'q",
+        "al.styleDelQ": "Stil va uning barcha setlari o'chirilsinmi?",
+        "al.setDelQ": "Set o'chirilsinmi?",
+        "al.hidden": "yashirin",
+        "le.title": "Set yaratish",
+        "le.hint": "Joyni bosing, kiyim tanlang. Tizim shablonni o'zi tayyorlaydi.",
+        "le.name": "Set nomi",
+        "le.style": "Stil",
+        "le.discount": "Butun setga chegirma, %",
+        "le.pick": "{s} uchun kiyim tanlang",
+        "le.search": "Qidirish",
+        "le.needCut": "Fonsiz rasm kerak",
+        "le.clear": "Bo'shatish",
+        "le.defColor": "Asosiy rang",
+        "le.price": "Alohida: {a} → set narxi: {b}",
+        "le.min2": "Kamida 2 ta kiyim tanlang",
+        "le.needName": "Set nomini yozing",
+        "le.needStyle": "Stilni tanlang",
+        "le.active": "Mijozlarga ko'rsatish",
+        "le.saved": "Set saqlandi ✓",
+        "le.del": "Setni o'chirish",
+        "cut.title": "Fonsiz rasm (PNG), set shabloni uchun",
+        "cut.hint": "Setga qo'shiladigan kiyimlar uchun kerak. Fonsiz bo'lmasa, bu kiyim setga qo'shilmaydi.",
+        "cut.add": "Fonsiz rasm yuklash",
+        "cut.rm": "Olib tashlash",
+        "cut.fail": "Yuklab bo'lmadi: {e}"
       },
       ru: {
         // ----- Umumiy -----
@@ -3692,7 +4300,133 @@
         "ad.tierQtyLbl": "От скольки штук",
         "ad.tierPctLbl": "Скидка, %",
         "ad.stockLbl": "Остаток:",
-        "ad.stockUnl": "Остаток без лимита"
+        "ad.stockUnl": "Остаток без лимита",
+
+        // ----- Bonus, promokod, statistika -----
+        "co.promo": "Промокод",
+        "co.promoPh": "Введите промокод",
+        "co.promoApply": "Применить",
+        "co.promoOk": "Промокод применён",
+        "co.promoLine": "Промокод {c} (−{p}%)",
+        "co.useBonus": "Оплатить бонусами",
+        "co.bonusInfo": "Баланс: {b}. В этом заказе −{a}",
+        "co.bonusLine": "Бонусы",
+        "co.toPay": "К оплате",
+        "co.qtyMax": "На складе только {n} шт.",
+        "bn.title": "Бонусный баланс",
+        "bn.info": "С каждого доставленного заказа возвращается {p}% бонусами. Бонусами можно оплатить до {m}% заказа.",
+        "bn.inviteTitle": "Пригласите друга",
+        "bn.inviteInfo": "Когда друг получит первый заказ, вы получите {x} бонусов. Приглашено: {n}",
+        "bn.inviteBtn": "Поделиться ссылкой",
+        "bn.inviteText": "Приглашаю в магазин SAMAHU!",
+        "bn.copied": "Ссылка скопирована",
+        "or.bonusUsed": "Бонусы: −{x}",
+        "or.promoUsed": "Промокод {c}: −{x}",
+        "or.cashback": "Кэшбэк: +{x}",
+        "ad.stats": "Статистика",
+        "ad.promos": "Промокоды и бонусы",
+        "st2.today": "Сегодня",
+        "st2.week": "7 дней",
+        "st2.month": "30 дней",
+        "st2.orders": "заказов",
+        "st2.days": "Последние 7 дней (сум)",
+        "st2.status": "Статусы (30 дней)",
+        "st2.top": "Самые продаваемые",
+        "st2.pcs": "{n} шт.",
+        "st2.bonus": "Бонусы и скидки (30 дней)",
+        "st2.spent": "Бонусов потрачено",
+        "st2.cashback": "Выдано кэшбэка",
+        "st2.referral": "Награды за приглашения",
+        "st2.promoDisc": "Скидки по промокодам",
+        "st2.customers": "Клиенты (30 дней)",
+        "st2.sumNote": "Отменённые не учтены",
+        "st2.delivered": "доставлено",
+        "pm.title": "Промокоды",
+        "pm.code": "Код (буквы, цифры)",
+        "pm.pct": "Скидка, %",
+        "pm.max": "Сколько раз (пусто = без лимита)",
+        "pm.exp": "Срок (необязательно)",
+        "pm.add": "Добавить промокод",
+        "pm.uses": "использован {n}",
+        "pm.until": "до {d}",
+        "pm.empty": "Промокодов пока нет",
+        "pm.bad": "Код 3-20 букв/цифр, процент 1-90",
+        "pm.delQ": "Удалить промокод?",
+        "pm.settings": "Настройки бонусов",
+        "pm.cb": "Кэшбэк, %",
+        "pm.ref": "Награда за приглашение (сум)",
+        "pm.maxp": "Лимит оплаты бонусами, %",
+        "pm.save": "Сохранить",
+        "pm.saved": "Сохранено ✓",
+        "ad.loadFail": "Не удалось загрузить",
+
+        // ----- To'lov, bekor qilish, bo'lim rasmi -----
+        "or.paid": "Оплачен",
+        "or.unpaid": "Не оплачен",
+        "or.cancel": "Отменить заказ",
+        "or.cancelQ": "Отменить заказ?",
+        "or.cancelDone": "Заказ отменён",
+        "or.paidNote": "Заказ оплачен. Для отмены свяжитесь с менеджером.",
+        "or.contact": "Написать менеджеру",
+        "or.changed": "Заказ №{id}: {s}",
+        "ad.catPhoto": "Добавить фото",
+        "ad.catPhotoDel": "Убрать фото",
+        "ad.catPhotoSet": "Фото раздела сохранено",
+
+        // ----- Stillar va setlar -----
+        "nav.styles": "Стили",
+        "lk.title": "Стили",
+        "lk.empty": "Стилей пока нет",
+        "lk.sets": "{n} сет.",
+        "lk.noSets": "В этом стиле пока нет сетов",
+        "lk.contains": "Состав сета",
+        "lk.only": "Купить только это",
+        "lk.add": "В корзину · {p}",
+        "lk.none": "Выберите хотя бы одну вещь",
+        "lk.pickSize": "{n}: выберите размер",
+        "lk.out": "{n}: нет в наличии",
+        "lk.partial": "Скидка только на полный сет ({d}%)",
+        "lk.full": "Полный сет: −{d}%",
+        "lk.tag": "Сет −{d}%",
+        "lk.slot.top": "Верх",
+        "lk.slot.acc1": "Аксессуар 1",
+        "lk.slot.acc2": "Аксессуар 2",
+        "lk.slot.bottom": "Низ",
+        "lk.slot.shoes": "Обувь",
+        "lk.added": "Сет добавлен в корзину",
+        "ad.looks": "Стили и сеты",
+        "al.styles": "Стили",
+        "al.styleName": "Название стиля (например: Old money)",
+        "al.addStyle": "Добавить стиль",
+        "al.sets": "Сеты",
+        "al.newSet": "Новый сет",
+        "al.needStyle": "Сначала добавьте стиль",
+        "al.noSets": "Сетов пока нет",
+        "al.styleDelQ": "Удалить стиль и все его сеты?",
+        "al.setDelQ": "Удалить сет?",
+        "al.hidden": "скрыт",
+        "le.title": "Создание сета",
+        "le.hint": "Нажмите на место и выберите вещь. Шаблон соберётся сам.",
+        "le.name": "Название сета",
+        "le.style": "Стиль",
+        "le.discount": "Скидка на весь сет, %",
+        "le.pick": "Выберите вещь: {s}",
+        "le.search": "Поиск",
+        "le.needCut": "Нужно фото без фона",
+        "le.clear": "Очистить",
+        "le.defColor": "Основной цвет",
+        "le.price": "По отдельности: {a} → цена сета: {b}",
+        "le.min2": "Выберите минимум 2 вещи",
+        "le.needName": "Введите название сета",
+        "le.needStyle": "Выберите стиль",
+        "le.active": "Показывать клиентам",
+        "le.saved": "Сет сохранён ✓",
+        "le.del": "Удалить сет",
+        "cut.title": "Фото без фона (PNG) для шаблона сета",
+        "cut.hint": "Нужно для вещей, которые входят в сеты. Без него вещь нельзя добавить в сет.",
+        "cut.add": "Загрузить фото без фона",
+        "cut.rm": "Убрать",
+        "cut.fail": "Не удалось загрузить: {e}"
       },
       en: {
         // ----- Umumiy -----
@@ -3979,7 +4713,133 @@
         "ad.tierQtyLbl": "From how many pieces",
         "ad.tierPctLbl": "Discount, %",
         "ad.stockLbl": "Stock:",
-        "ad.stockUnl": "Unlimited stock"
+        "ad.stockUnl": "Unlimited stock",
+
+        // ----- Bonus, promokod, statistika -----
+        "co.promo": "Promo code",
+        "co.promoPh": "Enter promo code",
+        "co.promoApply": "Apply",
+        "co.promoOk": "Promo code applied",
+        "co.promoLine": "Promo code {c} (−{p}%)",
+        "co.useBonus": "Pay with bonus",
+        "co.bonusInfo": "Balance: {b}. In this order −{a}",
+        "co.bonusLine": "Bonus",
+        "co.toPay": "To pay",
+        "co.qtyMax": "Only {n} in stock",
+        "bn.title": "Bonus balance",
+        "bn.info": "You get {p}% back as bonus on every delivered order. Bonus can cover up to {m}% of an order.",
+        "bn.inviteTitle": "Invite a friend",
+        "bn.inviteInfo": "When your friend receives their first order, you get {x} bonus. Invited: {n}",
+        "bn.inviteBtn": "Share the link",
+        "bn.inviteText": "Join me at the SAMAHU shop!",
+        "bn.copied": "Link copied",
+        "or.bonusUsed": "Bonus: −{x}",
+        "or.promoUsed": "Promo code {c}: −{x}",
+        "or.cashback": "Cashback: +{x}",
+        "ad.stats": "Statistics",
+        "ad.promos": "Promo codes and bonus",
+        "st2.today": "Today",
+        "st2.week": "7 days",
+        "st2.month": "30 days",
+        "st2.orders": "orders",
+        "st2.days": "Last 7 days (UZS)",
+        "st2.status": "Statuses (30 days)",
+        "st2.top": "Best sellers",
+        "st2.pcs": "{n} pcs",
+        "st2.bonus": "Bonus and discounts (30 days)",
+        "st2.spent": "Bonus spent",
+        "st2.cashback": "Cashback given",
+        "st2.referral": "Referral rewards",
+        "st2.promoDisc": "Promo discounts",
+        "st2.customers": "Customers (30 days)",
+        "st2.sumNote": "Cancelled orders are excluded",
+        "st2.delivered": "delivered",
+        "pm.title": "Promo codes",
+        "pm.code": "Code (letters, digits)",
+        "pm.pct": "Discount, %",
+        "pm.max": "Max uses (empty = unlimited)",
+        "pm.exp": "Expires (optional)",
+        "pm.add": "Add promo code",
+        "pm.uses": "used {n}",
+        "pm.until": "until {d}",
+        "pm.empty": "No promo codes yet",
+        "pm.bad": "Code: 3-20 letters/digits, percent 1-90",
+        "pm.delQ": "Delete the promo code?",
+        "pm.settings": "Bonus settings",
+        "pm.cb": "Cashback, %",
+        "pm.ref": "Referral reward (UZS)",
+        "pm.maxp": "Max share paid by bonus, %",
+        "pm.save": "Save",
+        "pm.saved": "Saved ✓",
+        "ad.loadFail": "Couldn't load",
+
+        // ----- To'lov, bekor qilish, bo'lim rasmi -----
+        "or.paid": "Paid",
+        "or.unpaid": "Not paid",
+        "or.cancel": "Cancel the order",
+        "or.cancelQ": "Cancel this order?",
+        "or.cancelDone": "Order cancelled",
+        "or.paidNote": "The order is paid. To cancel it, please contact the manager.",
+        "or.contact": "Message the manager",
+        "or.changed": "Order #{id}: {s}",
+        "ad.catPhoto": "Add photo",
+        "ad.catPhotoDel": "Remove photo",
+        "ad.catPhotoSet": "Category photo saved",
+
+        // ----- Stillar va setlar -----
+        "nav.styles": "Styles",
+        "lk.title": "Styles",
+        "lk.empty": "No styles yet",
+        "lk.sets": "{n} sets",
+        "lk.noSets": "No sets in this style yet",
+        "lk.contains": "What's in the set",
+        "lk.only": "Buy only this",
+        "lk.add": "Add to cart · {p}",
+        "lk.none": "Pick at least one item",
+        "lk.pickSize": "{n}: pick a size",
+        "lk.out": "{n}: sold out",
+        "lk.partial": "Discount applies to the full set only ({d}%)",
+        "lk.full": "Full set: −{d}%",
+        "lk.tag": "Set −{d}%",
+        "lk.slot.top": "Top",
+        "lk.slot.acc1": "Accessory 1",
+        "lk.slot.acc2": "Accessory 2",
+        "lk.slot.bottom": "Bottom",
+        "lk.slot.shoes": "Shoes",
+        "lk.added": "Set added to cart",
+        "ad.looks": "Styles and sets",
+        "al.styles": "Styles",
+        "al.styleName": "New style name (e.g. Old money)",
+        "al.addStyle": "Add style",
+        "al.sets": "Sets",
+        "al.newSet": "New set",
+        "al.needStyle": "Add a style first",
+        "al.noSets": "No sets yet",
+        "al.styleDelQ": "Delete the style and all its sets?",
+        "al.setDelQ": "Delete this set?",
+        "al.hidden": "hidden",
+        "le.title": "Create a set",
+        "le.hint": "Tap a spot and pick an item. The template builds itself.",
+        "le.name": "Set name",
+        "le.style": "Style",
+        "le.discount": "Discount on the whole set, %",
+        "le.pick": "Pick an item for: {s}",
+        "le.search": "Search",
+        "le.needCut": "Needs a cutout photo",
+        "le.clear": "Clear",
+        "le.defColor": "Default color",
+        "le.price": "Separately: {a} → set price: {b}",
+        "le.min2": "Pick at least 2 items",
+        "le.needName": "Enter a set name",
+        "le.needStyle": "Pick a style",
+        "le.active": "Show to customers",
+        "le.saved": "Set saved ✓",
+        "le.del": "Delete set",
+        "cut.title": "Cutout photo (PNG) for set templates",
+        "cut.hint": "Needed for items used in sets. Without it the item can't be added to a set.",
+        "cut.add": "Upload cutout",
+        "cut.rm": "Remove",
+        "cut.fail": "Upload failed: {e}"
       }
     };
 
@@ -4198,9 +5058,24 @@
     const cartQtyOf = (pid, skip) =>
       state.cart.reduce((n, c, i) => (c.id === pid && i !== skip ? n + c.qty : n), 0);
 
+    // To'liq set savatda bo'lsa, set tegi bor qatorlarga set chegirmasi (serverdagi applyLooks bilan bir xil)
+    const lookPctOf = c => {
+      const L = c.look ? findLook(c.look) : null;
+      if (!L || !L.active || !L.items.length || !L.items.some(it => it.pid === c.id)) {
+        return 0;
+      }
+      const full = L.items.every(it => state.cart.some(x => x.look === L.id && x.id === it.pid));
+      return full ? L.discount : 0;
+    };
+
     const lineUnit = c => {
       const p = findProduct(c.id);
-      return p ? unitOf(p, findVariant(p, c.variantId), cartQtyOf(c.id, -1), c.size) : 0;
+      if (!p) {
+        return 0;
+      }
+      const u = unitOf(p, findVariant(p, c.variantId), cartQtyOf(c.id, -1), c.size);
+      const pct = lookPctOf(c);
+      return pct ? fp({ price: u, discount: pct }) : u;
     };
 
     // Savat qatoridagi muammo (bo'sh matn = muammo yo'q)
@@ -4226,7 +5101,7 @@
 
     const addLine = line => {
       const same = state.cart.find(c =>
-        c.id === line.id && (c.variantId || "") === (line.variantId || "") && c.size === line.size);
+        c.id === line.id && (c.variantId || "") === (line.variantId || "") && c.size === line.size && (c.look || "") === (line.look || ""));
       if (same) {
         same.qty = Math.min(999, same.qty + line.qty);
       } else {
@@ -4292,6 +5167,16 @@
       cart: load("samahu2_cart", []),
       profile: load("samahu2_profile", {}),
       favs: load("samahu3_favs", []),
+      styles: load("samahu3_styles", []),
+      looks: load("samahu3_looks", []),
+      styleId: null,
+      lookId: null,
+      lookSel: null,
+      lk: null,
+      promo: null,
+      useBonus: false,
+      me: null,
+      adm: {},
       openId: null,
       sel: null,
       multi: {},
@@ -4408,6 +5293,8 @@
     const cache = () => {
       save("samahu3_cats", state.cats);
       save("samahu3_products", state.products);
+      save("samahu3_styles", state.styles);
+      save("samahu3_looks", state.looks);
     };
 
     const openCats = () => state.cats.filter(c => c.open).map(c => c.name);
@@ -4416,6 +5303,21 @@
     const cartCount = () => validCart().reduce((n, c) => n + c.qty, 0);
 
     const cartTotal = () => state.cart.reduce((sum, c) => sum + lineUnit(c) * c.qty, 0);
+
+    // Promokod va bonus hisobi (server pricing.js bilan AYNAN bir xil)
+    const promoDisc = (sub, pct) => Math.floor((sub * pct) / 100 / 1000) * 1000;
+
+    const bonusCap = (payable, balance, maxPct) =>
+      Math.max(0, Math.min(balance, Math.floor((payable * maxPct) / 100 / 1000) * 1000));
+
+    const payCalc = () => {
+      const sub = cartTotal();
+      const disc = state.promo ? promoDisc(sub, state.promo.percent) : 0;
+      const me = state.me;
+      const avail = me ? bonusCap(sub - disc, me.balance, me.maxPercent) : 0;
+      const bonus = state.useBonus ? avail : 0;
+      return { sub, disc, avail, bonus, total: sub - disc - bonus };
+    };
 
     const isFav = id => state.favs.includes(id);
     const sheetOpen = () => $("sheet").classList.contains("show") && !$("sheet").classList.contains("out");
@@ -4462,12 +5364,14 @@
       state.loading = !state.products.length;
       state.failed = false;
       try {
-        const [cats, prods, vars] = await Promise.all([
+        const [cats, prods, vars, stylesRows, looksRows] = await Promise.all([
           sbGet("categories?select=*&order=sort.asc,name.asc"),
           sbGet("products?select=*&order=created_at.asc"),
-          sbGet("product_variants?select=*&order=sort.asc,created_at.asc").catch(() => [])
+          sbGet("product_variants?select=*&order=sort.asc,created_at.asc").catch(() => []),
+          sbGet("styles?select=*&order=sort.asc,name.asc").catch(() => null),
+          sbGet("looks?select=*&order=sort.asc,created_at.asc").catch(() => null)
         ]);
-        state.cats = cats.map(c => ({ name: c.name, open: c.is_open }));
+        state.cats = cats.map(c => ({ name: c.name, open: c.is_open, image: c.image || "" }));
         state.products = prods.map(p => ({
           id: p.id,
           name: p.name,
@@ -4477,6 +5381,7 @@
           sizes: p.sizes || [],
           images: p.images || [],
           bulk_tiers: p.bulk_tiers || null,
+          cutout: p.cutout || "",
           variants: vars.filter(v => v.product_id === p.id).map(v => ({
             id: v.id,
             version: v.version || "",
@@ -4487,16 +5392,26 @@
             images: v.images || [],
             stock: v.stock || {},
             sizePrices: v.size_prices || {},
+            cutout: v.cutout || "",
             active: v.is_active
           }))
         }));
+        if (stylesRows) {
+          state.styles = stylesRows.map(r => ({ id: r.id, name: r.name, image: r.image || "", open: r.is_open }));
+        }
+        if (looksRows) {
+          state.looks = looksRows.map(r => ({
+            id: r.id, styleId: r.style_id, name: r.name, discount: r.discount || 0,
+            items: Array.isArray(r.items) ? r.items : [], active: r.is_active, sort: r.sort || 0
+          }));
+        }
         cache();
       } catch (e) {
         ok = false;
         state.failed = !state.products.length;
       }
       state.loading = false;
-      const busy = state.tab === "admin" || state.tab === "pedit" || state.tab === "checkout" || sheetOpen();
+      const busy = ["admin", "pedit", "checkout", "ledit", "alooks", "look"].includes(state.tab) || sheetOpen();
       if (!busy) {
         render();
       }
@@ -5354,10 +6269,11 @@
       }
 
       return `<h2>${t("cats.title")}</h2>` + tiles.map(tile => {
+        const own = (state.cats.find(c => c.name === tile.key) || {}).image;
         const withImg = tile.items.find(p => cover(p));
         return `
           <div class="tile" data-act="goCat" data-v="${esc(tile.key)}">
-            ${withImg ? imgTag(cover(withImg)) : ""}
+            ${own ? imgTag(own) : (withImg ? imgTag(cover(withImg)) : "")}
             <svg class="tr" viewBox="-24 0 48 82" aria-hidden="true"><use href="#pine"/></svg>
             <div class="t">${esc(catLabel(tile.key))}</div>
             <div class="c">${t("n.items", { n: tile.items.length })}</div>
@@ -5365,16 +6281,214 @@
       }).join("");
     };
 
+    // ====== STILLAR VA SETLAR ======
+    const SLOTS = ["top", "acc1", "acc2", "bottom", "shoes"];
+    const findLook = id => state.looks.find(l => l.id === id);
+    const lookItems = l => (l.items || []).filter(it => findProduct(it.pid));
+    const lookReady = l => l.active && l.items.length >= 2 && lookItems(l).length === l.items.length;
+    const looksOf = sid => state.looks.filter(l => l.styleId === sid && lookReady(l));
+    const cutOf = (p, v) => (v && v.cutout) || p.cutout || "";
+
+    const defVar = (p, vid) => {
+      const vars = activeVars(p);
+      return vars.find(v => v.id === vid) || vars.find(v => !variantOut(p, v)) || vars[0] || null;
+    };
+
+    const defSize = (p, v) => p.sizes.find(z => stockOf(v, z) !== 0) || p.sizes[0] || "";
+
+    const lookSelDefault = l => {
+      const sel = {};
+      lookItems(l).forEach(it => {
+        const p = findProduct(it.pid);
+        const v = defVar(p, it.vid);
+        sel[it.pid] = { vid: v ? v.id : "", size: defSize(p, v), on: true };
+      });
+      return sel;
+    };
+
+    const lookCells = (l, sel) => lookItems(l).map(it => {
+      const p = findProduct(it.pid);
+      const s = sel[it.pid];
+      const v = findVariant(p, s.vid);
+      const cut = cutOf(p, v);
+      return { slot: it.slot, src: cut || vimg(p, v), cut: Boolean(cut), on: s.on };
+    });
+
+    // Set narxi: har bir kiyim narxi (serverdagidek alohida yaxlitlanadi). Chegirma faqat to'liq setga.
+    const lookPrice = (l, sel) => {
+      const items = lookItems(l);
+      let orig = 0;
+      let price = 0;
+      let n = 0;
+      items.forEach(it => {
+        const s = sel[it.pid];
+        if (!s.on) {
+          return;
+        }
+        const p = findProduct(it.pid);
+        const u = unitOf(p, findVariant(p, s.vid), 1, s.size);
+        orig += u;
+        price += fp({ price: u, discount: l.discount });
+        n += 1;
+      });
+      const full = n > 0 && n === items.length && l.discount > 0;
+      return { orig, price: full ? price : orig, full, n };
+    };
+
+    const tplHTML = (cells, cls) => `
+      <div class="tpl ${cls || ""}">${cells.map(c => `
+        <div class="slot s-${c.slot}${c.on === false ? " off" : ""}" data-slot="${c.slot}" data-src="${esc(c.src || "")}">${c.src ? `<img class="${c.cut ? "" : "nocut"}" src="${esc(imgSrc(c.src))}" alt="">` : ""}</div>`).join("")}
+      </div>`;
+
+    // Rang almashganda rasm silliq (xira bo'lib) almashadi
+    const tplSwap = (root, cells) => {
+      cells.forEach(c => {
+        const el = root.querySelector(".s-" + c.slot);
+        if (!el) {
+          return;
+        }
+        el.classList.toggle("off", c.on === false);
+        if ((el.dataset.src || "") === (c.src || "")) {
+          return;
+        }
+        el.dataset.src = c.src || "";
+        const old = el.querySelector("img");
+        const im = new Image();
+        im.className = "in" + (c.cut ? "" : " nocut");
+        im.alt = "";
+        im.onload = () => {
+          el.appendChild(im);
+          requestAnimationFrame(() => requestAnimationFrame(() => im.classList.remove("in")));
+          if (old) {
+            setTimeout(() => old.remove(), 320);
+          }
+        };
+        im.src = imgSrc(c.src);
+      });
+    };
+
+    const lookCard = l => {
+      const sel = lookSelDefault(l);
+      const pr = lookPrice(l, sel);
+      return `
+        <div class="lkcard" data-act="openLook" data-v="${esc(l.id)}">
+          ${tplHTML(lookCells(l, sel))}
+          <b>${esc(l.name)}</b>
+          <span class="pr">${pr.full ? `<s>${money(pr.orig)}</s> ` : ""}${money(pr.price)}${pr.full ? ` <i class="lk-badge">−${l.discount}%</i>` : ""}</span>
+        </div>`;
+    };
+
+    const stylesView = () => {
+      const open = state.styles.filter(s => s.open && looksOf(s.id).length);
+      const cur = state.styleId ? state.styles.find(s => s.id === state.styleId) : null;
+
+      if (cur) {
+        const list = looksOf(cur.id);
+        return `
+          <div class="top">
+            <button class="icon-btn" data-act="styleBack" aria-label="${attr("common.back")}">${IC.back}</button>
+            <h2>${esc(cur.name)}</h2>
+          </div>
+          ${list.length ? `<div class="lkgrid">${list.map(lookCard).join("")}</div>` : `<div class="empty">${t("lk.noSets")}</div>`}`;
+      }
+      if (!open.length) {
+        return `<h2>${t("lk.title")}</h2><div class="empty">${TREE}${state.loading ? t("common.loading") : t("lk.empty")}</div>`;
+      }
+      return `<h2>${t("lk.title")}</h2>` + open.map(s => `
+        <div class="tile" data-act="openStyle" data-v="${esc(s.id)}">
+          ${s.image ? imgTag(s.image) : ""}
+          <svg class="tr" viewBox="-24 0 48 82" aria-hidden="true"><use href="#pine"/></svg>
+          <div class="t">${esc(s.name)}</div>
+          <div class="c">${t("lk.sets", { n: looksOf(s.id).length })}</div>
+        </div>`).join("");
+    };
+
+    const lkRowsHTML = () => {
+      const l = findLook(state.lookId);
+      const sel = state.lookSel;
+      return lookItems(l).map(it => {
+        const p = findProduct(it.pid);
+        const s = sel[it.pid];
+        const v = findVariant(p, s.vid);
+        const unit = unitOf(p, v, 1, s.size);
+        const vars = activeVars(p);
+        const colors = vars.length > 1
+          ? vars.map(x => {
+            const out = variantOut(p, x);
+            const dot = x.images && x.images[0]
+              ? `<i class="dot" ${bgOf(x.images[0])}></i>`
+              : `<i class="dot" style="background:${/^#[0-9a-fA-F]{6}$/.test(x.hex) ? x.hex : "var(--line)"}"></i>`;
+            return `<button class="chip${x.id === s.vid ? " on" : ""}${out ? " off" : ""}" data-act="lkVar" data-v="${esc(it.pid)}:${esc(x.id)}"${out ? " disabled" : ""}>${dot}${esc(vlabel(x))}</button>`;
+          }).join("")
+          : "";
+        const sizes = p.sizes.map(z => {
+          const off = stockOf(v, z) === 0;
+          return `<button class="chip${z === s.size ? " on" : ""}${off ? " off" : ""}" data-act="lkSize" data-v="${esc(it.pid)}:${esc(z)}"${off ? " disabled" : ""}>${esc(z)}</button>`;
+        }).join("");
+
+        return `
+          <div class="lk-item${s.on ? "" : " off"}">
+            <div class="lk-h">
+              <button class="chk${s.on ? " on" : ""}" data-act="lkTog" data-v="${esc(it.pid)}" aria-label="${esc(p.name)}"><i>✓</i></button>
+              <div class="grow"><b>${esc(p.name)}</b><p class="sub">${esc(t("lk.slot." + it.slot))} · ${money(unit)}</p></div>
+              <button class="link" data-act="lkOnly" data-v="${esc(it.pid)}">${t("lk.only")}</button>
+            </div>
+            ${colors || sizes ? `<div class="lk-opts">${colors}${sizes}</div>` : ""}
+          </div>`;
+      }).join("");
+    };
+
+    const lkInfoHTML = () => {
+      const l = findLook(state.lookId);
+      const pr = lookPrice(l, state.lookSel);
+      const note = l.discount > 0
+        ? `<p class="sub">${esc(pr.full ? t("lk.full", { d: l.discount }) : t("lk.partial", { d: l.discount }))}</p>`
+        : "";
+      return `<div class="lk-total">${pr.full ? `<s class="sub">${money(pr.orig)}</s>` : ""}<b>${money(pr.price)}</b>${pr.full ? `<i class="lk-badge">−${l.discount}%</i>` : ""}</div>${note}`;
+    };
+
+    const lkBarHTML = () => {
+      const pr = lookPrice(findLook(state.lookId), state.lookSel);
+      return `<button class="btn" data-act="lkAdd"${pr.n ? "" : " disabled"}>${esc(t("lk.add", { p: money(pr.price) }))}</button>`;
+    };
+
+    const lookView = () => {
+      const l = findLook(state.lookId);
+      if (!l || !state.lookSel) {
+        return `<div class="empty">${t("list.nothing")}</div>`;
+      }
+      return `
+        <div class="top">
+          <button class="icon-btn" data-act="back" aria-label="${attr("common.back")}">${IC.back}</button>
+          <h2>${esc(l.name)}</h2>
+        </div>
+        <div id="lkTpl">${tplHTML(lookCells(l, state.lookSel))}</div>
+        <div class="card" id="lkInfo" style="margin-top:12px">${lkInfoHTML()}</div>
+        <div class="card"><div class="sec">${t("lk.contains")}</div><div id="lkRows">${lkRowsHTML()}</div></div>
+        <div class="bar"><div id="lkBar" style="flex:1">${lkBarHTML()}</div></div>`;
+    };
+
+    const lkRefresh = () => {
+      if (state.tab !== "look" || !$("lkRows")) {
+        return;
+      }
+      const l = findLook(state.lookId);
+      tplSwap($("lkTpl"), lookCells(l, state.lookSel));
+      $("lkInfo").innerHTML = lkInfoHTML();
+      $("lkRows").innerHTML = lkRowsHTML();
+      $("lkBar").innerHTML = lkBarHTML();
+    };
+
     const favsView = () => {
       const list = visible().filter(p => isFav(p.id));
       if (!list.length) {
         return `
-          <h2>${t("favs.title")}</h2>
+          ${subTop(t("favs.title"))}
           <div class="empty">${TREE}${t("favs.empty1")}<br>${t("favs.empty2")}<br><br>
             <button class="btn" data-act="tab" data-v="catalog">${t("common.toCatalog")}</button>
           </div>`;
       }
-      return `<h2>${t("favs.title")}</h2><div class="grid">${list.map(cardHTML).join("")}</div>`;
+      return subTop(t("favs.title")) + `<div class="grid">${list.map(cardHTML).join("")}</div>`;
     };
 
     const cartGroups = () => {
@@ -5395,7 +6509,8 @@
 
     const lineText = (p, c, sep) => {
       const v = findVariant(p, c.variantId);
-      return [v ? vlabel(v) : "", c.size].filter(Boolean).join(sep);
+      const pct = lookPctOf(c);
+      return [v ? vlabel(v) : "", c.size, pct ? t("lk.tag", { d: pct }) : ""].filter(Boolean).join(sep);
     };
 
     const cartView = () => {
@@ -5464,6 +6579,75 @@
       return state.delivery === "delivery" && text.length >= 5 && !known && savedAddrs().length < MAX_ADDR;
     };
 
+    const coRowHTML = (c, i) => {
+      const p = findProduct(c.id);
+      if (!p) {
+        return "";
+      }
+      const img = vimg(p, findVariant(p, c.variantId));
+      const warn = lineWarn(c);
+      return `
+        <div class="swipe co-sw">
+          <button class="sw-del" data-act="coRm" data-v="${i}">${t("common.delete")}</button>
+          <div class="sw-front co-row${warn ? " bad" : ""}">
+            <div class="thumb">${img ? imgTag(img) : ""}</div>
+            <div class="grow">
+              <div class="name">${esc(p.name)}</div>
+              <p class="sub">${esc(lineText(p, c, " · "))}</p>
+              <div class="cq">
+                <button data-act="coQty" data-v="${i}:-1"${c.qty <= 1 ? " disabled" : ""} aria-label="−">${IC.minus}</button>
+                <b>${c.qty}</b>
+                <button data-act="coQty" data-v="${i}:1" aria-label="+">${IC.plus}</button>
+              </div>
+              ${warn ? `<p class="warn">${esc(warn)}</p>` : ""}
+            </div>
+            <div class="co-end">
+              <button class="co-x" data-act="coRm" data-v="${i}" aria-label="${attr("common.delete")}"><i class="ic">${IC.close}</i></button>
+              <b>${money(lineUnit(c) * c.qty)}</b>
+            </div>
+          </div>
+        </div>`;
+    };
+
+    const coListHTML = () => state.cart.map(coRowHTML).join("");
+
+    const coSumHTML = () => {
+      const c = payCalc();
+      return `
+        <div class="tot"><span class="sub">${t("co.items")}</span><b>${money(c.sub)}</b></div>
+        ${state.promo ? `<div class="tot2"><span>${esc(t("co.promoLine", { c: state.promo.code, p: state.promo.percent }))}</span><b>−${money(c.disc)}</b></div>` : ""}
+        ${c.bonus ? `<div class="tot2"><span>${t("co.bonusLine")}</span><b>−${money(c.bonus)}</b></div>` : ""}
+        ${state.promo || c.bonus ? `<div class="tot2"><span><b>${t("co.toPay")}</b></span><b>${money(c.total)}</b></div>` : ""}`;
+    };
+
+    const promoBoxHTML = () => {
+      const c = payCalc();
+      const me = state.me;
+      const promo = state.promo
+        ? `<div class="promo-ok"><span>🏷 ${esc(state.promo.code)} · −${state.promo.percent}%</span><button class="link" data-act="promoRm">${t("common.delete")}</button></div>`
+        : `<div class="row">
+             <input id="o_promo" autocapitalize="characters" autocomplete="off" maxlength="20" placeholder="${attr("co.promoPh")}">
+             <button class="btn mini" data-act="promoApply">${t("co.promoApply")}</button>
+           </div>`;
+      const bonus = me && me.balance > 0
+        ? `<div class="toggle-row" style="margin-top:12px">
+             <span>${t("co.useBonus")}<br><span class="sub">${esc(t("co.bonusInfo", { b: money(me.balance), a: money(c.avail) }))}</span></span>
+             <button class="sw${state.useBonus ? " on" : ""}" data-act="togBonus" aria-label="${attr("co.useBonus")}"></button>
+           </div>`
+        : "";
+      return `<div class="sec">${t("co.promo")}</div>${promo}${bonus}`;
+    };
+
+    const coRefresh = () => {
+      if (state.tab !== "checkout" || !$("coList")) {
+        return;
+      }
+      $("coList").innerHTML = coListHTML();
+      $("coSum").innerHTML = coSumHTML();
+      $("coBox").innerHTML = promoBoxHTML();
+      $("coBarTot").textContent = money(payCalc().total);
+    };
+
     const checkoutView = () => {
       const pr = state.profile;
       const name = pr.name || tgName();
@@ -5471,20 +6655,6 @@
       const addrText = pre ? pre.text : "";
       const d = state.delivery;
       const pay = state.pay;
-
-      const items = state.cart.map(c => {
-        const p = findProduct(c.id);
-        if (!p) {
-          return "";
-        }
-        const img = vimg(p, findVariant(p, c.variantId));
-        return `
-          <div class="sum-row">
-            <div class="thumb">${img ? imgTag(img) : ""}</div>
-            <div class="grow"><div class="name">${esc(p.name)}</div><p class="sub">${esc(lineText(p, c, " · "))} × ${c.qty}</p></div>
-            <b>${money(lineUnit(c) * c.qty)}</b>
-          </div>`;
-      }).join("");
 
       const chips = savedAddrs().length
         ? `<div class="lbl">${t("co.savedAddrs")}</div>
@@ -5499,6 +6669,12 @@
         <div class="top">
           <button class="icon-btn" data-act="back" aria-label="${attr("common.back")}">${IC.back}</button>
           <h2>${t("co.title")}</h2>
+        </div>
+
+        <div class="card">
+          <div class="sec" style="margin-bottom:12px">${t("co.title")}</div>
+          <div id="coList">${coListHTML()}</div>
+          <div id="coSum">${coSumHTML()}</div>
         </div>
 
         <div class="card">
@@ -5537,14 +6713,10 @@
           <input id="o_note" placeholder="${attr("co.commentPh")}">
         </div>
 
-        <div class="card">
-          <div class="sec" style="margin-bottom:12px">${t("co.title")}</div>
-          ${items}
-          <div class="tot"><span class="sub">${t("co.items")}</span><b>${money(cartTotal())}</b></div>
-        </div>
+        <div class="card" id="coBox">${promoBoxHTML()}</div>
 
         <div class="bar">
-          <div><span class="sub">${t("cart.total")}</span><b>${money(cartTotal())}</b></div>
+          <div><span class="sub">${t("co.toPay")}</span><b id="coBarTot">${money(payCalc().total)}</b></div>
           <button class="btn" data-act="send">${t("co.send")}</button>
         </div>`;
     };
@@ -5593,9 +6765,19 @@
       return `
         <div class="ord-body">
           ${rows}
+          <p class="sub ord-meta"><span class="pd${o.paid ? " on" : ""}">${t(o.paid ? "or.paid" : "or.unpaid")}</span></p>
+          ${Number(o.discount) > 0 ? `<p class="sub ord-meta">${esc(t("or.promoUsed", { c: o.promo_code || "", x: money(o.discount) }))}</p>` : ""}
+          ${Number(o.bonus_used) > 0 ? `<p class="sub ord-meta">${esc(t("or.bonusUsed", { x: money(o.bonus_used) }))}</p>` : ""}
+          ${Number(o.cashback) > 0 ? `<p class="sub ord-meta">${esc(t("or.cashback", { x: money(o.cashback) }))}</p>` : ""}
           <p class="sub ord-meta">${esc(how)}</p>
           <p class="sub ord-meta">${esc(pay)}</p>
           <button class="btn" data-act="reorder" data-v="${Number(o.id)}"${busy ? " disabled" : ""}>${busy ? t("or.checking") : t("or.reorder")}</button>
+          ${!o.paid && (o.status === "new" || o.status === "preparing")
+            ? `<button class="btn ghost ord-cancel" data-act="ordCancel" data-v="${Number(o.id)}">${t("or.cancel")}</button>`
+            : ""}
+          ${o.paid && (o.status === "new" || o.status === "preparing" || o.status === "shipping")
+            ? `<p class="sub ord-meta">${t("or.paidNote")}</p><button class="btn ghost" data-act="chat">${t("or.contact")}</button>`
+            : ""}
         </div>`;
     };
 
@@ -5661,6 +6843,13 @@
       return shown.map(orderCard).join("") + more;
     };
 
+    // Profil ochiq turganda buyurtma holati o'zi yangilanadi (admin "to'landi" yoki holatni o'zgartirsa)
+    setInterval(() => {
+      if (state.tab === "profile" && !document.hidden && state.ordersData && !state.reordering) {
+        loadOrders(true);
+      }
+    }, 8000);
+
     const renderOrders = () => {
       const box = $("ordersBox");
       if (box) {
@@ -5670,7 +6859,7 @@
 
     let ordersToken = 0;
 
-    const loadOrders = async () => {
+    const loadOrders = async silent => {
       if (!initData()) {
         state.ordersStatus = "noauth";
         renderOrders();
@@ -5678,8 +6867,10 @@
       }
       ordersToken += 1;
       const token = ordersToken;
-      state.ordersStatus = state.ordersData ? "ok" : "loading";
-      renderOrders();
+      if (!silent || !state.ordersData) {
+        state.ordersStatus = state.ordersData ? "ok" : "loading";
+        renderOrders();
+      }
 
       try {
         const r = await fetch(`${API_BASE}/api/orders`, { headers: { "X-Telegram-Init-Data": initData() } });
@@ -5690,9 +6881,26 @@
         if (token !== ordersToken) {
           return;
         }
-        state.ordersData = Array.isArray(j.orders) ? j.orders : [];
+        const next = Array.isArray(j.orders) ? j.orders : [];
+        const prev = state.ordersData;
+        if (silent && prev && JSON.stringify(prev) === JSON.stringify(next)) {
+          return;
+        }
+        if (prev) {
+          next.forEach(o => {
+            const old = prev.find(x => x.id === o.id);
+            if (old && old.status !== o.status) {
+              toast(t("or.changed", { id: o.id, s: t("st." + o.status) }));
+              haptic("ok");
+            }
+          });
+        }
+        state.ordersData = next;
         state.ordersStatus = "ok";
       } catch (e) {
+        if (silent) {
+          return;
+        }
         if (token !== ordersToken) {
           return;
         }
@@ -5702,6 +6910,44 @@
     };
 
     // ====== PROFIL ======
+    const loadMe = async () => {
+      if (!initData()) {
+        return;
+      }
+      try {
+        const r = await fetch(`${API_BASE}/api/me`, { headers: { "X-Telegram-Init-Data": initData() } });
+        if (!r.ok) {
+          return;
+        }
+        state.me = await r.json();
+        const bb = $("bonusBox");
+        if (bb) {
+          bb.innerHTML = bonusCardHTML();
+        }
+        coRefresh();
+      } catch (e) {}
+    };
+
+    const bonusCardHTML = () => {
+      const me = state.me;
+      if (!me) {
+        return "";
+      }
+      const invite = me.link
+        ? `<div class="bn-inv">
+             <b>${t("bn.inviteTitle")}</b>
+             <p class="sub">${esc(t("bn.inviteInfo", { x: money(me.referralBonus), n: me.invited }))}</p>
+             <button class="btn" data-act="invite">${t("bn.inviteBtn")}</button>
+           </div>`
+        : "";
+      return `
+        <div class="card bonus-card">
+          <div class="bn-top"><span class="sub">${t("bn.title")}</span><b class="bn-sum">${money(me.balance)}</b></div>
+          <p class="sub">${esc(t("bn.info", { p: me.cashbackPercent, m: me.maxPercent }))}</p>
+          ${invite}
+        </div>`;
+    };
+
     const profileView = () => {
       const name = state.profile.name || tgName() || t("pf.guest");
       const ava = tgUser && tgUser.photo_url
@@ -5738,6 +6984,8 @@
           </div>
           <svg class="wm" viewBox="-24 0 48 82" aria-hidden="true"><use href="#pine"/></svg>
         </div>
+
+        <div id="bonusBox" style="margin-bottom:12px">${bonusCardHTML()}</div>
 
         <div class="card flush">${menu}</div>
 
@@ -5904,6 +7152,68 @@
       return items + add;
     };
 
+    const compressPng = async (file, max) => {
+      let src;
+      try {
+        src = await createImageBitmap(file, { imageOrientation: "from-image" });
+      } catch (e) {
+        src = await new Promise((ok, no) => {
+          const im = new Image();
+          im.onload = () => ok(im);
+          im.onerror = no;
+          im.src = URL.createObjectURL(file);
+        });
+      }
+      const w0 = src.width || src.naturalWidth;
+      const h0 = src.height || src.naturalHeight;
+      const k = Math.min(1, max / Math.max(w0, h0));
+      const c = document.createElement("canvas");
+      c.width = Math.round(w0 * k);
+      c.height = Math.round(h0 * k);
+      c.getContext("2d").drawImage(src, 0, 0, c.width, c.height);   // shaffoflik saqlanadi (oq fon QO'YILMAYDI)
+      if (src.close) {
+        src.close();
+      }
+      const blob = await new Promise(r => c.toBlob(r, "image/png"));
+      if (!blob) {
+        throw new Error(t("ad.imgRead"));
+      }
+      return blob;
+    };
+
+    const cutGet = scope => {
+      const ed = state.ed;
+      if (!ed) {
+        return "";
+      }
+      if (scope === "p") {
+        return ed.p.cutout || "";
+      }
+      const v = ed.p.variants.find(x => x.id === scope.slice(1));
+      return v ? v.cutout || "" : "";
+    };
+
+    const cutSet = (scope, id) => {
+      const ed = state.ed;
+      if (scope === "p") {
+        ed.p.cutout = id;
+        return;
+      }
+      const v = ed.p.variants.find(x => x.id === scope.slice(1));
+      if (v) {
+        v.cutout = id;
+      }
+    };
+
+    const cutInner = scope => {
+      const c = cutGet(scope);
+      return `
+        <button type="button" class="cutth" data-act="cutPick" data-v="${esc(scope)}" aria-label="${attr("cut.add")}">${c ? `<img src="${esc(imgSrc(c))}" alt="">` : "+"}</button>
+        <div class="grow"><p class="sub">${t("cut.add")}</p>${c ? `<button type="button" class="link" data-act="cutRm" data-v="${esc(scope)}">${t("cut.rm")}</button>` : ""}</div>`;
+    };
+
+    const cutBlock = scope => `<div class="cutbox" id="cut_${esc(scope)}">${cutInner(scope)}</div>`;
+
     const refreshThumbs = scope => {
       const el = $("th_" + scope);
       if (el) {
@@ -5917,6 +7227,281 @@
 
 
     // ====== ADMIN: MAHSULOTLAR RO'YXATI ======
+    const admGet = async (action, data) => {
+      try {
+        const r = await fetch(`${API_BASE}/api/admin`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData() },
+          body: JSON.stringify(Object.assign({ action: action }, data))
+        });
+        return r.ok ? await r.json() : null;
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const admRefresh = () => {
+      if (state.tab === "astats" || state.tab === "apromo") {
+        render();
+      }
+    };
+
+    const loadAdm = async kind => {
+      state.adm.err = false;
+      if (kind === "astats") {
+        const j = await admGet("stats");
+        state.adm.stats = j && j.stats;
+        state.adm.err = !j;
+      } else {
+        const [a, b] = await Promise.all([admGet("listPromos"), admGet("getSettings")]);
+        state.adm.promos = a && a.promos;
+        state.adm.settings = b && b.settings;
+        state.adm.err = !a || !b;
+      }
+      admRefresh();
+    };
+
+    const subTop = title => `
+      <div class="top">
+        <button class="icon-btn" data-act="back" aria-label="${attr("common.back")}">${IC.back}</button>
+        <h2>${esc(title)}</h2>
+      </div>`;
+
+    const statsView = () => {
+      const st = state.adm.stats;
+      if (!st) {
+        return subTop(t("ad.stats")) + `<div class="empty">${state.adm.err ? t("ad.loadFail") : t("common.loading")}</div>`;
+      }
+      const per = (key, label) => `
+        <div><b>${money(st.periods[key].sum)}</b>
+          <span class="sub">${esc(label)}: ${st.periods[key].orders} ${t("st2.orders")}</span>
+          <span class="sub">${st.periods[key].delivered} ${t("st2.delivered")}</span></div>`;
+      const max = Math.max(1, ...st.days.map(d => d.sum));
+      const bars = st.days.map(d => `<div><i style="height:${Math.round((d.sum / max) * 70)}px"></i><span>${esc(d.day.slice(3))}</span></div>`).join("");
+      const pills = ST_LIST.map(k => `<span class="st st-${k}">${esc(t("st." + k))}: ${st.byStatus[k] || 0}</span>`).join(" ");
+      const top = st.top.length
+        ? st.top.map(x => `<div class="prow"><span class="grow">${esc(x.name)}</span><span class="sub">${esc(t("st2.pcs", { n: x.qty }))}</span><b>${money(x.sum)}</b></div>`).join("")
+        : `<p class="sub">—</p>`;
+      const line = (k, v) => `<div class="prow"><span class="grow">${t(k)}</span><b>${money(v)}</b></div>`;
+
+      return subTop(t("ad.stats")) + `
+        <div class="card">
+          <div class="stg">${per("today", t("st2.today"))}${per("week", t("st2.week"))}${per("month", t("st2.month"))}</div>
+          <p class="sub" style="margin-top:8px">${t("st2.sumNote")} · ${t("st2.customers")}: ${st.customers}</p>
+        </div>
+        <div class="card"><div class="sec">${t("st2.days")}</div><div class="bars">${bars}</div></div>
+        <div class="card"><div class="sec">${t("st2.status")}</div><div class="chips tight" style="flex-wrap:wrap">${pills}</div></div>
+        <div class="card"><div class="sec">${t("st2.top")}</div>${top}</div>
+        <div class="card"><div class="sec">${t("st2.bonus")}</div>
+          ${line("st2.spent", st.bonus.spent)}${line("st2.cashback", st.bonus.cashback)}${line("st2.referral", st.bonus.referral)}${line("st2.promoDisc", st.bonus.promoDiscount)}
+        </div>`;
+    };
+
+    const promosView = () => {
+      const a = state.adm;
+      if (!a.promos || !a.settings) {
+        return subTop(t("ad.promos")) + `<div class="empty">${a.err ? t("ad.loadFail") : t("common.loading")}</div>`;
+      }
+      const rows = a.promos.length
+        ? a.promos.map(p => {
+          const meta = [
+            t("pm.uses", { n: p.uses + (p.max_uses ? "/" + p.max_uses : "") }),
+            p.expires_at ? t("pm.until", { d: String(p.expires_at).slice(0, 10) }) : ""
+          ].filter(Boolean).join(" · ");
+          return `
+            <div class="prow">
+              <div class="grow"><b>${esc(p.code)}</b> · −${p.percent}%<p class="sub">${esc(meta)}</p></div>
+              <button class="sw${p.active ? " on" : ""}" data-act="promoTog" data-v="${esc(p.code)}" aria-label="${esc(p.code)}"></button>
+              <button class="link" data-act="promoDel" data-v="${esc(p.code)}">${t("common.delete")}</button>
+            </div>`;
+        }).join("")
+        : `<p class="sub">${t("pm.empty")}</p>`;
+      const s = a.settings;
+
+      return subTop(t("ad.promos")) + `
+        <div class="card">
+          <div class="sec">${t("pm.title")}</div>
+          ${rows}
+        </div>
+        <div class="card">
+          <div class="sec">${t("pm.add")}</div>
+          <label>${t("pm.code")}</label>
+          <input id="pm_code" autocapitalize="characters" maxlength="20">
+          <div class="adgrid">
+            <div><label>${t("pm.pct")}</label><input id="pm_pct" type="number" inputmode="numeric" min="1" max="90"></div>
+            <div><label>${t("pm.max")}</label><input id="pm_max" type="number" inputmode="numeric" min="1"></div>
+          </div>
+          <label>${t("pm.exp")}</label>
+          <input id="pm_exp" type="date">
+          <button class="btn" style="margin-top:14px" data-act="promoSave">${t("pm.add")}</button>
+        </div>
+        <div class="card">
+          <div class="sec">${t("pm.settings")}</div>
+          <label>${t("pm.cb")}</label><input id="st_cb" type="number" inputmode="numeric" value="${s.cashback_percent}">
+          <label>${t("pm.ref")}</label><input id="st_ref" type="number" inputmode="numeric" value="${s.referral_bonus}">
+          <label>${t("pm.maxp")}</label><input id="st_max" type="number" inputmode="numeric" value="${s.bonus_max_percent}">
+          <button class="btn" style="margin-top:14px" data-act="setSave">${t("pm.save")}</button>
+        </div>`;
+    };
+
+    const genId = prefix => prefix + Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4);
+
+    const looksAdminView = () => {
+      const styleRows = state.styles.map(s => `
+        <div class="prow">
+          <button class="cat-th" data-act="catPic" data-v="style:${esc(s.id)}" aria-label="${attr("ad.catPhoto")}"${s.image ? ` style="background-image:url('${safeUrl(imgSrc(s.image))}')"` : ""}>${s.image ? "" : IC.plus}</button>
+          <b class="grow">${esc(s.name)}</b>
+          <button class="link" data-act="styleDel" data-v="${esc(s.id)}">${t("common.delete")}</button>
+        </div>`).join("");
+
+      const lookRows = state.looks.length
+        ? state.looks.map(l => {
+          const st = state.styles.find(s => s.id === l.styleId);
+          const meta = [st ? st.name : "", t("n.items", { n: l.items.length }), l.discount ? "−" + l.discount + "%" : "", l.active ? "" : t("al.hidden")].filter(Boolean).join(" · ");
+          return `<button class="mrow" data-act="editLook" data-v="${esc(l.id)}"><span class="grow"><b>${esc(l.name)}</b><br><span class="sub">${esc(meta)}</span></span><span class="go"><i class="ic">${IC.chev}</i></span></button>`;
+        }).join("")
+        : `<p class="sub">${t("al.noSets")}</p>`;
+
+      return subTop(t("ad.looks")) + `
+        <div class="card">
+          <div class="sec">${t("al.styles")}</div>
+          ${styleRows}
+          <input type="file" id="cat_file" accept="image/*" hidden>
+          <div class="row" style="margin-top:12px">
+            <input id="st_name" maxlength="40" placeholder="${attr("al.styleName")}">
+            <button class="btn mini" data-act="styleAdd">${t("al.addStyle")}</button>
+          </div>
+        </div>
+        <div class="card flush">
+          <div class="sec" style="padding:14px 16px 0">${t("al.sets")}</div>
+          ${lookRows}
+        </div>
+        <button class="btn" style="margin-top:12px" data-act="newLook">${t("al.newSet")}</button>`;
+    };
+
+    const lkSlotItem = slot => state.lk.look.items.find(it => it.slot === slot);
+
+    const lkCells = () => SLOTS.map(sl => {
+      const it = lkSlotItem(sl);
+      const p = it ? findProduct(it.pid) : null;
+      const v = p ? defVar(p, it.vid) : null;
+      const cut = p ? cutOf(p, v) : "";
+      return { slot: sl, src: p ? cut || vimg(p, v) : "", cut: Boolean(cut) };
+    });
+
+    const lkPickList = () => {
+      const k = state.lk;
+      const q = (k.q || "").toLowerCase();
+      const used = k.look.items.filter(it => it.slot !== k.pick).map(it => it.pid);
+      const hasCut = p => Boolean(p.cutout) || (p.variants || []).some(v => v.cutout);
+      return state.products
+        .filter(p => !used.includes(p.id) && (!q || p.name.toLowerCase().includes(q)))
+        .map(p => {
+          const ok = hasCut(p);
+          return `
+            <button class="pk" data-act="lkPickP" data-v="${esc(p.id)}"${ok ? "" : " disabled"}>
+              <span class="th" ${bgOf(cover(p))}></span>
+              <span class="grow"><b>${esc(p.name)}</b>${ok ? "" : `<br><span class="sub warn">${t("le.needCut")}</span>`}</span>
+            </button>`;
+        }).join("");
+    };
+
+    const lkBodyHTML = () => {
+      const k = state.lk;
+      const l = k.look;
+      const tpl = `<div class="tpl edit">${lkCells().map(c => `
+        <div class="slot s-${c.slot}${k.pick === c.slot ? " sel" : ""}" data-act="lkSlot" data-v="${c.slot}" data-src="${esc(c.src)}">${c.src ? `<img class="${c.cut ? "" : "nocut"}" src="${esc(imgSrc(c.src))}" alt="">` : esc(t("lk.slot." + c.slot))}</div>`).join("")}</div>`;
+
+      const picker = k.pick
+        ? `<div class="card">
+             <div class="sec">${esc(t("le.pick", { s: t("lk.slot." + k.pick) }))}</div>
+             ${lkSlotItem(k.pick) ? `<button class="link danger" data-act="lkClear" data-v="${k.pick}">${t("le.clear")}</button>` : ""}
+             <input id="lk_q" placeholder="${attr("le.search")}" value="${esc(k.q || "")}" autocomplete="off">
+             <div id="lkList">${lkPickList()}</div>
+           </div>`
+        : "";
+
+      const colors = l.items.map(it => {
+        const p = findProduct(it.pid);
+        const vars = p ? activeVars(p) : [];
+        if (!p || vars.length < 2) {
+          return "";
+        }
+        const cur = defVar(p, it.vid);
+        return `
+          <div class="lk-item">
+            <b>${esc(p.name)}</b> <span class="sub">${esc(t("lk.slot." + it.slot))} · ${t("le.defColor")}</span>
+            <div class="lk-opts" style="margin-left:0">${vars.map(x => `<button class="chip${cur && cur.id === x.id ? " on" : ""}" data-act="lkColor" data-v="${esc(it.slot)}:${esc(x.id)}">${esc(vlabel(x))}</button>`).join("")}</div>
+          </div>`;
+      }).join("");
+
+      const styles = state.styles.map(s => `<button class="chip${s.id === l.styleId ? " on" : ""}" data-act="lkStyle" data-v="${esc(s.id)}">${esc(s.name)}</button>`).join("");
+
+      return `
+        <p class="sub">${t("le.hint")}</p>
+        ${tpl}
+        ${picker}
+        <div class="card">
+          <label>${t("le.name")}</label>
+          <input id="lk_name" maxlength="60" value="${esc(l.name)}">
+          <label>${t("le.style")}</label>
+          <div class="chips tight" style="flex-wrap:wrap">${styles}</div>
+          ${colors}
+          <label>${t("le.discount")}</label>
+          <input id="lk_disc" type="number" inputmode="numeric" min="0" max="90" placeholder="0" value="${l.discount || ""}">
+          <p class="sub" id="lkNote">${lkNoteText()}</p>
+          <div class="toggle-row" style="margin-top:12px">
+            <span>${t("le.active")}</span>
+            <button class="sw${l.active ? " on" : ""}" data-act="lkAct" aria-label="${attr("le.active")}"></button>
+          </div>
+        </div>
+        ${k.isNew ? "" : `<button type="button" class="link danger" data-act="lkDel">${IC.trash}<span>${t("le.del")}</span></button>`}`;
+    };
+
+    const lkNoteText = () => {
+      const l = state.lk.look;
+      if (lookItems(l).length < 2) {
+        return "";
+      }
+      const pr = lookPrice(l, lookSelDefault(l));
+      return esc(t("le.price", { a: money(pr.orig), b: money(pr.full ? pr.price : pr.orig) }));
+    };
+
+    const readLk = () => {
+      const k = state.lk;
+      if (!k || !$("lk_name")) {
+        return;
+      }
+      k.look.name = value("lk_name");
+      k.look.discount = Math.min(90, Math.max(0, Math.round(Number(value("lk_disc")) || 0)));
+    };
+
+    const lkMark = () => {
+      state.lk.dirty = true;
+    };
+
+    const lkRender = () => {
+      const box = $("lkEdBox");
+      if (box) {
+        box.innerHTML = lkBodyHTML();
+      }
+    };
+
+    const lookEditView = () => {
+      const k = state.lk;
+      if (!k) {
+        return `<div class="empty">${t("list.nothing")}</div>`;
+      }
+      return `
+        <div class="edwrap">
+          ${subTop(k.isNew ? t("le.title") : k.look.name || t("le.title"))}
+          <div id="lkEdBox">${lkBodyHTML()}</div>
+        </div>
+        <div class="savebar"><div class="savebar-in">
+          <button class="btn" data-act="lkSave">${t("common.save")}</button>
+        </div></div>`;
+    };
+
     const adminRowsHTML = () => {
       const q = (state.adQ || "").trim().toLowerCase();
       const list = state.products.filter(p => !q || p.name.toLowerCase().includes(q)).slice().reverse();
@@ -5951,10 +7536,12 @@
     const adminView = () => {
       const catRows = state.cats.map(c => `
         <div class="row cr">
+          <button class="cat-th" data-act="catPic" data-v="${esc(c.name)}" aria-label="${attr("ad.catPhoto")}"${c.image ? ` style="background-image:url('${safeUrl(imgSrc(c.image))}')"` : ""}>${c.image ? "" : IC.plus}</button>
           <b class="grow">${esc(c.name)}</b>
           <span class="sub">${c.open ? t("ad.open") : t("ad.closed")}</span>
           <button class="sw${c.open ? " on" : ""}" data-act="togCat" data-v="${esc(c.name)}" aria-label="${attr("ad.catsHint")}"></button>
           <button class="link" data-act="delCat" data-v="${esc(c.name)}">${t("common.delete")}</button>
+          ${c.image ? `<button class="link" data-act="catPicRm" data-v="${esc(c.name)}">${t("ad.catPhotoDel")}</button>` : ""}
         </div>`).join("");
 
       return `
@@ -5966,6 +7553,12 @@
         <button class="btn bigadd" data-act="newProd">${IC.plus}<span>${t("ad.newBtn")}</span></button>
         <p class="sub hint">${t("ad.hint")}</p>
 
+        <div class="card flush" style="margin-bottom:12px">
+          <button class="mrow" data-act="tab" data-v="alooks"><i class="ic">${IC.grid}</i><span>${t("ad.looks")}</span><span class="go"><i class="ic">${IC.chev}</i></span></button>
+          <button class="mrow" data-act="admGo" data-v="astats"><i class="ic">${IC.star}</i><span>${t("ad.stats")}</span><span class="go"><i class="ic">${IC.chev}</i></span></button>
+          <button class="mrow" data-act="admGo" data-v="apromo"><i class="ic">${IC.heart}</i><span>${t("ad.promos")}</span><span class="go"><i class="ic">${IC.chev}</i></span></button>
+        </div>
+
         ${state.products.length > 8 ? `<input id="ad_q" class="adsearch" type="search" placeholder="${attr("ad.search")}" value="${esc(state.adQ || "")}">` : ""}
 
         <div id="adList" class="arows">${adminRowsHTML()}</div>
@@ -5974,6 +7567,7 @@
           <summary>${t("ad.catsTitle", { n: state.cats.length })}</summary>
           <p class="sub">${t("ad.catsHint")}</p>
           ${catRows}
+          <input type="file" id="cat_file" accept="image/*" hidden>
           <div class="row" style="margin-top:14px">
             <input id="c_name" placeholder="${attr("ad.newCatPh")}">
             <button class="btn mini" data-act="addCat">${t("ad.add")}</button>
@@ -6076,6 +7670,8 @@
 
           <label>${t("ad.vPhotos")}</label>
           ${imagesBlock("~" + v.id)}
+          <label>${t("cut.title")}</label>
+          ${cutBlock("~" + v.id)}
 
           <label>${t("ad.stock")}</label>
           <div class="sks">${stockInputs}</div>
@@ -6164,7 +7760,7 @@
             <div><label>${t("ad.priceSom")}</label><input id="e_price" type="number" inputmode="numeric" min="0" placeholder="150000" value="${p.price || ""}"></div>
             <div><label>${t("ad.discountOpt")}</label><input id="e_disc" type="number" inputmode="numeric" min="0" max="90" placeholder="0" value="${p.discount || ""}"></div>
           </div>`)}
-        ${edStep(2, t("ad.s2"), t("ad.s2hint"), imagesBlock("p"))}
+        ${edStep(2, t("ad.s2"), t("ad.s2hint"), imagesBlock("p") + `<label style="margin-top:14px">${t("cut.title")}</label><p class="sub">${t("cut.hint")}</p>` + cutBlock("p"))}
         ${edStep(3, t("ad.s3"), t("ad.s3hint"), sizesBlock(p))}
         ${edStep(4, t("ad.s4"), t("ad.s4hint"), colorsBlock(p))}
         ${edStep(5, t("ad.s5"), t("ad.s5hint"), tiersEditor(p))}
@@ -6184,6 +7780,7 @@
           </div>
           <div id="edBox">${edHTML()}</div>
         </div>
+        <input type="file" id="ecut_file" accept="image/*" hidden>
         <div class="savebar"><div class="savebar-in">
           <button class="btn" id="edSaveBtn" data-act="edSave">${t("common.save")}</button>
         </div></div>`;
@@ -6502,6 +8099,7 @@
               <input id="qin" type="text" inputmode="numeric" value="${s.qty}" aria-label="${attr("sh.qty")}">
               <button data-act="qinc" aria-label="${attr("sh.inc")}">+</button>
             </div>
+            <div class="qchips">${chips}</div>
           </div>
         </div>
         <div id="tierBox">${tiersHTML(p)}</div>
@@ -6592,6 +8190,10 @@
       catalog: catalogView,
       cats: catsView,
       favs: favsView,
+      styles: stylesView,
+      look: lookView,
+      alooks: looksAdminView,
+      ledit: lookEditView,
       cart: cartView,
       checkout: checkoutView,
       done: doneView,
@@ -6599,10 +8201,12 @@
       me: meView,
       info: infoView,
       admin: adminView,
+      astats: statsView,
+      apromo: promosView,
       pedit: editorView
     };
 
-    const NONAV = ["checkout", "admin", "pedit", "me", "info"];
+    const NONAV = ["checkout", "admin", "pedit", "me", "info", "astats", "apromo", "favs", "look", "alooks", "ledit"];
 
     const renderNav = () => {
       const count = cartCount();
@@ -6617,7 +8221,7 @@
         nb("catalog", t("nav.home"), IC.home) +
         nb("cats", t("nav.cats"), IC.grid) +
         `<div class="fabw"><button class="fab" data-act="tab" data-v="cart" aria-label="${attr("nav.cart")}">${IC.bag}${badge}</button></div>` +
-        nb("favs", t("nav.favs"), IC.heart) +
+        nb("styles", t("nav.styles"), IC.star) +
         nb("profile", t("nav.profile"), IC.user);
     };
 
@@ -6654,6 +8258,7 @@
       render();
       if (tab === "profile") {
         loadOrders();
+        loadMe();
       }
     };
 
@@ -6760,7 +8365,9 @@
         pay: state.pay,
         comment,
         lang: LANG,
-        items: items.map(i => ({ id: i.id, variantId: i.variantId, size: i.size, qty: i.qty }))
+        promo: state.promo ? state.promo.code : "",
+        useBonus: state.useBonus,
+        items: items.map(i => ({ id: i.id, variantId: i.variantId, size: i.size, qty: i.qty, look: i.look || undefined }))
       };
 
       const btn = document.querySelector('[data-act="send"]');
@@ -6829,9 +8436,13 @@
       state.openOrder = orderId;
       state.lastOrderId = orderId;
       state.cart = [];
+      state.promo = null;
+      state.useBonus = false;
+      state.me = null;
       save("samahu2_cart", state.cart);
       haptic("ok");
       go("done");
+      loadMe();
     };
 
     // ====== QAYTA BUYURTMA ======
@@ -6965,6 +8576,7 @@
         stock: v.stock,
         size_prices: v.sizePrices || {},
         sort: (p.variants || []).indexOf(v),
+        cutout: v.cutout || "",
         is_active: v.active
       }
     });
@@ -7319,6 +8931,333 @@
     // ====== HARAKATLAR ======
     const actions = {
       tab: v => go(v),
+      openStyle: v => {
+        state.styleId = v;
+        go("styles");
+      },
+      styleBack: () => {
+        state.styleId = null;
+        go("styles");
+      },
+      openLook: v => {
+        const l = findLook(v);
+        if (!l) {
+          return;
+        }
+        state.lookId = v;
+        state.lookSel = lookSelDefault(l);
+        go("look");
+      },
+      lkTog: v => {
+        state.lookSel[v].on = !state.lookSel[v].on;
+        lkRefresh();
+      },
+      lkVar: v => {
+        const [pid, vid] = String(v).split(":");
+        const p = findProduct(pid);
+        const s = state.lookSel[pid];
+        s.vid = vid;
+        if (stockOf(findVariant(p, vid), s.size) === 0) {
+          s.size = defSize(p, findVariant(p, vid));
+        }
+        haptic("tap");
+        lkRefresh();
+      },
+      lkSize: v => {
+        const [pid, z] = String(v).split(":");
+        state.lookSel[pid].size = z;
+        lkRefresh();
+      },
+      lkAdd: () => {
+        const l = findLook(state.lookId);
+        const items = lookItems(l);
+        const chosen = items.filter(it => state.lookSel[it.pid].on);
+        if (!chosen.length) {
+          toast(t("lk.none"));
+          return;
+        }
+        for (const it of chosen) {
+          const p = findProduct(it.pid);
+          const s = state.lookSel[it.pid];
+          if (p.sizes.length && !s.size) {
+            toast(t("lk.pickSize", { n: p.name }));
+            return;
+          }
+          if (stockOf(findVariant(p, s.vid), s.size) === 0) {
+            toast(t("lk.out", { n: p.name }));
+            return;
+          }
+        }
+        const full = chosen.length === items.length;
+        chosen.forEach(it => {
+          const s = state.lookSel[it.pid];
+          addLine({ id: it.pid, variantId: s.vid || undefined, size: s.size || "", qty: 1, look: full ? l.id : undefined });
+        });
+        save("samahu2_cart", state.cart);
+        state.bump = true;
+        haptic("ok");
+        renderNav();
+        toast(t("lk.added"));
+      },
+      lkOnly: v => {
+        const p = findProduct(v);
+        const s = state.lookSel[v];
+        if (!p || !s) {
+          return;
+        }
+        if (p.sizes.length && !s.size) {
+          toast(t("lk.pickSize", { n: p.name }));
+          return;
+        }
+        addLine({ id: p.id, variantId: s.vid || undefined, size: s.size || "", qty: 1 });
+        save("samahu2_cart", state.cart);
+        state.bump = true;
+        haptic("ok");
+        renderNav();
+        toast(t("cart.added"));
+      },
+      cutPick: v => {
+        state.cutScope = v;
+        $("ecut_file").click();
+      },
+      cutRm: v => {
+        cutSet(v, "");
+        $("cut_" + v).innerHTML = cutInner(v);
+        edMark();
+      },
+      styleAdd: () => {
+        const name = value("st_name");
+        if (!name || state.styles.some(s => s.name === name)) {
+          toast(t("ad.otherName"));
+          return;
+        }
+        const st = { id: genId("s"), name: name, image: "", open: true };
+        state.styles.push(st);
+        cache();
+        render();
+        adminCall("saveStyle", { id: st.id, name: name, open: true, sort: state.styles.length - 1, image: "" });
+      },
+      styleDel: v => {
+        ask(t("al.styleDelQ"), async () => {
+          if ((await adminCall("deleteStyle", { id: v })) === false) {
+            return;
+          }
+          state.styles = state.styles.filter(s => s.id !== v);
+          state.looks = state.looks.filter(l => l.styleId !== v);
+          cache();
+          render();
+        });
+      },
+      newLook: () => {
+        if (!state.styles.length) {
+          toast(t("al.needStyle"));
+          return;
+        }
+        state.lk = { isNew: true, dirty: false, pick: null, q: "", saving: false,
+          look: { id: genId("l"), styleId: state.styles[0].id, name: "", discount: 0, items: [], active: true } };
+        go("ledit");
+      },
+      editLook: v => {
+        const l = findLook(v);
+        if (!l) {
+          return;
+        }
+        state.lk = { isNew: false, dirty: false, pick: null, q: "", saving: false, look: JSON.parse(JSON.stringify(l)) };
+        go("ledit");
+      },
+      lkSlot: v => {
+        readLk();
+        state.lk.pick = state.lk.pick === v ? null : v;
+        state.lk.q = "";
+        lkRender();
+      },
+      lkPickP: v => {
+        const k = state.lk;
+        readLk();
+        k.look.items = k.look.items.filter(it => it.slot !== k.pick && it.pid !== v);
+        k.look.items.push({ pid: v, slot: k.pick, vid: null });
+        k.pick = null;
+        lkMark();
+        lkRender();
+      },
+      lkClear: v => {
+        readLk();
+        state.lk.look.items = state.lk.look.items.filter(it => it.slot !== v);
+        state.lk.pick = null;
+        lkMark();
+        lkRender();
+      },
+      lkColor: v => {
+        const [slot, vid] = String(v).split(":");
+        readLk();
+        const it = lkSlotItem(slot);
+        if (it) {
+          it.vid = vid;
+        }
+        lkMark();
+        lkRender();
+      },
+      lkStyle: v => {
+        readLk();
+        state.lk.look.styleId = v;
+        lkMark();
+        lkRender();
+      },
+      lkAct: () => {
+        readLk();
+        state.lk.look.active = !state.lk.look.active;
+        lkMark();
+        lkRender();
+      },
+      lkSave: async () => {
+        const k = state.lk;
+        if (!k || k.saving) {
+          return;
+        }
+        readLk();
+        const l = k.look;
+        if (!l.name) {
+          toast(t("le.needName"));
+          return;
+        }
+        if (!l.styleId) {
+          toast(t("le.needStyle"));
+          return;
+        }
+        if (l.items.length < 2) {
+          toast(t("le.min2"));
+          return;
+        }
+        k.saving = true;
+        const ok = await adminCall("saveLook", {
+          look: { id: l.id, style_id: l.styleId, name: l.name, discount: l.discount, items: l.items, is_active: l.active, sort: state.looks.length }
+        });
+        k.saving = false;
+        if (!ok) {
+          return;
+        }
+        const i = state.looks.findIndex(x => x.id === l.id);
+        if (i >= 0) {
+          state.looks[i] = JSON.parse(JSON.stringify(l));
+        } else {
+          state.looks.push(JSON.parse(JSON.stringify(l)));
+        }
+        cache();
+        k.dirty = false;
+        toast(t("le.saved"));
+        go("alooks");
+      },
+      lkDel: () => {
+        const l = state.lk.look;
+        ask(t("al.setDelQ"), async () => {
+          if ((await adminCall("deleteLook", { id: l.id })) === false) {
+            return;
+          }
+          state.looks = state.looks.filter(x => x.id !== l.id);
+          cache();
+          state.lk.dirty = false;
+          go("alooks");
+        });
+      },
+      coQty: v => {
+        const parts = String(v).split(":");
+        const c = state.cart[Number(parts[0])];
+        const d = Number(parts[1]);
+        if (!c || !d) {
+          return;
+        }
+        const p = findProduct(c.id);
+        const left = p ? stockOf(findVariant(p, c.variantId), c.size) : null;
+        const n = c.qty + d;
+        if (n < 1 || n > 999) {
+          return;
+        }
+        if (d > 0 && left !== null && n > left) {
+          toast(t("co.qtyMax", { n: left }));
+          return;
+        }
+        c.qty = n;
+        save("samahu2_cart", state.cart);
+        coRefresh();
+      },
+      coRm: v => {
+        state.cart.splice(Number(v), 1);
+        save("samahu2_cart", state.cart);
+        if (!validCart().length) {
+          go("cart");
+          return;
+        }
+        coRefresh();
+      },
+      promoApply: async () => {
+        const code = value("o_promo").toUpperCase();
+        if (!code) {
+          return;
+        }
+        if (!initData()) {
+          toast(t("or.noTg"));
+          return;
+        }
+        try {
+          const r = await fetch(`${API_BASE}/api/promo`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData() },
+            body: JSON.stringify({ code: code, lang: LANG })
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            toast(j.error || t("co.fail"));
+            return;
+          }
+          state.promo = { code: j.code, percent: j.percent };
+          coRefresh();
+          toast(t("co.promoOk"));
+        } catch (e) {
+          toast(t("co.fail"));
+        }
+      },
+      promoRm: () => {
+        state.promo = null;
+        coRefresh();
+      },
+      togBonus: () => {
+        state.useBonus = !state.useBonus;
+        coRefresh();
+      },
+      invite: () => {
+        const me = state.me;
+        if (!me || !me.link) {
+          return;
+        }
+        const url = "https://t.me/share/url?url=" + encodeURIComponent(me.link) + "&text=" + encodeURIComponent(t("bn.inviteText"));
+        if (tg && tg.openTelegramLink) {
+          tg.openTelegramLink(url);
+        } else if (navigator.clipboard) {
+          navigator.clipboard.writeText(me.link).then(() => toast(t("bn.copied")), () => {});
+        } else {
+          window.open(url, "_blank");
+        }
+      },
+      admGo: v => {
+        state.adm.err = false;
+        state.adm[v === "astats" ? "stats" : "promos"] = null;
+        go(v);
+        loadAdm(v);
+      },
+      promoSave: async () => {
+        const code = value("pm_code").toUpperCase();
+        const pct = Number(value("pm_pct"));
+        if (!/^[A-Z0-9_-]{3,20}$/.test(code) || !(pct >= 1 && pct <= 90)) {
+          toast(t("pm.bad"));
+          return;
+        }
+        const max = value("pm_max");
+        const exp = value("pm_exp");
+        const promo = { code: code, percent: pct, active: true, max_uses: max ? Number(max) : null, expires_at: exp ? exp + "T23:59:59+05:00" : null };
+        if (await adminCall("savePromo", { promo: promo })) {
+          loadAdm("apromo");
+        }
+      },
       back: () => {
         if (lb.open) {
           closeLb();
@@ -7334,6 +9273,19 @@
           actions.close();
         } else if (state.tab === "checkout") {
           go("cart");
+        } else if (state.tab === "look") {
+          go("styles");
+        } else if (state.tab === "ledit") {
+          const k = state.lk;
+          if (k && k.dirty) {
+            ask(t("ad.discardQ"), () => go("alooks"));
+          } else {
+            go("alooks");
+          }
+        } else if (state.tab === "alooks" || state.tab === "astats" || state.tab === "apromo") {
+          go("admin");
+        } else if (state.tab === "favs") {
+          go("profile");
         } else if (state.tab === "admin" || state.tab === "me" || state.tab === "info") {
           go("profile");
         } else {
@@ -7480,10 +9432,11 @@
           return;
         }
 
+        const keepLook = s.mode === "edit" && state.cart[s.idx] ? state.cart[s.idx].look : undefined;
         if (s.mode === "edit") {
           state.cart.splice(s.idx, 1);
         }
-        addLine({ id: p.id, variantId: v ? v.id : undefined, size: s.size || "", qty: s.qty });
+        addLine({ id: p.id, variantId: v ? v.id : undefined, size: s.size || "", qty: s.qty, look: keepLook });
 
         if (s.size) {
           state.profile.last = Object.assign({}, state.profile.last, { [p.category]: s.size });
@@ -7882,6 +9835,30 @@
       },
 
       // --- admin ---
+      promoTog: async v => {
+        const p = (state.adm.promos || []).find(x => x.code === v);
+        if (p && await adminCall("savePromo", { promo: { code: p.code, percent: p.percent, active: !p.active, max_uses: p.max_uses, expires_at: p.expires_at } })) {
+          loadAdm("apromo");
+        }
+      },
+      promoDel: v => {
+        ask(t("pm.delQ"), async () => {
+          if (await adminCall("deletePromo", { code: v })) {
+            loadAdm("apromo");
+          }
+        });
+      },
+      setSave: async () => {
+        const ok = await adminCall("saveSettings", {
+          cashback_percent: Number(value("st_cb")),
+          referral_bonus: Number(value("st_ref")),
+          bonus_max_percent: Number(value("st_max"))
+        });
+        if (ok) {
+          toast(t("pm.saved"));
+          loadAdm("apromo");
+        }
+      },
       togCat: v => {
         const cat = state.cats.find(c => c.name === v);
         cat.open = !cat.open;
@@ -7899,6 +9876,38 @@
         cache();
         render();
         adminCall("saveCategory", { name: name, open: true, sort: state.cats.length - 1 });
+      },
+      catPic: v => {
+        state.catPick = v;
+        $("cat_file").click();
+      },
+      catPicRm: v => {
+        const c = state.cats.find(x => x.name === v);
+        if (c) {
+          c.image = "";
+          cache();
+          render();
+          adminCall("saveCategory", { name: c.name, open: c.open, sort: state.cats.indexOf(c), image: "" });
+        }
+      },
+      ordCancel: v => {
+        ask(t("or.cancelQ"), async () => {
+          try {
+            const r = await fetch(`${API_BASE}/api/order-cancel`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData() },
+              body: JSON.stringify({ id: Number(v), lang: LANG })
+            });
+            const j = await r.json().catch(() => ({}));
+            toast(r.ok ? t("or.cancelDone") : (j.error || t("co.fail")));
+            if (r.ok) {
+              loadRemote();
+            }
+          } catch (e) {
+            toast(t("co.fail"));
+          }
+          loadOrders(true);
+        });
       },
       delCat: v => {
         if (state.products.some(p => p.category === v)) {
@@ -8068,6 +10077,83 @@
       }, 60);
     };
 
+    document.addEventListener("change", async e => {
+      const el = e.target;
+      if (!el || el.id !== "cat_file" || !el.files || !el.files[0]) {
+        return;
+      }
+      const file = el.files[0];
+      const pick = String(state.catPick || "");
+      if (pick.startsWith("style:")) {
+        el.value = "";
+        const st = state.styles.find(x => x.id === pick.slice(6));
+        if (!st) {
+          return;
+        }
+        try {
+          st.image = await uploadBlob(await compress(file, 1000, 0.82));
+          cache();
+          render();
+          await adminCall("saveStyle", { id: st.id, name: st.name, open: st.open, sort: state.styles.indexOf(st), image: st.image });
+        } catch (err) {
+          toast(t("ad.imgFail", { e: err.message }));
+        }
+        return;
+      }
+      const c = state.cats.find(x => x.name === pick);
+      el.value = "";
+      if (!c) {
+        return;
+      }
+      try {
+        c.image = await uploadBlob(await compress(file, 1000, 0.82));
+        cache();
+        render();
+        if (await adminCall("saveCategory", { name: c.name, open: c.open, sort: state.cats.indexOf(c), image: c.image })) {
+          toast(t("ad.catPhotoSet"));
+        }
+      } catch (err) {
+        toast(t("ad.imgFail", { e: err.message }));
+      }
+    });
+
+    document.addEventListener("change", async e => {
+      const el = e.target;
+      if (!el || el.id !== "ecut_file" || !el.files || !el.files[0] || !state.ed) {
+        return;
+      }
+      const file = el.files[0];
+      const scope = state.cutScope;
+      el.value = "";
+      try {
+        cutSet(scope, await uploadBlob(await compressPng(file, 900)));
+        const box = $("cut_" + scope);
+        if (box) {
+          box.innerHTML = cutInner(scope);
+        }
+        edMark();
+      } catch (err) {
+        toast(t("cut.fail", { e: err.message }));
+      }
+    });
+
+    document.addEventListener("input", e => {
+      if (e.target && (e.target.id === "lk_disc" || e.target.id === "lk_name") && state.lk) {
+        readLk();
+        lkMark();
+        if ($("lkNote")) {
+          $("lkNote").innerHTML = lkNoteText();
+        }
+      }
+      if (e.target && e.target.id === "lk_q" && state.lk) {
+        state.lk.q = e.target.value;
+        const list = $("lkList");
+        if (list) {
+          list.innerHTML = lkPickList();
+        }
+      }
+    });
+
     document.addEventListener("pointerup", swEnd);
     document.addEventListener("pointercancel", swEnd);
 
@@ -8086,6 +10172,7 @@
 
     render();
     loadRemote();
+    loadMe();
   </script>
 </body>
 </html>

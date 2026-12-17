@@ -90,7 +90,48 @@ export const ERR = {
     ru: "Не удалось сохранить заказ, попробуйте ещё раз",
     en: "Couldn't save the order, please try again"
   },
-  tgFail: { uz: "Telegram'ga ulanib bo'lmadi", ru: "Не удалось связаться с Telegram", en: "Couldn't reach Telegram" }
+  tgFail: { uz: "Telegram'ga ulanib bo'lmadi", ru: "Не удалось связаться с Telegram", en: "Couldn't reach Telegram" },
+  promoBad: {
+    uz: "Promokod noto'g'ri yoki muddati tugagan",
+    ru: "Промокод неверный или срок его действия истёк",
+    en: "The promo code is invalid or has expired"
+  },
+  noOrder: { uz: "Buyurtma topilmadi", ru: "Заказ не найден", en: "Order not found" },
+  cancelPaid: {
+    uz: "Buyurtma to'langan. Bekor qilish uchun menejer bilan bog'laning",
+    ru: "Заказ оплачен. Для отмены свяжитесь с менеджером",
+    en: "The order is paid. Please contact the manager to cancel it"
+  },
+  cancelLocked: {
+    uz: "Buyurtma yo'lga chiqqan, bekor qilib bo'lmaydi. Menejer bilan bog'laning",
+    ru: "Заказ уже в пути, отменить нельзя. Свяжитесь с менеджером",
+    en: "The order is already on its way and can't be cancelled. Please contact the manager"
+  },
+  bonusShort: {
+    uz: "Bonus balansi o'zgargan. Qayta urinib ko'ring",
+    ru: "Баланс бонусов изменился. Попробуйте ещё раз",
+    en: "Your bonus balance has changed. Please try again"
+  }
+};
+
+export const PAID_MSG = {
+  uz: id => `💳 To'lov qabul qilindi. Buyurtma №${id}`,
+  ru: id => `💳 Оплата получена. Заказ №${id}`,
+  en: id => `💳 Payment received. Order #${id}`
+};
+
+// Bonus haqida mijozga xabarlar
+export const BONUS_MSG = {
+  cashback: {
+    uz: n => `🎁 Keshbek: +${n} so'm bonus hisobingizga tushdi`,
+    ru: n => `🎁 Кэшбэк: +${n} сум на ваш бонусный счёт`,
+    en: n => `🎁 Cashback: +${n} UZS added to your bonus balance`
+  },
+  referral: {
+    uz: n => `🎉 Do'stingiz birinchi buyurtmasini oldi: +${n} so'm bonus`,
+    ru: n => `🎉 Ваш друг получил первый заказ: +${n} сум бонусов`,
+    en: n => `🎉 Your friend received their first order: +${n} UZS bonus`
+  }
 };
 
 export const err = (lang, key, params) => {

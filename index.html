@@ -3308,6 +3308,24 @@
       margin-bottom: 12px;
     }
 
+    .trbox {
+      margin: 10px 0 4px;
+    }
+
+    .trbox .btn {
+      margin-top: 10px;
+    }
+
+    .trp {
+      margin: 6px 0 10px;
+    }
+
+    .trp .row {
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     #lkTools {
       margin-top: 12px;
     }
@@ -3516,6 +3534,196 @@
       width: 40px;
       height: 50px;
       flex: none;
+    }
+
+    /* ===== Fonni olib tashlash studiyasi (admin) ===== */
+    body.cs-open {
+      overflow: hidden;
+    }
+
+    .cs {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .cs-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      border-bottom: 1px solid var(--hair);
+    }
+
+    .cs-top b {
+      flex: 1;
+      font-family: var(--serif);
+      font-size: 18px;
+    }
+
+    .cs-done {
+      width: auto;
+      min-height: 40px;
+      padding: 0 18px;
+    }
+
+    .cs-pick {
+      flex: 1;
+      overflow: auto;
+      padding: 16px 14px calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .cs-th {
+      aspect-ratio: 3 / 4;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+    }
+
+    .cs-th img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cs-edit {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .cs-stage {
+      position: relative;
+      display: flex;
+      flex: 1;
+      min-height: 160px;
+      overflow: auto;
+    }
+
+    .cs-stage.bg-checker {
+      background-color: #fff;
+      background-image: conic-gradient(#d6d6d6 25%, #fff 0 50%, #d6d6d6 0 75%, #fff 0);
+      background-size: 18px 18px;
+    }
+
+    .cs-stage.bg-dark {
+      background: #15201a;
+    }
+
+    .cs-stage.bg-light {
+      background: #fff;
+    }
+
+    .cs-stage.bg-green {
+      background: #e3ece6;
+    }
+
+    .cs-cv {
+      display: block;
+      flex: none;
+      margin: auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .cs-cv.tool-erase,
+    .cs-cv.tool-restore {
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .cs-busy {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      text-align: center;
+    }
+
+    .cs-busy[hidden] {
+      display: none;
+    }
+
+    .cs-spin {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: cs-turn 0.8s linear infinite;
+    }
+
+    @keyframes cs-turn {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .cs-bar {
+      max-height: 44vh;
+      overflow: auto;
+      padding: 10px 14px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--hair);
+      background: var(--paper);
+    }
+
+    .cs-wrap {
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cs-bar .chips.tight .chip {
+      min-height: 38px;
+      padding: 0 14px;
+    }
+
+    .cs-sl {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0;
+    }
+
+    .cs-sl[hidden] {
+      display: none;
+    }
+
+    .cs-sl span {
+      flex: none;
+      min-width: 112px;
+      font-size: 13px;
+    }
+
+    .cs-sl input {
+      flex: 1;
+    }
+
+    .cs-mk {
+      width: auto;
+      margin-bottom: 4px;
+      padding: 0 16px;
     }
   </style>
 </head>
@@ -4101,10 +4309,58 @@
         "le.saved": "Set saqlandi ✓",
         "le.del": "Setni o'chirish",
         "cut.title": "Fonsiz rasm (PNG), set shabloni uchun",
-        "cut.hint": "Setga qo'shiladigan kiyimlar uchun kerak. Fonsiz bo'lmasa, bu kiyim setga qo'shilmaydi.",
+        "cut.hint": "Setga qo'shiladigan kiyimlar uchun kerak. Mahsulot rasmidan o'zi yasash mumkin yoki tayyor PNG yuklang. Fonsiz bo'lmasa, kiyim setga qo'shilmaydi.",
         "cut.add": "Fonsiz rasm yuklash",
         "cut.rm": "Olib tashlash",
-        "cut.fail": "Yuklab bo'lmadi: {e}"
+        "cut.fail": "Yuklab bo'lmadi: {e}",
+        "tr.title": "Tarjimalar: ruscha va inglizcha",
+        "tr.hint": "Mijoz o'z tilida ko'radi. Bo'sh qoldirsangiz o'zbekcha ko'rinadi. Saqlaganda bo'sh joylar avtomatik tarjima qilinadi.",
+        "tr.lang.ru": "Ruscha",
+        "tr.lang.en": "Inglizcha",
+        "tr.f.name": "Nomi",
+        "tr.f.color": "Rang",
+        "tr.f.version": "Versiya",
+        "tr.auto": "Avto tarjima",
+        "tr.redo": "Hammasi to'ldirilgan. Qayta tarjima qilinsinmi? (qo'lda yozganingiz almashadi)",
+        "tr.needBase": "Avval o'zbekcha matnni yozing",
+        "tr.fail": "Avto tarjima ishlamadi: {e}",
+        "tr.done": "Tarjima qo'yildi. Tekshirib, kerak bo'lsa tuzating",
+        "tr.skipped": "Avto tarjima qilinmadi, mijozga o'zbekcha ko'rinadi",
+        "tr.short": "Tarjima",
+        "tr.save": "Saqlash",
+        "tr.saved": "Tarjima saqlandi",
+        "tr.close": "Yopish",
+        "tr.working": "Tarjima qilinmoqda...",
+        "cs.make": "Rasmdan fonsiz yasash",
+        "cs.title": "Fonni olib tashlash",
+        "cs.pick": "Qaysi rasmdan yasaymiz?",
+        "cs.gallery": "Galereyadan tanlash",
+        "cs.noPhotos": "Mahsulotga hali rasm qo'shilmagan. Galereyadan tanlang",
+        "cs.ai": "AI bilan",
+        "cs.simple": "Oddiy fon",
+        "cs.undo": "Bekor qilish",
+        "cs.bg": "Fon rangi",
+        "cs.move": "Surish",
+        "cs.erase": "Olib tashlash",
+        "cs.restore": "Qaytarish",
+        "cs.brush": "Cho'tka o'lchami",
+        "cs.zoom": "Kattalashtirish",
+        "cs.tol": "Fon aniqligi",
+        "cs.shrink": "Chekkani qisish",
+        "cs.soften": "Yumshatish",
+        "cs.done": "Tayyor",
+        "cs.close": "Yopish",
+        "cs.loadAi": "AI tayyorlanmoqda... (birinchi marta ~20 MB yuklanadi)",
+        "cs.runAi": "Fon olib tashlanmoqda...",
+        "cs.noEngine": "AI fayllari topilmadi (cutout papkasi yuklanmagan)",
+        "cs.aiFail": "AI ishlamadi: {e}. Oddiy fon yoki cho'tkadan foydalaning",
+        "cs.edgeWarn": "Fon bir xil emas. «AI bilan» ni sinab ko'ring yoki cho'tka bilan to'g'rilang",
+        "cs.saving": "Saqlanmoqda...",
+        "cs.empty": "Hech narsa qolmadi. Bekor qilib qayta urinib ko'ring",
+        "cs.srcFail": "Rasmni ochib bo'lmadi",
+        "cs.hint": "1) «AI bilan» ni bosing. 2) Ortiqcha joyni «Olib tashlash» cho'tkasi bilan, kesilib ketganini «Qaytarish» bilan to'g'rilang. Katak = shaffof joy.",
+        "cs.saved": "Fonsiz rasm tayyor",
+        "cs.failSave": "Saqlab bo'lmadi: {e}"
       },
       ru: {
         // ----- Umumiy -----
@@ -4530,10 +4786,58 @@
         "le.saved": "Сет сохранён ✓",
         "le.del": "Удалить сет",
         "cut.title": "Фото без фона (PNG) для шаблона сета",
-        "cut.hint": "Нужно для вещей, которые входят в сеты. Без него вещь нельзя добавить в сет.",
+        "cut.hint": "Нужно для вещей, которые входят в сеты. Можно сделать из фото товара или загрузить готовый PNG. Без него вещь нельзя добавить в сет.",
         "cut.add": "Загрузить фото без фона",
         "cut.rm": "Убрать",
-        "cut.fail": "Не удалось загрузить: {e}"
+        "cut.fail": "Не удалось загрузить: {e}",
+        "tr.title": "Переводы: русский и английский",
+        "tr.hint": "Покупатель видит на своём языке. Если оставить пустым, будет узбекский. При сохранении пустые поля переведутся автоматически.",
+        "tr.lang.ru": "Русский",
+        "tr.lang.en": "Английский",
+        "tr.f.name": "Название",
+        "tr.f.color": "Цвет",
+        "tr.f.version": "Версия",
+        "tr.auto": "Автоперевод",
+        "tr.redo": "Всё заполнено. Перевести заново? (написанное вручную заменится)",
+        "tr.needBase": "Сначала напишите узбекский текст",
+        "tr.fail": "Автоперевод не сработал: {e}",
+        "tr.done": "Перевод вставлен. Проверьте и при необходимости поправьте",
+        "tr.skipped": "Автоперевод не выполнен, покупатель увидит узбекский",
+        "tr.short": "Перевод",
+        "tr.save": "Сохранить",
+        "tr.saved": "Перевод сохранён",
+        "tr.close": "Закрыть",
+        "tr.working": "Перевожу...",
+        "cs.make": "Сделать фото без фона",
+        "cs.title": "Удаление фона",
+        "cs.pick": "Из какого фото сделать?",
+        "cs.gallery": "Выбрать из галереи",
+        "cs.noPhotos": "У товара ещё нет фото. Выберите из галереи",
+        "cs.ai": "С помощью ИИ",
+        "cs.simple": "Простой фон",
+        "cs.undo": "Отменить",
+        "cs.bg": "Цвет фона",
+        "cs.move": "Двигать",
+        "cs.erase": "Стереть",
+        "cs.restore": "Вернуть",
+        "cs.brush": "Размер кисти",
+        "cs.zoom": "Увеличение",
+        "cs.tol": "Точность фона",
+        "cs.shrink": "Сузить край",
+        "cs.soften": "Смягчить",
+        "cs.done": "Готово",
+        "cs.close": "Закрыть",
+        "cs.loadAi": "Готовлю ИИ... (в первый раз загрузится ~20 МБ)",
+        "cs.runAi": "Убираю фон...",
+        "cs.noEngine": "Файлы ИИ не найдены (папка cutout не загружена)",
+        "cs.aiFail": "ИИ не сработал: {e}. Используйте простой фон или кисть",
+        "cs.edgeWarn": "Фон неоднородный. Попробуйте «С помощью ИИ» или поправьте кистью",
+        "cs.saving": "Сохраняю...",
+        "cs.empty": "Ничего не осталось. Отмените и попробуйте снова",
+        "cs.srcFail": "Не удалось открыть фото",
+        "cs.hint": "1) Нажмите «С помощью ИИ». 2) Лишнее сотрите кистью «Стереть», срезанное верните кистью «Вернуть». Клетка = прозрачное место.",
+        "cs.saved": "Фото без фона готово",
+        "cs.failSave": "Не удалось сохранить: {e}"
       },
       en: {
         // ----- Umumiy -----
@@ -4959,10 +5263,58 @@
         "le.saved": "Set saved ✓",
         "le.del": "Delete set",
         "cut.title": "Cutout photo (PNG) for set templates",
-        "cut.hint": "Needed for items used in sets. Without it the item can't be added to a set.",
+        "cut.hint": "Needed for items used in sets. Make it from a product photo or upload a ready PNG. Without it the item can't be added to a set.",
         "cut.add": "Upload cutout",
         "cut.rm": "Remove",
-        "cut.fail": "Upload failed: {e}"
+        "cut.fail": "Upload failed: {e}",
+        "tr.title": "Translations: Russian and English",
+        "tr.hint": "Customers see their own language. Leave empty to show Uzbek. Empty fields are translated automatically on save.",
+        "tr.lang.ru": "Russian",
+        "tr.lang.en": "English",
+        "tr.f.name": "Name",
+        "tr.f.color": "Color",
+        "tr.f.version": "Version",
+        "tr.auto": "Auto translate",
+        "tr.redo": "Everything is filled in. Translate again? (what you typed by hand will be replaced)",
+        "tr.needBase": "Write the Uzbek text first",
+        "tr.fail": "Auto translate failed: {e}",
+        "tr.done": "Translation inserted. Check it and fix if needed",
+        "tr.skipped": "Auto translate was skipped, customers will see Uzbek",
+        "tr.short": "Translate",
+        "tr.save": "Save",
+        "tr.saved": "Translation saved",
+        "tr.close": "Close",
+        "tr.working": "Translating...",
+        "cs.make": "Make a cutout from a photo",
+        "cs.title": "Remove background",
+        "cs.pick": "Which photo should we use?",
+        "cs.gallery": "Choose from gallery",
+        "cs.noPhotos": "This product has no photos yet. Choose from your gallery",
+        "cs.ai": "With AI",
+        "cs.simple": "Plain background",
+        "cs.undo": "Undo",
+        "cs.bg": "Background",
+        "cs.move": "Move",
+        "cs.erase": "Erase",
+        "cs.restore": "Restore",
+        "cs.brush": "Brush size",
+        "cs.zoom": "Zoom",
+        "cs.tol": "Background tolerance",
+        "cs.shrink": "Shrink edge",
+        "cs.soften": "Soften",
+        "cs.done": "Done",
+        "cs.close": "Close",
+        "cs.loadAi": "Preparing AI... (about 20 MB is downloaded the first time)",
+        "cs.runAi": "Removing the background...",
+        "cs.noEngine": "AI files not found (the cutout folder was not uploaded)",
+        "cs.aiFail": "AI failed: {e}. Use plain background or the brush",
+        "cs.edgeWarn": "The background is not uniform. Try «With AI» or fix it with the brush",
+        "cs.saving": "Saving...",
+        "cs.empty": "Nothing is left. Undo and try again",
+        "cs.srcFail": "Could not open the photo",
+        "cs.hint": "1) Tap «With AI». 2) Erase leftovers with Erase, bring back cut-off parts with Restore. Checkerboard = transparent.",
+        "cs.saved": "Cutout is ready",
+        "cs.failSave": "Could not save: {e}"
       }
     };
 
@@ -5108,7 +5460,17 @@
     const MAXQ = 99;
     const activeVars = p => (p.variants || []).filter(v => v.active);
     const findVariant = (p, id) => (p.variants || []).find(v => v.id === id);
-    const vlabel = v => [v.version, v.color].filter(Boolean).join(" · ");
+    // Mijozga ko'rinadigan matnlar: joriy tilda tarjima bo'lsa o'sha, bo'lmasa asosiy (o'zbekcha)
+    const tx = (o, f) => {
+      const own = LANG !== "uz" && o && o.tr && o.tr[LANG] && o.tr[LANG][f];
+      return own || (o && o[f]) || "";
+    };
+    const pn = p => tx(p, "name");
+    const cn = name => tx(state.cats.find(c => c.name === name) || { name: name }, "name");
+    const vlabel = v => [tx(v, "version"), tx(v, "color")].filter(Boolean).join(" · ");
+    const vbase = v => [v.version, v.color].filter(Boolean).join(" · ");
+    // Qidiruv hamma tildagi nomlar bo'yicha ishlaydi
+    const hay = p => [p.name].concat(Object.values(p.tr || {}).map(x => x && x.name)).filter(Boolean).join("\n").toLowerCase();
     const vimg = (p, v) => (v && v.images && v.images[0]) || cover(p);
     const galImgs = (p, v) => (v && v.images && v.images.length ? v.images : p.images || []);
     const stockOf = (v, size) => (v && v.stock && typeof v.stock[size] === "number" ? v.stock[size] : null);
@@ -5494,7 +5856,7 @@
           sbGet("styles?select=*&order=sort.asc,name.asc").catch(() => null),
           sbGet("looks?select=*&order=sort.asc,created_at.asc").catch(() => null)
         ]);
-        state.cats = cats.map(c => ({ name: c.name, open: c.is_open, image: c.image || "" }));
+        state.cats = cats.map(c => ({ name: c.name, open: c.is_open, image: c.image || "", tr: c.tr || null }));
         state.products = prods.map(p => ({
           id: p.id,
           name: p.name,
@@ -5505,6 +5867,7 @@
           images: p.images || [],
           bulk_tiers: p.bulk_tiers || null,
           cutout: p.cutout || "",
+          tr: p.tr || null,
           variants: vars.filter(v => v.product_id === p.id).map(v => ({
             id: v.id,
             version: v.version || "",
@@ -5516,16 +5879,17 @@
             stock: v.stock || {},
             sizePrices: v.size_prices || {},
             cutout: v.cutout || "",
+            tr: v.tr || null,
             active: v.is_active
           }))
         }));
         if (stylesRows) {
-          state.styles = stylesRows.map(r => ({ id: r.id, name: r.name, image: r.image || "", open: r.is_open }));
+          state.styles = stylesRows.map(r => ({ id: r.id, name: r.name, image: r.image || "", open: r.is_open, tr: r.tr || null }));
         }
         if (looksRows) {
           state.looks = looksRows.map(r => ({
             id: r.id, styleId: r.style_id, name: r.name, discount: r.discount || 0,
-            items: Array.isArray(r.items) ? r.items : [], active: r.is_active, sort: r.sort || 0
+            items: Array.isArray(r.items) ? r.items : [], active: r.is_active, sort: r.sort || 0, tr: r.tr || null
           }));
         }
         cache();
@@ -5566,9 +5930,173 @@
       }
     };
 
+    // ====== TARJIMA (ruscha / inglizcha) ======
+    const TR_LANGS = ["ru", "en"];
+    const trHas = tr => Boolean(tr) && Object.keys(tr).length > 0;
+
+    // Serverga nima yuborilishi: tarjima bor = o'zi, avval bor edi-yu o'chirildi = null, hech qachon bo'lmagan = yuborilmaydi
+    const trPayload = (o, orig) => (trHas(o.tr) ? o.tr : (orig && trHas(orig.tr) ? null : undefined));
+
+    const trVal = (ns, lg, f) => {
+      const el = $("tr_" + ns + "_" + lg + "_" + f);
+      return el ? el.value.trim() : "";
+    };
+
+    const trFields = (ns, o, fields) => TR_LANGS.map(lg => fields.map(f => `
+      <label>${t("tr.lang." + lg)} · ${t("tr.f." + f)}</label>
+      <input id="tr_${ns}_${lg}_${f}" maxlength="80" value="${esc((((o && o.tr) || {})[lg] || {})[f] || "")}">`).join("")).join("");
+
+    const trBox = (ns, o, fields) => `
+      <details class="dt trbox"${trHas(o && o.tr) ? " open" : ""}>
+        <summary>${t("tr.title")}</summary>
+        <p class="sub">${t("tr.hint")}</p>
+        ${trFields(ns, o, fields)}
+        <button type="button" class="btn ghost" data-act="trAuto" data-v="${ns}">${t("tr.auto")}</button>
+      </details>`;
+
+    // Ekrandagi tarjima maydonlarini o'qiydi. Maydonlar ekranda bo'lmasa undefined (tegilmaydi)
+    const trRead = (ns, fields) => {
+      if (!$("tr_" + ns + "_" + TR_LANGS[0] + "_" + fields[0])) {
+        return undefined;
+      }
+      const out = {};
+      TR_LANGS.forEach(lg => {
+        const row = {};
+        fields.forEach(f => {
+          const x = trVal(ns, lg, f);
+          if (x) {
+            row[f] = x;
+          }
+        });
+        if (Object.keys(row).length) {
+          out[lg] = row;
+        }
+      });
+      return Object.keys(out).length ? out : null;
+    };
+
+    // Serverdagi tarjimonga so'rov: { ok, results: { ru: [...], en: [...] } } yoki { ok: false, error, status }
+    const trCall = async texts => {
+      const results = {};
+      TR_LANGS.forEach(lg => {
+        results[lg] = [];
+      });
+      for (let i = 0; i < texts.length; i += 10) {
+        const part = texts.slice(i, i + 10);
+        const ctl = new AbortController();
+        const timer = setTimeout(() => ctl.abort(), 20000);
+        try {
+          const r = await fetch(`${API_BASE}/api/translate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "X-Telegram-Init-Data": initData() },
+            body: JSON.stringify({ texts: part, from: "uz", to: TR_LANGS }),
+            signal: ctl.signal
+          });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok) {
+            return { ok: false, status: r.status, error: j.error || "xato " + r.status };
+          }
+          TR_LANGS.forEach(lg => {
+            results[lg] = results[lg].concat(j.results && j.results[lg] ? j.results[lg] : part.map(() => ""));
+          });
+        } catch (e) {
+          return { ok: false, status: 0, error: e.name === "AbortError" ? "vaqt tugadi" : e.message };
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      return { ok: true, results: results };
+    };
+
+    // Saqlashda bo'sh qolgan tarjimalarni avtomatik to'ldiradi; xato bo'lsa saqlash to'xtamaydi.
+    // targets: [{ o: obyekt, fields: [...], base: { maydon: o'zbekcha matn } }]
+    const trAutoSave = async targets => {
+      if (state.trOff || !REMOTE) {
+        return;
+      }
+      const need = [];
+      targets.forEach(tg => tg.fields.forEach(f => {
+        const text = tg.base[f];
+        const has = lg => tg.o.tr && tg.o.tr[lg] && tg.o.tr[lg][f];
+        if (text && TR_LANGS.some(lg => !has(lg))) {
+          need.push({ tg: tg, f: f, text: text });
+        }
+      }));
+      if (!need.length) {
+        return;
+      }
+      const uniq = [...new Set(need.map(x => x.text))];
+      const r = await trCall(uniq);
+      if (!r.ok) {
+        if (r.status === 501) {
+          state.trOff = true;
+        }
+        toast(t("tr.skipped"));
+        return;
+      }
+      need.forEach(x => {
+        const i = uniq.indexOf(x.text);
+        TR_LANGS.forEach(lg => {
+          const txt = r.results[lg] && r.results[lg][i];
+          const o = x.tg.o;
+          if (!txt || (o.tr && o.tr[lg] && o.tr[lg][x.f])) {
+            return;
+          }
+          o.tr = o.tr || {};
+          o.tr[lg] = o.tr[lg] || {};
+          o.tr[lg][x.f] = txt;
+        });
+      });
+    };
+
+    const TR_FIELDS = ns => (ns.charAt(0) === "v" ? ["color", "version"] : ["name"]);
+
+    const trTarget = () => {
+      const e = state.trEdit;
+      if (!e) {
+        return null;
+      }
+      return e.kind === "c" ? state.cats.find(c => c.name === e.key) : state.styles.find(s => s.id === e.key);
+    };
+
+    // Tarjima qilinadigan asosiy (o'zbekcha) matnlar ekrandan olinadi
+    const trBaseOf = ns => {
+      const field = id => {
+        const el = $(id);
+        return el ? el.value.trim() : "";
+      };
+      if (ns === "p") {
+        return { name: field("e_name") };
+      }
+      if (ns === "l") {
+        return { name: field("lk_name") };
+      }
+      if (ns === "x") {
+        const o = trTarget();
+        return { name: o ? o.name : "" };
+      }
+      return { color: field("vc_" + ns.slice(1)), version: field("vv_" + ns.slice(1)) };
+    };
+
+    const trPanel = (kind, key, o) => (state.trEdit && state.trEdit.kind === kind && state.trEdit.key === key ? `
+      <div class="trp card">
+        ${trFields("x", o, ["name"])}
+        <div class="row">
+          <button type="button" class="btn ghost" data-act="trAuto" data-v="x">${t("tr.auto")}</button>
+          <button type="button" class="btn" data-act="trSave">${t("tr.save")}</button>
+          <button type="button" class="link" data-act="trClose">${t("tr.close")}</button>
+        </div>
+      </div>` : "");
+
     const saveProductRemote = p => {
       const q = Object.assign({}, p, { bulk_tiers: p.bulk_tiers || [] });
       delete q.variants;
+      const tp = trPayload(p, findProduct(p.id));
+      if (tp === undefined) {
+        delete q.tr;
+      } else {
+        q.tr = tp;
+      }
       return adminCall("saveProduct", { product: q });
     };
 
@@ -5712,7 +6240,7 @@
       <div class="item" style="--i:${i}" data-act="open" data-v="${esc(p.id)}">
         ${picHTML(p)}
         <div class="info">
-          <div class="name">${esc(p.name)}</div>
+          <div class="name">${esc(pn(p))}</div>
           ${variantCount(p)}
           ${cardPrice(p)}
         </div>
@@ -5724,8 +6252,8 @@
         ${p.discount > 0 ? saleBadge(p) : ""}
         ${heartBtn(p)}
         <div class="hero-txt">
-          <small>${esc(p.category)}</small>
-          <div class="name">${esc(p.name)}</div>
+          <small>${esc(cn(p.category))}</small>
+          <div class="name">${esc(pn(p))}</div>
           ${cardPrice(p)}
         </div>
       </div>`;
@@ -6300,12 +6828,12 @@
 
 
     // ====== KO'RINISHLAR ======
-    const catLabel = c => (c === ALL ? t("cat.all") : (c === SALE ? t("cat.sale") : c));
+    const catLabel = c => (c === ALL ? t("cat.all") : (c === SALE ? t("cat.sale") : cn(c)));
 
     const filtered = () => {
       const q = state.q.trim().toLowerCase();
       return visible().filter(p => {
-        if (q && !p.name.toLowerCase().includes(q)) {
+        if (q && !hay(p).includes(q)) {
           return false;
         }
         if (state.category === ALL) {
@@ -6515,7 +7043,7 @@
       return `
         <div class="lkcard"${inert ? "" : ` data-act="openLook" data-v="${esc(l.id)}"`}>
           ${tplHTML(lookCells(l, sel))}
-          <b>${esc(l.name)}</b>
+          <b>${esc(tx(l, "name"))}</b>
           <span class="pr">${pr.full ? `<s>${money(pr.orig)}</s> ` : ""}${money(pr.price)}${pr.full ? ` <i class="lk-badge">−${l.discount}%</i>` : ""}</span>
         </div>`;
     };
@@ -6529,7 +7057,7 @@
         return `
           <div class="top">
             <button class="icon-btn" data-act="styleBack" aria-label="${attr("common.back")}">${IC.back}</button>
-            <h2>${esc(cur.name)}</h2>
+            <h2>${esc(tx(cur, "name"))}</h2>
           </div>
           ${list.length ? `<div class="lkgrid">${list.map(l => lookCard(l)).join("")}</div>` : `<div class="empty">${t("lk.noSets")}</div>`}`;
       }
@@ -6540,7 +7068,7 @@
         <div class="tile" data-act="openStyle" data-v="${esc(s.id)}">
           ${s.image ? imgTag(s.image) : ""}
           <svg class="tr" viewBox="-24 0 48 82" aria-hidden="true"><use href="#pine"/></svg>
-          <div class="t">${esc(s.name)}</div>
+          <div class="t">${esc(tx(s, "name"))}</div>
           <div class="c">${t("lk.sets", { n: looksOf(s.id).length })}</div>
         </div>`).join("");
     };
@@ -6571,8 +7099,8 @@
         return `
           <div class="lk-item${s.on ? "" : " off"}">
             <div class="lk-h">
-              <button class="chk${s.on ? " on" : ""}" data-act="lkTog" data-v="${esc(it.pid)}" aria-label="${esc(p.name)}"><i>✓</i></button>
-              <div class="grow"><b>${esc(p.name)}</b><p class="sub">${esc(t("lk.slot." + it.slot))} · ${money(unit)}</p></div>
+              <button class="chk${s.on ? " on" : ""}" data-act="lkTog" data-v="${esc(it.pid)}" aria-label="${esc(pn(p))}"><i>✓</i></button>
+              <div class="grow"><b>${esc(pn(p))}</b><p class="sub">${esc(t("lk.slot." + it.slot))} · ${money(unit)}</p></div>
               <button class="link" data-act="lkOnly" data-v="${esc(it.pid)}">${t("lk.only")}</button>
             </div>
             ${colors ? `<div class="lk-grp"><div class="lk-lbl">${t("lk.color")}</div><div class="lk-opts">${colors}</div></div>` : ""}
@@ -6603,7 +7131,7 @@
       return `
         <div class="top">
           <button class="icon-btn" data-act="back" aria-label="${attr("common.back")}">${IC.back}</button>
-          <h2>${esc(l.name)}</h2>
+          <h2>${esc(tx(l, "name"))}</h2>
         </div>
         <div id="lkTpl">${tplHTML(lookCells(l, state.lookSel))}</div>
         <div class="card" id="lkInfo" style="margin-top:12px">${lkInfoHTML()}</div>
@@ -6699,7 +7227,7 @@
               <div class="row" style="align-items:flex-start">
                 <div class="thumb">${img ? imgTag(img) : ""}</div>
                 <div class="grow">
-                  <div class="name">${esc(g.p.name)}</div>
+                  <div class="name">${esc(pn(g.p))}</div>
                   ${lines}
                   <button class="more" data-act="addMore" data-v="${esc(g.p.id)}">${t("cart.more")} <i class="ic">${IC.plus}</i></button>
                   <div class="gtot">${was > sum ? `<s>${money(was)}</s>` : ""}<b>${money(sum)}</b></div>
@@ -6735,7 +7263,7 @@
           <div class="sw-front co-row${warn ? " bad" : ""}">
             <div class="thumb">${img ? imgTag(img) : ""}</div>
             <div class="grow">
-              <div class="name">${esc(p.name)}</div>
+              <div class="name">${esc(pn(p))}</div>
               <p class="sub">${esc(lineText(p, c, " · "))}</p>
               <div class="cq">
                 <button data-act="coQty" data-v="${i}:-1"${c.qty <= 1 ? " disabled" : ""} aria-label="−">${IC.minus}</button>
@@ -7351,11 +7879,838 @@
     const cutInner = scope => {
       const c = cutGet(scope);
       return `
-        <button type="button" class="cutth" data-act="cutPick" data-v="${esc(scope)}" aria-label="${attr("cut.add")}">${c ? `<img src="${esc(imgSrc(c))}" alt="">` : "+"}</button>
-        <div class="grow"><p class="sub">${t("cut.add")}</p>${c ? `<button type="button" class="link" data-act="cutRm" data-v="${esc(scope)}">${t("cut.rm")}</button>` : ""}</div>`;
+        <button type="button" class="cutth" data-act="cutMake" data-v="${esc(scope)}" aria-label="${attr("cs.make")}">${c ? `<img src="${esc(imgSrc(c))}" alt="">` : "+"}</button>
+        <div class="grow">
+          <button type="button" class="btn ghost cs-mk" data-act="cutMake" data-v="${esc(scope)}">${t("cs.make")}</button>
+          <div class="row" style="gap:14px;flex-wrap:wrap">
+            <button type="button" class="link" data-act="cutPick" data-v="${esc(scope)}">${t("cut.add")}</button>
+            ${c ? `<button type="button" class="link" data-act="cutRm" data-v="${esc(scope)}">${t("cut.rm")}</button>` : ""}
+          </div>
+        </div>`;
     };
 
     const cutBlock = scope => `<div class="cutbox" id="cut_${esc(scope)}">${cutInner(scope)}</div>`;
+
+    // ====== FONNI OLIB TASHLASH (faqat admin) ======
+    // Hammasi admin telefonida ishlaydi: AI (onnxruntime-web + u2netp modeli, /cutout/ papkasida),
+    // oddiy fon (bir xil fonni topib o'chiradi) va cho'tka. Natija fonsiz PNG bo'lib yuklanadi.
+    const CS_MAX = 1024;
+    const CS_OUT = 900;
+    const CS_BGS = ["checker", "dark", "light", "green"];
+    let cs = null;
+    let csSess = null;
+
+    const csBox = (src, dst, tmp, w, h, r) => {
+      const run = new Float32Array(Math.max(w, h) + 1);
+      for (let y = 0; y < h; y++) {
+        const row = y * w;
+        for (let x = 0; x < w; x++) {
+          run[x + 1] = run[x] + src[row + x];
+        }
+        for (let x = 0; x < w; x++) {
+          const a = Math.max(0, x - r);
+          const b = Math.min(w, x + r + 1);
+          tmp[row + x] = (run[b] - run[a]) / (b - a);
+        }
+      }
+      for (let x = 0; x < w; x++) {
+        for (let y = 0; y < h; y++) {
+          run[y + 1] = run[y] + tmp[y * w + x];
+        }
+        for (let y = 0; y < h; y++) {
+          const a = Math.max(0, y - r);
+          const b = Math.min(h, y + r + 1);
+          dst[y * w + x] = (run[b] - run[a]) / (b - a);
+        }
+      }
+    };
+
+    // Yo'naltirilgan filtr (guided filter): niqobni rasmning haqiqiy chegaralariga yaqinlashtiradi
+    const csGuided = (guide, p, w, h, r, eps) => {
+      const n = w * h;
+      const tmp = new Float32Array(n);
+      const mI = new Float32Array(n);
+      const mp = new Float32Array(n);
+      const mIp = new Float32Array(n);
+      const mII = new Float32Array(n);
+      const prod = new Float32Array(n);
+      csBox(guide, mI, tmp, w, h, r);
+      csBox(p, mp, tmp, w, h, r);
+      for (let i = 0; i < n; i++) {
+        prod[i] = guide[i] * p[i];
+      }
+      csBox(prod, mIp, tmp, w, h, r);
+      for (let i = 0; i < n; i++) {
+        prod[i] = guide[i] * guide[i];
+      }
+      csBox(prod, mII, tmp, w, h, r);
+      const a = mIp;
+      const b = mII;
+      for (let i = 0; i < n; i++) {
+        const cov = mIp[i] - mI[i] * mp[i];
+        const v = mII[i] - mI[i] * mI[i];
+        const ai = cov / (v + eps);
+        a[i] = ai;
+        b[i] = mp[i] - ai * mI[i];
+      }
+      csBox(a, mI, tmp, w, h, r);
+      csBox(b, mp, tmp, w, h, r);
+      const out = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        out[i] = Math.min(1, Math.max(0, mI[i] * guide[i] + mp[i]));
+      }
+      return out;
+    };
+
+    // Yirik bo'lak(lar)ni qoldirib, mayda dog'larni o'chiradi
+    const csKeepMain = (mask, w, h, ratio) => {
+      const n = w * h;
+      const lab = new Int32Array(n);
+      const stack = new Int32Array(n);
+      const sizes = [0];
+      let count = 0;
+      for (let s = 0; s < n; s++) {
+        if (mask[s] < 128 || lab[s]) {
+          continue;
+        }
+        count++;
+        let top = 0;
+        let size = 0;
+        stack[top++] = s;
+        lab[s] = count;
+        while (top) {
+          const i = stack[--top];
+          size++;
+          const x = i % w;
+          const y = (i - x) / w;
+          if (x > 0 && mask[i - 1] >= 128 && !lab[i - 1]) {
+            lab[i - 1] = count;
+            stack[top++] = i - 1;
+          }
+          if (x < w - 1 && mask[i + 1] >= 128 && !lab[i + 1]) {
+            lab[i + 1] = count;
+            stack[top++] = i + 1;
+          }
+          if (y > 0 && mask[i - w] >= 128 && !lab[i - w]) {
+            lab[i - w] = count;
+            stack[top++] = i - w;
+          }
+          if (y < h - 1 && mask[i + w] >= 128 && !lab[i + w]) {
+            lab[i + w] = count;
+            stack[top++] = i + w;
+          }
+        }
+        sizes.push(size);
+      }
+      if (!count) {
+        return;
+      }
+      const biggest = Math.max.apply(null, sizes);
+      const keep = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        if (lab[i] && sizes[lab[i]] >= biggest * ratio) {
+          keep[i] = 1;
+        }
+      }
+      // qoldirilgan bo'laklar atrofidagi yumshoq chekka saqlansin, qolgani o'chsin
+      const near = new Float32Array(n);
+      csBox(keep, near, new Float32Array(n), w, h, 3);
+      for (let i = 0; i < n; i++) {
+        if (near[i] === 0) {
+          mask[i] = 0;
+        }
+      }
+    };
+
+    // Oddiy fon: chetdagi rangni topib, chetdan boshlab ulangan bir xil rangni o'chiradi
+    const csSimple = (data, w, h, tol) => {
+      const n = w * h;
+      const rs = [];
+      const gs = [];
+      const bs = [];
+      const take = (x, y) => {
+        const o = (y * w + x) * 4;
+        rs.push(data[o]);
+        gs.push(data[o + 1]);
+        bs.push(data[o + 2]);
+      };
+      for (let x = 0; x < w; x++) {
+        take(x, 0);
+        take(x, h - 1);
+      }
+      for (let y = 1; y < h - 1; y++) {
+        take(0, y);
+        take(w - 1, y);
+      }
+      const med = arr => arr.slice().sort((a, b) => a - b)[arr.length >> 1];
+      const br = med(rs);
+      const bg = med(gs);
+      const bb = med(bs);
+      const dist = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        const o = i * 4;
+        dist[i] = Math.sqrt((data[o] - br) ** 2 + (data[o + 1] - bg) ** 2 + (data[o + 2] - bb) ** 2);
+      }
+      const gone = new Uint8Array(n);
+      const stack = new Int32Array(n);
+      let top = 0;
+      let seeds = 0;
+      let border = 0;
+      const seed = i => {
+        border++;
+        if (dist[i] <= tol && !gone[i]) {
+          gone[i] = 1;
+          stack[top++] = i;
+          seeds++;
+        }
+      };
+      for (let x = 0; x < w; x++) {
+        seed(x);
+        seed((h - 1) * w + x);
+      }
+      for (let y = 1; y < h - 1; y++) {
+        seed(y * w);
+        seed(y * w + w - 1);
+      }
+      while (top) {
+        const i = stack[--top];
+        const x = i % w;
+        const y = (i - x) / w;
+        if (x > 0 && !gone[i - 1] && dist[i - 1] <= tol) {
+          gone[i - 1] = 1;
+          stack[top++] = i - 1;
+        }
+        if (x < w - 1 && !gone[i + 1] && dist[i + 1] <= tol) {
+          gone[i + 1] = 1;
+          stack[top++] = i + 1;
+        }
+        if (y > 0 && !gone[i - w] && dist[i - w] <= tol) {
+          gone[i - w] = 1;
+          stack[top++] = i - w;
+        }
+        if (y < h - 1 && !gone[i + w] && dist[i + w] <= tol) {
+          gone[i + w] = 1;
+          stack[top++] = i + w;
+        }
+      }
+      // fonga yaqin (2 piksel) chekka piksellari qisman shaffof bo'ladi
+      const far = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        far[i] = gone[i] ? 1 : 0;
+      }
+      const near = new Float32Array(n);
+      csBox(far, near, new Float32Array(n), w, h, 2);
+      const mask = new Uint8Array(n);
+      for (let i = 0; i < n; i++) {
+        if (gone[i]) {
+          mask[i] = 0;
+        } else if (near[i] > 0) {
+          mask[i] = Math.round(255 * Math.min(1, Math.max(0, (dist[i] - tol) / (tol * 0.8))));
+        } else {
+          mask[i] = 255;
+        }
+      }
+      return { mask: mask, uniform: seeds / Math.max(1, border) };
+    };
+
+    // Chekkani qisish (min filtr) va yumshatish (box blur)
+    const csErode = (mask, w, h, r) => {
+      const n = w * h;
+      const tmp = new Uint8Array(n);
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          let m = 255;
+          for (let k = Math.max(0, x - r); k <= Math.min(w - 1, x + r); k++) {
+            m = Math.min(m, mask[y * w + k]);
+          }
+          tmp[y * w + x] = m;
+        }
+      }
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          let m = 255;
+          for (let k = Math.max(0, y - r); k <= Math.min(h - 1, y + r); k++) {
+            m = Math.min(m, tmp[k * w + x]);
+          }
+          mask[y * w + x] = m;
+        }
+      }
+    };
+
+    const csBlurMask = (mask, w, h, r) => {
+      const n = w * h;
+      const f = new Float32Array(n);
+      for (let i = 0; i < n; i++) {
+        f[i] = mask[i];
+      }
+      const out = new Float32Array(n);
+      csBox(f, out, new Float32Array(n), w, h, r);
+      for (let i = 0; i < n; i++) {
+        mask[i] = Math.round(out[i]);
+      }
+    };
+
+    const csOrt = () => {
+      if (window.ort) {
+        return Promise.resolve(window.ort);
+      }
+      return new Promise((ok, no) => {
+        const s = document.createElement("script");
+        s.src = `${API_BASE}/cutout/ort.wasm.min.js`;
+        s.onload = () => ok(window.ort);
+        s.onerror = () => no(new Error(t("cs.noEngine")));
+        document.head.appendChild(s);
+      });
+    };
+
+    const csSession = async () => {
+      if (csSess) {
+        return csSess;
+      }
+      const ort = await csOrt();
+      ort.env.wasm.wasmPaths = `${API_BASE}/cutout/`;
+      ort.env.wasm.numThreads = 1;
+      const r = await fetch(`${API_BASE}/cutout/u2netp.onnx`);
+      if (!r.ok) {
+        throw new Error(t("cs.noEngine"));
+      }
+      const bytes = new Uint8Array(await r.arrayBuffer());
+      csSess = await ort.InferenceSession.create(bytes, { executionProviders: ["wasm"] });
+      return csSess;
+    };
+
+    // AI: u2netp niqobi, keyin rasm chegaralariga moslash va mayda dog'larni tozalash
+    const csAiMask = async () => {
+      const sess = await csSession();
+      const S = 320;
+      const w = cs.w;
+      const h = cs.h;
+      const small = document.createElement("canvas");
+      small.width = S;
+      small.height = S;
+      const sctx = small.getContext("2d", { willReadFrequently: true });
+      sctx.imageSmoothingQuality = "high";
+      sctx.drawImage(cs.srcCv, 0, 0, S, S);
+      const px = sctx.getImageData(0, 0, S, S).data;
+      let peak = 1;
+      for (let i = 0; i < S * S; i++) {
+        peak = Math.max(peak, px[i * 4], px[i * 4 + 1], px[i * 4 + 2]);
+      }
+      const mean = [0.485, 0.456, 0.406];
+      const std = [0.229, 0.224, 0.225];
+      const input = new Float32Array(3 * S * S);
+      for (let i = 0; i < S * S; i++) {
+        for (let c = 0; c < 3; c++) {
+          input[c * S * S + i] = (px[i * 4 + c] / peak - mean[c]) / std[c];
+        }
+      }
+      const ort = window.ort;
+      const out = await sess.run({ [sess.inputNames[0]]: new ort.Tensor("float32", input, [1, 3, S, S]) });
+      const o = out[sess.outputNames[0]].data;
+      let lo = Infinity;
+      let hi = -Infinity;
+      for (let i = 0; i < S * S; i++) {
+        lo = Math.min(lo, o[i]);
+        hi = Math.max(hi, o[i]);
+      }
+      const gray = sctx.createImageData(S, S);
+      for (let i = 0; i < S * S; i++) {
+        const v = Math.round(255 * (o[i] - lo) / (hi - lo + 1e-8));
+        gray.data[i * 4] = v;
+        gray.data[i * 4 + 1] = v;
+        gray.data[i * 4 + 2] = v;
+        gray.data[i * 4 + 3] = 255;
+      }
+      sctx.putImageData(gray, 0, 0);
+      const big = document.createElement("canvas");
+      big.width = w;
+      big.height = h;
+      const bctx = big.getContext("2d", { willReadFrequently: true });
+      bctx.imageSmoothingQuality = "high";
+      bctx.drawImage(small, 0, 0, w, h);
+      const bd = bctx.getImageData(0, 0, w, h).data;
+      const n = w * h;
+      const p = new Float32Array(n);
+      const guide = new Float32Array(n);
+      const d = cs.img.data;
+      for (let i = 0; i < n; i++) {
+        p[i] = bd[i * 4] / 255;
+        guide[i] = (0.299 * d[i * 4] + 0.587 * d[i * 4 + 1] + 0.114 * d[i * 4 + 2]) / 255;
+      }
+      const radius = Math.max(4, Math.round(Math.max(w, h) / 120));
+      const fine = csGuided(guide, p, w, h, radius, 0.0008);
+      const mask = new Uint8Array(n);
+      for (let i = 0; i < n; i++) {
+        // yumshoq S-egri chiziq: chekka aniqroq, ichi to'liq
+        const q = Math.min(1, Math.max(0, (fine[i] - 0.5) * 2.2 + 0.5));
+        mask[i] = Math.round(255 * q);
+      }
+      csKeepMain(mask, w, h, 0.03);
+      return mask;
+    };
+
+    const csDecode = async blob => {
+      try {
+        return await createImageBitmap(blob, { imageOrientation: "from-image" });
+      } catch (e) {
+        return new Promise((ok, no) => {
+          const im = new Image();
+          im.onload = () => ok(im);
+          im.onerror = no;
+          im.src = URL.createObjectURL(blob);
+        });
+      }
+    };
+
+    const csSetBusy = text => {
+      const el = $("csBusy");
+      if (!el) {
+        return;
+      }
+      el.hidden = !text;
+      $("csBusyTx").textContent = text || "";
+      cs.busy = Boolean(text);
+    };
+
+    const csLayout = () => {
+      if (!cs || !cs.img) {
+        return;
+      }
+      const st = $("csStage");
+      const fit = Math.min((st.clientWidth - 16) / cs.w, (st.clientHeight - 16) / cs.h);
+      cs.cv.style.width = Math.round(cs.w * fit * cs.zoom) + "px";
+      cs.cv.style.height = Math.round(cs.h * fit * cs.zoom) + "px";
+    };
+
+    const csPaintAll = () => {
+      const d = cs.img.data;
+      const m = cs.mask;
+      for (let i = 0; i < m.length; i++) {
+        d[i * 4 + 3] = m[i];
+      }
+      cs.ctx.putImageData(cs.img, 0, 0);
+    };
+
+    const csPush = () => {
+      cs.undo.push(cs.mask.slice());
+      if (cs.undo.length > 12) {
+        cs.undo.shift();
+      }
+      const u = $("csUndo");
+      if (u) {
+        u.disabled = false;
+      }
+    };
+
+    const csApply = (mask, keepOld) => {
+      csPush();
+      if (keepOld) {
+        for (let i = 0; i < mask.length; i++) {
+          mask[i] = Math.min(mask[i], cs.mask[i]);
+        }
+      }
+      cs.mask = mask;
+      csPaintAll();
+    };
+
+    const csStart = bmp => {
+      const w0 = bmp.width || bmp.naturalWidth;
+      const h0 = bmp.height || bmp.naturalHeight;
+      const k = Math.min(1, CS_MAX / Math.max(w0, h0));
+      const w = Math.max(1, Math.round(w0 * k));
+      const h = Math.max(1, Math.round(h0 * k));
+      const src = document.createElement("canvas");
+      src.width = w;
+      src.height = h;
+      const sctx = src.getContext("2d", { willReadFrequently: true });
+      sctx.imageSmoothingQuality = "high";
+      sctx.fillStyle = "#fff";
+      sctx.fillRect(0, 0, w, h);
+      sctx.drawImage(bmp, 0, 0, w, h);
+      if (bmp.close) {
+        bmp.close();
+      }
+      cs.srcCv = src;
+      cs.w = w;
+      cs.h = h;
+      cs.img = sctx.getImageData(0, 0, w, h);
+      cs.cv.width = w;
+      cs.cv.height = h;
+      cs.ctx = cs.cv.getContext("2d");
+      cs.mask = new Uint8Array(w * h).fill(255);
+      cs.undo = [];
+      cs.simpleBase = null;
+      cs.zoom = 1;
+      $("csZoom").value = 100;
+      $("csUndo").disabled = true;
+      $("csPick").hidden = true;
+      $("csEdit").hidden = false;
+      $("csDone").hidden = false;
+      csPaintAll();
+      csLayout();
+    };
+
+    const csLoadFrom = async src => {
+      csSetBusy(t("common.loading"));
+      try {
+        let blob = src;
+        if (typeof src === "string") {
+          const r = await fetch(src);
+          if (!r.ok) {
+            throw new Error("rasm " + r.status);
+          }
+          blob = await r.blob();
+        }
+        csStart(await csDecode(blob));
+      } catch (e) {
+        toast(t("cs.srcFail"));
+      }
+      csSetBusy("");
+    };
+
+    const csSources = scope => {
+      const p = state.ed.p;
+      const own = scope === "p" ? [] : ((p.variants.find(x => x.id === scope.slice(1)) || {}).images || []);
+      return own.concat(p.images || []).filter((id, i, a) => id && a.indexOf(id) === i);
+    };
+
+    const csToolSync = () => {
+      document.querySelectorAll("#cs [data-cs=\"tool\"]").forEach(b => b.classList.toggle("on", b.dataset.v === cs.tool));
+      $("csCv").className = "cs-cv tool-" + cs.tool;
+      $("csBrushRow").hidden = cs.tool === "move";
+    };
+
+    const csHTML = scope => {
+      const list = csSources(scope);
+      const thumbs = list.map(id => `<button type="button" class="cs-th" data-cs="src" data-v="${esc(id)}"><img src="${esc(imgSrc(id))}" alt=""></button>`).join("");
+      return `
+        <div class="cs" id="cs" role="dialog" aria-modal="true">
+          <div class="cs-top">
+            <button type="button" class="icon-btn" data-cs="close" aria-label="${attr("cs.close")}">×</button>
+            <b>${t("cs.title")}</b>
+            <button type="button" class="btn cs-done" id="csDone" data-cs="done" hidden>${t("cs.done")}</button>
+          </div>
+          <div class="cs-pick" id="csPick">
+            <p class="sub">${list.length ? t("cs.pick") : t("cs.noPhotos")}</p>
+            <div class="cs-grid">${thumbs}</div>
+            <button type="button" class="btn ghost" data-cs="gallery">${t("cs.gallery")}</button>
+          </div>
+          <div class="cs-edit" id="csEdit" hidden>
+            <div class="cs-stage bg-checker" id="csStage">
+              <canvas id="csCv" class="cs-cv tool-move"></canvas>
+              <div class="cs-busy" id="csBusy" hidden><i class="cs-spin"></i><span id="csBusyTx"></span></div>
+            </div>
+            <div class="cs-bar">
+              <div class="chips tight cs-wrap">
+                <button type="button" class="chip" data-cs="ai">${t("cs.ai")}</button>
+                <button type="button" class="chip" data-cs="simple">${t("cs.simple")}</button>
+                <button type="button" class="chip" id="csUndo" data-cs="undo" disabled>${t("cs.undo")}</button>
+              </div>
+              <div class="chips tight cs-wrap">
+                <button type="button" class="chip on" data-cs="tool" data-v="move">${t("cs.move")}</button>
+                <button type="button" class="chip" data-cs="tool" data-v="erase">${t("cs.erase")}</button>
+                <button type="button" class="chip" data-cs="tool" data-v="restore">${t("cs.restore")}</button>
+              </div>
+              <div class="chips tight cs-wrap">
+                <button type="button" class="chip" data-cs="shrink">${t("cs.shrink")}</button>
+                <button type="button" class="chip" data-cs="soften">${t("cs.soften")}</button>
+                <button type="button" class="chip" data-cs="bg">${t("cs.bg")}</button>
+              </div>
+              <label class="cs-sl" id="csBrushRow" hidden><span>${t("cs.brush")}</span><input type="range" id="csBrush" min="8" max="90" value="30"></label>
+              <label class="cs-sl"><span>${t("cs.zoom")}</span><input type="range" id="csZoom" min="100" max="400" value="100"></label>
+              <label class="cs-sl" id="csTolRow" hidden><span>${t("cs.tol")}</span><input type="range" id="csTol" min="8" max="120" value="40"></label>
+              <p class="sub">${t("cs.hint")}</p>
+            </div>
+          </div>
+          <input type="file" id="cs_file" accept="image/*" hidden>
+        </div>`;
+    };
+
+    const csClose = () => {
+      const el = $("cs");
+      if (el) {
+        el.remove();
+      }
+      window.removeEventListener("resize", csLayout);
+      document.body.classList.remove("cs-open");
+      cs = null;
+    };
+
+    const csExport = () => {
+      const w = cs.w;
+      const h = cs.h;
+      const m = cs.mask;
+      let x0 = w;
+      let y0 = h;
+      let x1 = -1;
+      let y1 = -1;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          if (m[y * w + x] > 12) {
+            x0 = Math.min(x0, x);
+            x1 = Math.max(x1, x);
+            y0 = Math.min(y0, y);
+            y1 = Math.max(y1, y);
+          }
+        }
+      }
+      if (x1 < 0) {
+        return Promise.resolve(null);
+      }
+      const pad = Math.round(Math.max(x1 - x0, y1 - y0) * 0.03);
+      x0 = Math.max(0, x0 - pad);
+      y0 = Math.max(0, y0 - pad);
+      x1 = Math.min(w - 1, x1 + pad);
+      y1 = Math.min(h - 1, y1 + pad);
+      const cw = x1 - x0 + 1;
+      const ch = y1 - y0 + 1;
+      const crop = document.createElement("canvas");
+      crop.width = cw;
+      crop.height = ch;
+      const part = new ImageData(cw, ch);
+      const d = cs.img.data;
+      for (let y = 0; y < ch; y++) {
+        for (let x = 0; x < cw; x++) {
+          const i = (y0 + y) * w + (x0 + x);
+          const o = (y * cw + x) * 4;
+          part.data[o] = d[i * 4];
+          part.data[o + 1] = d[i * 4 + 1];
+          part.data[o + 2] = d[i * 4 + 2];
+          part.data[o + 3] = m[i];
+        }
+      }
+      crop.getContext("2d").putImageData(part, 0, 0);
+      const k = Math.min(1, CS_OUT / Math.max(cw, ch));
+      let out = crop;
+      if (k < 1) {
+        out = document.createElement("canvas");
+        out.width = Math.round(cw * k);
+        out.height = Math.round(ch * k);
+        const octx = out.getContext("2d");
+        octx.imageSmoothingQuality = "high";
+        octx.drawImage(crop, 0, 0, out.width, out.height);
+      }
+      return new Promise(r => out.toBlob(r, "image/png"));
+    };
+
+    const csDone = async () => {
+      if (!cs || cs.busy) {
+        return;
+      }
+      const scope = cs.scope;
+      csSetBusy(t("cs.saving"));
+      try {
+        const blob = await csExport();
+        if (!blob) {
+          csSetBusy("");
+          toast(t("cs.empty"));
+          return;
+        }
+        const id = await uploadBlob(blob);
+        cutSet(scope, id);
+        const box = $("cut_" + scope);
+        if (box) {
+          box.innerHTML = cutInner(scope);
+        }
+        edMark();
+        csClose();
+        toast(t("cs.saved"));
+      } catch (e) {
+        csSetBusy("");
+        toast(t("cs.failSave", { e: e.message }));
+      }
+    };
+
+    const csRunAi = async () => {
+      if (cs.busy) {
+        return;
+      }
+      try {
+        csSetBusy(csSess ? t("cs.runAi") : t("cs.loadAi"));
+        await csSession();
+        csSetBusy(t("cs.runAi"));
+        await new Promise(r => setTimeout(r, 30));
+        csApply(await csAiMask(), true);
+        cs.simpleBase = null;
+        $("csTolRow").hidden = true;
+      } catch (e) {
+        toast(t("cs.aiFail", { e: e.message || e }));
+      }
+      csSetBusy("");
+    };
+
+    const csRunSimple = () => {
+      if (cs.busy) {
+        return;
+      }
+      if (!cs.simpleBase) {
+        cs.simpleBase = cs.mask.slice();
+        csPush();
+      }
+      const tol = Number($("csTol").value) || 40;
+      const r = csSimple(cs.img.data, cs.w, cs.h, tol);
+      const next = r.mask;
+      for (let i = 0; i < next.length; i++) {
+        next[i] = Math.min(next[i], cs.simpleBase[i]);
+      }
+      cs.mask = next;
+      csPaintAll();
+      $("csTolRow").hidden = false;
+      if (r.uniform < 0.5 && !cs.warned) {
+        cs.warned = true;
+        toast(t("cs.edgeWarn"));
+      }
+    };
+
+    // Cho'tka: yumshoq chekkali doira, ikki nuqta orasi to'ldiriladi
+    const csStamp = (x, y, rad, erase) => {
+      const m = cs.mask;
+      const w = cs.w;
+      const d = cs.img.data;
+      const x0 = Math.max(0, Math.floor(x - rad));
+      const x1 = Math.min(w - 1, Math.ceil(x + rad));
+      const y0 = Math.max(0, Math.floor(y - rad));
+      const y1 = Math.min(cs.h - 1, Math.ceil(y + rad));
+      for (let yy = y0; yy <= y1; yy++) {
+        for (let xx = x0; xx <= x1; xx++) {
+          const dist = Math.hypot(xx - x, yy - y);
+          if (dist > rad) {
+            continue;
+          }
+          const f = dist <= rad * 0.65 ? 1 : (rad - dist) / (rad * 0.35);
+          const i = yy * w + xx;
+          m[i] = erase ? Math.round(m[i] * (1 - f)) : Math.max(m[i], Math.round(255 * f));
+          d[i * 4 + 3] = m[i];
+        }
+      }
+      return [x0, y0, x1, y1];
+    };
+
+    const csPos = e => {
+      const r = cs.cv.getBoundingClientRect();
+      return { x: (e.clientX - r.left) * cs.w / r.width, y: (e.clientY - r.top) * cs.h / r.height, k: cs.w / r.width };
+    };
+
+    const csStroke = e => {
+      const p = csPos(e);
+      const rad = Math.max(1, Number($("csBrush").value) / 2 * p.k);
+      const from = cs.last || p;
+      const dist = Math.hypot(p.x - from.x, p.y - from.y);
+      const steps = Math.max(1, Math.ceil(dist / Math.max(1, rad * 0.3)));
+      let box = null;
+      for (let s = 1; s <= steps; s++) {
+        const x = from.x + (p.x - from.x) * s / steps;
+        const y = from.y + (p.y - from.y) * s / steps;
+        const b = csStamp(x, y, rad, cs.tool === "erase");
+        box = box ? [Math.min(box[0], b[0]), Math.min(box[1], b[1]), Math.max(box[2], b[2]), Math.max(box[3], b[3])] : b;
+      }
+      cs.last = p;
+      cs.ctx.putImageData(cs.img, 0, 0, box[0], box[1], box[2] - box[0] + 1, box[3] - box[1] + 1);
+    };
+
+    const csClick = e => {
+      const b = e.target.closest("[data-cs]");
+      if (!b || !cs) {
+        return;
+      }
+      const act = b.dataset.cs;
+      if (act === "close") {
+        csClose();
+      } else if (act === "gallery") {
+        $("cs_file").click();
+      } else if (act === "src") {
+        csLoadFrom(imgSrc(b.dataset.v));
+      } else if (act === "done") {
+        csDone();
+      } else if (act === "ai") {
+        csRunAi();
+      } else if (act === "simple") {
+        cs.simpleBase = null;
+        csRunSimple();
+      } else if (act === "undo") {
+        if (cs.undo.length && !cs.busy) {
+          cs.mask = cs.undo.pop();
+          cs.simpleBase = null;
+          $("csTolRow").hidden = true;
+          $("csUndo").disabled = !cs.undo.length;
+          csPaintAll();
+        }
+      } else if (act === "tool") {
+        cs.tool = b.dataset.v;
+        csToolSync();
+      } else if (act === "bg") {
+        cs.bgi = ((cs.bgi || 0) + 1) % CS_BGS.length;
+        $("csStage").className = "cs-stage bg-" + CS_BGS[cs.bgi];
+      } else if (act === "shrink" || act === "soften") {
+        if (!cs.busy) {
+          csPush();
+          const next = cs.mask.slice();
+          if (act === "shrink") {
+            csErode(next, cs.w, cs.h, 1);
+          }
+          csBlurMask(next, cs.w, cs.h, 1);
+          cs.mask = next;
+          cs.simpleBase = null;
+          csPaintAll();
+        }
+      }
+    };
+
+    const csOpen = scope => {
+      if (!isAdmin || !state.ed) {
+        return;
+      }
+      csClose();
+      cs = { scope: scope, tool: "move", zoom: 1, undo: [], busy: false, bgi: 0 };
+      document.body.insertAdjacentHTML("beforeend", csHTML(scope));
+      document.body.classList.add("cs-open");
+      cs.cv = $("csCv");
+      $("cs").addEventListener("click", csClick);
+      $("cs_file").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        e.target.value = "";
+        if (f) {
+          csLoadFrom(f);
+        }
+      });
+      $("csZoom").addEventListener("input", e => {
+        cs.zoom = Number(e.target.value) / 100;
+        csLayout();
+      });
+      $("csTol").addEventListener("input", () => {
+        if (cs.simpleBase) {
+          csRunSimple();
+        }
+      });
+      cs.cv.addEventListener("pointerdown", e => {
+        if (cs.tool === "move" || cs.busy || !cs.img) {
+          return;
+        }
+        e.preventDefault();
+        cs.cv.setPointerCapture(e.pointerId);
+        csPush();
+        cs.simpleBase = null;
+        cs.last = null;
+        cs.drawing = true;
+        csStroke(e);
+      });
+      cs.cv.addEventListener("pointermove", e => {
+        if (cs.drawing) {
+          e.preventDefault();
+          csStroke(e);
+        }
+      });
+      const stop = () => {
+        if (cs) {
+          cs.drawing = false;
+          cs.last = null;
+        }
+      };
+      cs.cv.addEventListener("pointerup", stop);
+      cs.cv.addEventListener("pointercancel", stop);
+      window.addEventListener("resize", csLayout);
+      csToolSync();
+    };
 
     const refreshThumbs = scope => {
       const el = $("th_" + scope);
@@ -7494,8 +8849,9 @@
         <div class="prow">
           <button class="cat-th" data-act="catPic" data-v="style:${esc(s.id)}" aria-label="${attr("ad.catPhoto")}"${s.image ? ` style="background-image:url('${safeUrl(imgSrc(s.image))}')"` : ""}>${s.image ? "" : IC.plus}</button>
           <b class="grow">${esc(s.name)}</b>
+          <button class="link" data-act="trOpen" data-v="s:${esc(s.id)}">${t("tr.short")}</button>
           <button class="link" data-act="styleDel" data-v="${esc(s.id)}">${t("common.delete")}</button>
-        </div>`).join("");
+        </div>${trPanel("s", s.id, s)}`).join("");
 
       const lookRows = state.looks.length
         ? state.looks.map(l => {
@@ -7627,7 +8983,7 @@
         return `
           <div class="lk-item">
             <b>${esc(p.name)}</b> <span class="sub">${esc(t("lk.slot." + it.slot))} · ${t("le.defColor")}</span>
-            <div class="lk-opts" style="margin-left:0">${vars.map(x => `<button class="chip${cur && cur.id === x.id ? " on" : ""}" data-act="lkColor" data-v="${esc(it.slot)}:${esc(x.id)}">${esc(vlabel(x))}</button>`).join("")}</div>
+            <div class="lk-opts" style="margin-left:0">${vars.map(x => `<button class="chip${cur && cur.id === x.id ? " on" : ""}" data-act="lkColor" data-v="${esc(it.slot)}:${esc(x.id)}">${esc(vbase(x))}</button>`).join("")}</div>
           </div>`;
       }).join("");
 
@@ -7644,6 +9000,7 @@
         <div class="card">
           <label>${t("le.name")}</label>
           <input id="lk_name" maxlength="60" value="${esc(l.name)}">
+          ${trBox("l", l, ["name"])}
           <label>${t("le.style")}</label>
           <div class="chips tight" style="flex-wrap:wrap">${styles}</div>
           ${colors}
@@ -7673,6 +9030,10 @@
         return;
       }
       k.look.name = value("lk_name");
+      const ltr = trRead("l", ["name"]);
+      if (ltr !== undefined) {
+        k.look.tr = ltr;
+      }
       k.look.discount = Math.min(90, Math.max(0, Math.round(Number(value("lk_disc")) || 0)));
     };
 
@@ -7888,7 +9249,8 @@
           <button class="sw${c.open ? " on" : ""}" data-act="togCat" data-v="${esc(c.name)}" aria-label="${attr("ad.catsHint")}"></button>
           <button class="link" data-act="delCat" data-v="${esc(c.name)}">${t("common.delete")}</button>
           ${c.image ? `<button class="link" data-act="catPicRm" data-v="${esc(c.name)}">${t("ad.catPhotoDel")}</button>` : ""}
-        </div>`).join("");
+          <button class="link" data-act="trOpen" data-v="c:${esc(c.name)}">${t("tr.short")}</button>
+        </div>${trPanel("c", c.name, c)}`).join("");
 
       return `
         <div class="top">
@@ -7968,7 +9330,7 @@
       const swatch = img
         ? `<span class="arow-img sm" ${bgOf(img)}></span>`
         : `<span class="arow-img sm" style="background:${/^#[0-9a-fA-F]{6}$/.test(v.hex) ? v.hex : "var(--line)"}"></span>`;
-      const title = esc(vlabel(v) || t("ad.colorNew"));
+      const title = esc(vbase(v) || t("ad.colorNew"));
       const sub = esc(stockText(p, v));
 
       const head = `
@@ -8007,6 +9369,8 @@
             <div><label>${t("ad.colorName")}</label><input id="vc_${id}" placeholder="${attr("ad.colorPh")}" value="${esc(v.color)}"></div>
             <div><label>${t("ad.versionOpt")}</label><input id="vv_${id}" list="vers" placeholder="${attr("ad.versionPh")}" value="${esc(v.version)}"></div>
           </div>
+
+          ${trBox("v" + id, v, ["color", "version"])}
 
           <label>${t("ad.colorCode")}</label>
           <div class="row pick">
@@ -8100,6 +9464,7 @@
         ${edStep(1, t("ad.s1"), "", `
           <label style="margin-top:4px">${t("ad.name")}</label>
           <input id="e_name" maxlength="80" placeholder="${attr("ad.namePh")}" value="${esc(p.name)}">
+          ${trBox("p", p, ["name"])}
           <label>${t("ad.category")}</label>
           ${catSel}
           <div class="two">
@@ -8159,6 +9524,10 @@
       }
       const p = ed.p;
       p.name = value("e_name");
+      const ptr = trRead("p", ["name"]);
+      if (ptr !== undefined) {
+        p.tr = ptr;
+      }
       const cat = $("e_cat");
       if (cat) {
         p.category = cat.value;
@@ -8237,6 +9606,10 @@
         btn.disabled = true;
         btn.textContent = t("ad.saving");
       }
+
+      await trAutoSave([{ o: p, fields: ["name"], base: { name: p.name } }].concat(
+        p.variants.map(v => ({ o: v, fields: ["color", "version"], base: { color: v.color, version: v.version } }))
+      ));
 
       const prod = Object.assign({}, p);
       let ok = await saveProductRemote(prod);
@@ -8468,7 +9841,7 @@
             <button class="ov l x" data-act="close" aria-label="${attr("common.close")}">${IC.close}</button>
             <span class="ov r">${heartBtn(p)}</span>
           </div>
-          <h2 style="margin-bottom:6px">${esc(p.name)}</h2>
+          <h2 style="margin-bottom:6px">${esc(pn(p))}</h2>
           <div id="sel">${selHTML(p)}</div>
         </div>`;
     };
@@ -8518,7 +9891,7 @@
 
         return `
           <div class="mg">
-            <div class="mh"><div class="thumb">${img ? imgTag(img) : ""}</div><b>${esc(v ? vlabel(v) : p.name)}</b></div>
+            <div class="mh"><div class="thumb">${img ? imgTag(img) : ""}</div><b>${esc(v ? vlabel(v) : pn(p))}</b></div>
             ${rows}
           </div>`;
       }).join("");
@@ -8909,8 +10282,10 @@
 
 
     // ====== ADMIN: VARIANTLAR ======
-    const saveVariantRemote = (p, v) => adminCall("saveVariant", {
-      variant: {
+    const saveVariantRemote = (p, v) => {
+      const old = findProduct(p.id);
+      const tp = trPayload(v, old ? findVariant(old, v.id) : null);
+      const variant = {
         id: v.id,
         product_id: p.id,
         version: v.version,
@@ -8924,8 +10299,12 @@
         sort: (p.variants || []).indexOf(v),
         cutout: v.cutout || "",
         is_active: v.active
+      };
+      if (tp !== undefined) {
+        variant.tr = tp;
       }
-    });
+      return adminCall("saveVariant", { variant: variant });
+    };
 
     const numOrNull = id => {
       const text = value(id);
@@ -8941,6 +10320,10 @@
       const disc = numOrNull("vd_" + v.id);
       v.version = value("vv_" + v.id);
       v.color = value("vc_" + v.id) || v.color;
+      const vtr = trRead("v" + v.id, ["color", "version"]);
+      if (vtr !== undefined) {
+        v.tr = vtr;
+      }
       v.hex = /^#[0-9a-fA-F]{6}$/.test(hex) ? hex : "";
       v.price = numOrNull("vp_" + v.id);
       v.discount = disc === null ? null : Math.min(90, disc);
@@ -9326,11 +10709,11 @@
           const p = findProduct(it.pid);
           const s = state.lookSel[it.pid];
           if (p.sizes.length && !s.size) {
-            toast(t("lk.pickSize", { n: p.name }));
+            toast(t("lk.pickSize", { n: pn(p) }));
             return;
           }
           if (stockOf(findVariant(p, s.vid), s.size) === 0) {
-            toast(t("lk.out", { n: p.name }));
+            toast(t("lk.out", { n: pn(p) }));
             return;
           }
         }
@@ -9352,7 +10735,7 @@
           return;
         }
         if (p.sizes.length && !s.size) {
-          toast(t("lk.pickSize", { n: p.name }));
+          toast(t("lk.pickSize", { n: pn(p) }));
           return;
         }
         addLine({ id: p.id, variantId: s.vid || undefined, size: s.size || "", qty: 1 });
@@ -9361,6 +10744,10 @@
         haptic("ok");
         renderNav();
         toast(t("cart.added"));
+      },
+      cutMake: v => {
+        readEd();
+        csOpen(v);
       },
       cutPick: v => {
         state.cutScope = v;
@@ -9539,9 +10926,13 @@
           return;
         }
         k.saving = true;
-        const ok = await adminCall("saveLook", {
-          look: { id: l.id, style_id: l.styleId, name: l.name, discount: l.discount, items: l.items, is_active: l.active, sort: state.looks.length }
-        });
+        await trAutoSave([{ o: l, fields: ["name"], base: { name: l.name } }]);
+        const look = { id: l.id, style_id: l.styleId, name: l.name, discount: l.discount, items: l.items, is_active: l.active, sort: state.looks.length };
+        const ltp = trPayload(l, findLook(l.id));
+        if (ltp !== undefined) {
+          look.tr = ltp;
+        }
+        const ok = await adminCall("saveLook", { look: look });
         k.saving = false;
         if (!ok) {
           return;
@@ -10267,6 +11658,73 @@
         if (ok) {
           toast(t("pm.saved"));
           loadAdm("apromo");
+        }
+      },
+      trOpen: v => {
+        const at = v.indexOf(":");
+        state.trEdit = { kind: v.slice(0, at), key: v.slice(at + 1) };
+        render();
+      },
+      trClose: () => {
+        state.trEdit = null;
+        render();
+      },
+      trSave: async () => {
+        const e = state.trEdit;
+        const o = trTarget();
+        if (!e || !o) {
+          return;
+        }
+        const read = trRead("x", ["name"]);
+        if (read !== undefined) {
+          o.tr = read;
+        }
+        await trAutoSave([{ o: o, fields: ["name"], base: { name: o.name } }]);
+        const ok = e.kind === "c"
+          ? await adminCall("saveCategory", { name: o.name, open: o.open, sort: state.cats.indexOf(o), tr: o.tr || null })
+          : await adminCall("saveStyle", { id: o.id, name: o.name, open: o.open, sort: state.styles.indexOf(o), tr: o.tr || null });
+        if (ok === false) {
+          return;
+        }
+        cache();
+        state.trEdit = null;
+        toast(t("tr.saved"));
+        render();
+      },
+      trAuto: async v => {
+        const fields = TR_FIELDS(v);
+        const base = trBaseOf(v);
+        const todo = fields.filter(f => base[f]);
+        if (!todo.length) {
+          toast(t("tr.needBase"));
+          return;
+        }
+        const missing = todo.filter(f => TR_LANGS.some(lg => !trVal(v, lg, f)));
+        const run = async (list, force) => {
+          toast(t("tr.working"));
+          const r = await trCall(list.map(f => base[f]));
+          if (!r.ok) {
+            toast(t("tr.fail", { e: r.error }));
+            return;
+          }
+          list.forEach((f, i) => TR_LANGS.forEach(lg => {
+            const el = $("tr_" + v + "_" + lg + "_" + f);
+            const txt = r.results[lg] && r.results[lg][i];
+            if (el && txt && (force || !el.value.trim())) {
+              el.value = txt;
+            }
+          }));
+          if (v === "l" && state.lk) {
+            lkMark();
+          } else if (state.ed && v !== "x") {
+            edMark();
+          }
+          toast(t("tr.done"));
+        };
+        if (missing.length) {
+          await run(missing, false);
+        } else {
+          ask(t("tr.redo"), () => run(todo, true));
         }
       },
       togCat: v => {

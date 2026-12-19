@@ -78,6 +78,11 @@ function cleanProduct(p) {
     clean.cutout = cleanOne(p.cutout);
   }
 
+  // Tarjima: kalit kelmasa tegilmaydi (tarjimasiz eski klient bazada SQL bo'lmasa ham ishlaydi)
+  if (p.tr !== undefined) {
+    clean.tr = cleanTr(p.tr, ["name"], 80);
+  }
+
   // Kalit kelmasa tegilmaydi (eski klient chegirma pog'onalarini o'chirib yubormasin)
   if (Array.isArray(p.bulk_tiers)) {
     const tiers = cleanTiers(p.bulk_tiers);
@@ -141,6 +146,9 @@ function cleanVariant(v) {
   if (v.cutout !== undefined) {
     out.cutout = cleanOne(v.cutout);
   }
+  if (v.tr !== undefined) {
+    out.tr = cleanTr(v.tr, ["color", "version"], 30);
+  }
   return out;
 }
 
@@ -165,6 +173,25 @@ function cleanPromo(p) {
     expires_at: expires
   };
   return out;
+}
+
+// Tarjimalar: {ru: {name}, en: {name}}. Faqat ruxsat etilgan til va maydonlar, bo'shlari tashlanadi.
+// Hammasi bo'sh bo'lsa null (tarjima o'chiriladi).
+const TR_LANGS = ["ru", "en"];
+export function cleanTr(raw, fields, max) {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const out = {};
+  for (const lg of TR_LANGS) {
+    const src = raw[lg];
+    if (!src || typeof src !== "object") continue;
+    const row = {};
+    for (const f of fields) {
+      const v = str(src[f], max);
+      if (v) row[f] = v;
+    }
+    if (Object.keys(row).length) out[lg] = row;
+  }
+  return Object.keys(out).length ? out : null;
 }
 
 // Set shablonidagi kiyim joylashuvi (foizda). Noto'g'ri bo'lsa null: standart shablon ishlatiladi.
@@ -205,7 +232,7 @@ export function cleanLook(l) {
   }
   if (items.length < 2) return null;
 
-  return {
+  const out = {
     id,
     style_id: styleId,
     name,
@@ -214,6 +241,8 @@ export function cleanLook(l) {
     is_active: l.is_active !== false,
     sort: int(l.sort, 0, 10000)
   };
+  if (l.tr !== undefined) out.tr = cleanTr(l.tr, ["name"], 60);
+  return out;
 }
 
 const upsert = (env, table, conflict, row) =>
@@ -277,6 +306,7 @@ export async function onRequestPost({ request, env }) {
         const img = str(body.image, 500);
         row.image = FILE_ID.test(img) || URL_OK.test(img) ? img : null;
       }
+      if (body.tr !== undefined) row.tr = cleanTr(body.tr, ["name"], 40);
       r = await upsert(env, "categories", "name", row);
     } else if (body.action === "deleteCategory") {
       const name = str(body.name, 40);
@@ -288,6 +318,7 @@ export async function onRequestPost({ request, env }) {
       if (!PID.test(id) || !name) return json({ error: "Stil ma'lumoti noto'g'ri" }, 400);
       const row = { id, name, is_open: body.open !== false, sort: int(body.sort, 0, 1000) };
       if (body.image !== undefined) row.image = cleanOne(body.image);
+      if (body.tr !== undefined) row.tr = cleanTr(body.tr, ["name"], 40);
       r = await upsert(env, "styles", "id", row);
     } else if (body.action === "deleteStyle") {
       const id = str(body.id, 40);

@@ -1,0 +1,5 @@
+Bu papka faqat admin paneldagi "fonni olib tashlash" vositasi uchun.
+
+- onnxruntime-web (ort.wasm.min.js, ort-wasm-simd-threaded.mjs/.wasm): MIT, Microsoft
+- u2netp.onnx: U^2-Net (small), Apache-2.0, Xuebin Qin va boshqalar. Fayl rembg loyihasi relizlaridan olingan
+  (https://github.com/danielgatis/rembg/releases/tag/v0.0.0)

@@ -3267,6 +3267,49 @@
 
     .tpl.edit .slot img {
       padding: 4px;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+
+    .tpl.edit .slot[data-fill] {
+      border-color: transparent;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .tpl.edit .slot[data-fill].sel {
+      border-color: var(--accent);
+    }
+
+    .rz {
+      position: absolute;
+      right: 2px;
+      bottom: 2px;
+      z-index: 2;
+      width: 30px;
+      height: 30px;
+      border: 3px solid var(--paper);
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: nwse-resize;
+      touch-action: none;
+    }
+
+    input[type="range"] {
+      padding: 0;
+      border: 0;
+      background: none;
+      accent-color: var(--accent);
+    }
+
+    .lk-modes {
+      margin-bottom: 12px;
+    }
+
+    #lkTools {
+      margin-top: 12px;
     }
 
     .lkgrid {
@@ -3372,6 +3415,38 @@
       min-height: 44px;
     }
 
+    .lk-grp {
+      margin: 10px 0 0 54px;
+    }
+
+    .lk-grp + .lk-grp {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    .lk-grp .lk-opts {
+      margin: 0;
+    }
+
+    .lk-lbl {
+      margin-bottom: 8px;
+      color: var(--soft);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .lk-opts .chip.sz {
+      justify-content: center;
+      min-width: 48px;
+    }
+
+    .lk-item.off .lk-grp {
+      opacity: 0.4;
+    }
+
     .dot {
       width: 14px;
       height: 14px;
@@ -3471,7 +3546,7 @@
   <div id="sheet2"></div>
   <div id="toast"></div>
 
-   <script>
+  <script>
     // ====== SOZLAMALAR (shu yerni o'zgartiring) ======
     const ADMIN_ID = 8730231344;                        // sizning Telegram ID'ingiz (@userinfobot dan oling)
     const ADMIN_USERNAME = "aest003"; // mijoz yozadigan akkaunt (@ belgisiz)
@@ -3993,7 +4068,23 @@
         "al.setDelQ": "Set o'chirilsinmi?",
         "al.hidden": "yashirin",
         "le.title": "Set yaratish",
-        "le.hint": "Joyni bosing, kiyim tanlang. Tizim shablonni o'zi tayyorlaydi.",
+        "lk.color": "Rang",
+        "lk.size": "Razmer",
+        "le.hint": "Bo'sh joyni bosib kiyim tanlang. Kiyimni barmoq bilan suring, burchagidagi nuqtadan tortib kattalashtiring yoki kichraytiring. O'zgarishlar faqat shu setga tegadi.",
+        "le.modeEdit": "Tahrirlash",
+        "le.modeView": "Ko'rinish",
+        "le.size": "Kiyim hajmi",
+        "le.dragHint": "Suring: joyi o'zgaradi. Burchakdagi nuqta: kattalashtiradi.",
+        "le.change": "Almashtirish",
+        "le.front": "Oldinga",
+        "le.back": "Orqaga",
+        "le.remove": "Olib tashlash",
+        "le.addSlot": "Qo'shish",
+        "le.reset": "Standart shablonga qaytarish",
+        "le.resetQ": "Hamma kiyim standart joyiga qaytarilsinmi?",
+        "le.pvCatalog": "Katalogda shunday ko'rinadi",
+        "le.pvPage": "Set sahifasida shunday ko'rinadi",
+        "le.pvEmpty": "Avval kamida bitta kiyim tanlang",
         "le.name": "Set nomi",
         "le.style": "Stil",
         "le.discount": "Butun setga chegirma, %",
@@ -4406,7 +4497,23 @@
         "al.setDelQ": "Удалить сет?",
         "al.hidden": "скрыт",
         "le.title": "Создание сета",
-        "le.hint": "Нажмите на место и выберите вещь. Шаблон соберётся сам.",
+        "lk.color": "Цвет",
+        "lk.size": "Размер",
+        "le.hint": "Нажмите на пустое место и выберите вещь. Двигайте вещь пальцем, тяните за точку в углу, чтобы изменить размер. Изменения касаются только этого сета.",
+        "le.modeEdit": "Редактор",
+        "le.modeView": "Просмотр",
+        "le.size": "Размер вещи",
+        "le.dragHint": "Двигайте, чтобы переместить. Точка в углу меняет размер.",
+        "le.change": "Заменить",
+        "le.front": "Вперёд",
+        "le.back": "Назад",
+        "le.remove": "Убрать",
+        "le.addSlot": "Добавить",
+        "le.reset": "Вернуть стандартный шаблон",
+        "le.resetQ": "Вернуть все вещи на стандартные места?",
+        "le.pvCatalog": "Так выглядит в каталоге",
+        "le.pvPage": "Так выглядит на странице сета",
+        "le.pvEmpty": "Сначала выберите хотя бы одну вещь",
         "le.name": "Название сета",
         "le.style": "Стиль",
         "le.discount": "Скидка на весь сет, %",
@@ -4819,7 +4926,23 @@
         "al.setDelQ": "Delete this set?",
         "al.hidden": "hidden",
         "le.title": "Create a set",
-        "le.hint": "Tap a spot and pick an item. The template builds itself.",
+        "lk.color": "Color",
+        "lk.size": "Size",
+        "le.hint": "Tap an empty spot and pick an item. Drag an item to move it, pull the corner dot to resize. Changes apply to this set only.",
+        "le.modeEdit": "Edit",
+        "le.modeView": "Preview",
+        "le.size": "Item size",
+        "le.dragHint": "Drag to move. The corner dot resizes.",
+        "le.change": "Replace",
+        "le.front": "Forward",
+        "le.back": "Backward",
+        "le.remove": "Remove",
+        "le.addSlot": "Add",
+        "le.reset": "Back to the default template",
+        "le.resetQ": "Put every item back in its default place?",
+        "le.pvCatalog": "How it looks in the catalog",
+        "le.pvPage": "How it looks on the set page",
+        "le.pvEmpty": "Pick at least one item first",
         "le.name": "Set name",
         "le.style": "Style",
         "le.discount": "Discount on the whole set, %",
@@ -6283,6 +6406,25 @@
 
     // ====== STILLAR VA SETLAR ======
     const SLOTS = ["top", "acc1", "acc2", "bottom", "shoes"];
+
+    // Standart shablon (foizda: chap, tepa, eni, bo'yi). Set o'z joylashuvini item.box bilan o'zgartira oladi.
+    const DEF_BOX = {
+      top: { x: 4, y: 3, w: 56, h: 42 },
+      acc1: { x: 62, y: 3, w: 34, h: 18 },
+      acc2: { x: 62, y: 23, w: 34, h: 24 },
+      bottom: { x: 6, y: 47, w: 48, h: 50 },
+      shoes: { x: 56, y: 61, w: 40, h: 36 }
+    };
+    const r1 = n => Math.round(n * 10) / 10;
+    const boxOk = b => Boolean(b) && ["x", "y", "w", "h"].every(k => typeof b[k] === "number" && isFinite(b[k]));
+    const clampBox = b => {
+      const w = Math.min(100, Math.max(5, b.w));
+      const h = Math.min(100, Math.max(5, b.h));
+      return { x: r1(Math.min(100 - w, Math.max(0, b.x))), y: r1(Math.min(100 - h, Math.max(0, b.y))), w: r1(w), h: r1(h) };
+    };
+    const boxOf = it => (boxOk(it.box) ? clampBox(it.box) : Object.assign({}, DEF_BOX[it.slot]));
+    const boxCss = b => `left:${b.x}%;top:${b.y}%;width:${b.w}%;height:${b.h}%;right:auto;bottom:auto`;
+
     const findLook = id => state.looks.find(l => l.id === id);
     const lookItems = l => (l.items || []).filter(it => findProduct(it.pid));
     const lookReady = l => l.active && l.items.length >= 2 && lookItems(l).length === l.items.length;
@@ -6311,7 +6453,7 @@
       const s = sel[it.pid];
       const v = findVariant(p, s.vid);
       const cut = cutOf(p, v);
-      return { slot: it.slot, src: cut || vimg(p, v), cut: Boolean(cut), on: s.on };
+      return { slot: it.slot, src: cut || vimg(p, v), cut: Boolean(cut), on: s.on, box: boxOk(it.box) ? clampBox(it.box) : null };
     });
 
     // Set narxi: har bir kiyim narxi (serverdagidek alohida yaxlitlanadi). Chegirma faqat to'liq setga.
@@ -6337,7 +6479,7 @@
 
     const tplHTML = (cells, cls) => `
       <div class="tpl ${cls || ""}">${cells.map(c => `
-        <div class="slot s-${c.slot}${c.on === false ? " off" : ""}" data-slot="${c.slot}" data-src="${esc(c.src || "")}">${c.src ? `<img class="${c.cut ? "" : "nocut"}" src="${esc(imgSrc(c.src))}" alt="">` : ""}</div>`).join("")}
+        <div class="slot s-${c.slot}${c.on === false ? " off" : ""}" data-slot="${c.slot}" data-src="${esc(c.src || "")}"${c.box ? ` style="${boxCss(c.box)}"` : ""}>${c.src ? `<img class="${c.cut ? "" : "nocut"}" src="${esc(imgSrc(c.src))}" alt="">` : ""}</div>`).join("")}
       </div>`;
 
     // Rang almashganda rasm silliq (xira bo'lib) almashadi
@@ -6367,11 +6509,11 @@
       });
     };
 
-    const lookCard = l => {
+    const lookCard = (l, inert) => {
       const sel = lookSelDefault(l);
       const pr = lookPrice(l, sel);
       return `
-        <div class="lkcard" data-act="openLook" data-v="${esc(l.id)}">
+        <div class="lkcard"${inert ? "" : ` data-act="openLook" data-v="${esc(l.id)}"`}>
           ${tplHTML(lookCells(l, sel))}
           <b>${esc(l.name)}</b>
           <span class="pr">${pr.full ? `<s>${money(pr.orig)}</s> ` : ""}${money(pr.price)}${pr.full ? ` <i class="lk-badge">−${l.discount}%</i>` : ""}</span>
@@ -6389,7 +6531,7 @@
             <button class="icon-btn" data-act="styleBack" aria-label="${attr("common.back")}">${IC.back}</button>
             <h2>${esc(cur.name)}</h2>
           </div>
-          ${list.length ? `<div class="lkgrid">${list.map(lookCard).join("")}</div>` : `<div class="empty">${t("lk.noSets")}</div>`}`;
+          ${list.length ? `<div class="lkgrid">${list.map(l => lookCard(l)).join("")}</div>` : `<div class="empty">${t("lk.noSets")}</div>`}`;
       }
       if (!open.length) {
         return `<h2>${t("lk.title")}</h2><div class="empty">${TREE}${state.loading ? t("common.loading") : t("lk.empty")}</div>`;
@@ -6423,7 +6565,7 @@
           : "";
         const sizes = p.sizes.map(z => {
           const off = stockOf(v, z) === 0;
-          return `<button class="chip${z === s.size ? " on" : ""}${off ? " off" : ""}" data-act="lkSize" data-v="${esc(it.pid)}:${esc(z)}"${off ? " disabled" : ""}>${esc(z)}</button>`;
+          return `<button class="chip sz${z === s.size ? " on" : ""}${off ? " off" : ""}" data-act="lkSize" data-v="${esc(it.pid)}:${esc(z)}"${off ? " disabled" : ""}>${esc(z)}</button>`;
         }).join("");
 
         return `
@@ -6433,7 +6575,8 @@
               <div class="grow"><b>${esc(p.name)}</b><p class="sub">${esc(t("lk.slot." + it.slot))} · ${money(unit)}</p></div>
               <button class="link" data-act="lkOnly" data-v="${esc(it.pid)}">${t("lk.only")}</button>
             </div>
-            ${colors || sizes ? `<div class="lk-opts">${colors}${sizes}</div>` : ""}
+            ${colors ? `<div class="lk-grp"><div class="lk-lbl">${t("lk.color")}</div><div class="lk-opts">${colors}</div></div>` : ""}
+            ${sizes ? `<div class="lk-grp"><div class="lk-lbl">${t("lk.size")}</div><div class="lk-opts">${sizes}</div></div>` : ""}
           </div>`;
       }).join("");
     };
@@ -7381,13 +7524,16 @@
 
     const lkSlotItem = slot => state.lk.look.items.find(it => it.slot === slot);
 
-    const lkCells = () => SLOTS.map(sl => {
-      const it = lkSlotItem(sl);
-      const p = it ? findProduct(it.pid) : null;
-      const v = p ? defVar(p, it.vid) : null;
-      const cut = p ? cutOf(p, v) : "";
-      return { slot: sl, src: p ? cut || vimg(p, v) : "", cut: Boolean(cut) };
-    });
+    const lkCells = () => {
+      const empty = SLOTS.filter(sl => !lkSlotItem(sl)).map(sl => ({ slot: sl, src: "", cut: false, box: null }));
+      const filled = state.lk.look.items.map(it => {
+        const p = findProduct(it.pid);
+        const v = p ? defVar(p, it.vid) : null;
+        const cut = p ? cutOf(p, v) : "";
+        return { slot: it.slot, src: p ? cut || vimg(p, v) : "", cut: Boolean(cut), box: boxOk(it.box) ? clampBox(it.box) : null };
+      });
+      return empty.concat(filled);
+    };
 
     const lkPickList = () => {
       const k = state.lk;
@@ -7409,8 +7555,58 @@
     const lkBodyHTML = () => {
       const k = state.lk;
       const l = k.look;
-      const tpl = `<div class="tpl edit">${lkCells().map(c => `
-        <div class="slot s-${c.slot}${k.pick === c.slot ? " sel" : ""}" data-act="lkSlot" data-v="${c.slot}" data-src="${esc(c.src)}">${c.src ? `<img class="${c.cut ? "" : "nocut"}" src="${esc(imgSrc(c.src))}" alt="">` : esc(t("lk.slot." + c.slot))}</div>`).join("")}</div>`;
+      const view = k.mode === "view";
+      const modes = `
+        <div class="chips tight lk-modes">
+          <button class="chip${view ? "" : " on"}" data-act="lkMode" data-v="edit">${t("le.modeEdit")}</button>
+          <button class="chip${view ? " on" : ""}" data-act="lkMode" data-v="view">${t("le.modeView")}</button>
+        </div>`;
+
+      const tpl = `<div class="tpl edit">${lkCells().map(c => {
+        const sel = k.sel === c.slot;
+        const cls = `slot s-${c.slot}${sel || k.pick === c.slot ? " sel" : ""}`;
+        const st = c.box ? ` style="${boxCss(c.box)}"` : "";
+        if (!c.src) {
+          return `<div class="${cls}" data-act="lkSlot" data-v="${c.slot}"${st}>${esc(t("lk.slot." + c.slot))}</div>`;
+        }
+        return `<div class="${cls}" data-act="lkSlot" data-v="${c.slot}" data-fill="1" data-src="${esc(c.src)}"${st}><img class="${c.cut ? "" : "nocut"}" src="${esc(imgSrc(c.src))}" alt="">${sel ? '<i class="rz" aria-hidden="true"></i>' : ""}</div>`;
+      }).join("")}</div>`;
+
+      const selIt = k.sel ? lkSlotItem(k.sel) : null;
+      const selP = selIt ? findProduct(selIt.pid) : null;
+      let tools = "";
+      if (selIt && selP) {
+        const d = DEF_BOX[selIt.slot];
+        const maxS = Math.floor(Math.min(250, 10000 / Math.max(d.w, d.h)));
+        const cur = Math.min(maxS, Math.max(30, Math.round(boxOf(selIt).w / d.w * 100)));
+        tools = `
+          <div class="card" id="lkTools">
+            <div class="sec">${esc(selP.name)} · ${esc(t("lk.slot." + selIt.slot))}</div>
+            <label>${t("le.size")}: <b id="lkScaleVal">${cur}%</b></label>
+            <input type="range" id="lk_scale" min="30" max="${maxS}" value="${cur}">
+            <p class="sub">${t("le.dragHint")}</p>
+            <div class="chips tight" style="flex-wrap:wrap">
+              <button class="chip" data-act="lkChange">${t("le.change")}</button>
+              <button class="chip" data-act="lkFront">${t("le.front")}</button>
+              <button class="chip" data-act="lkBack">${t("le.back")}</button>
+              <button class="chip" data-act="lkClear" data-v="${selIt.slot}">${t("le.remove")}</button>
+            </div>
+          </div>`;
+      }
+      const emptySlots = SLOTS.filter(sl => !lkSlotItem(sl));
+      const adds = emptySlots.length
+        ? `<div class="chips tight" style="flex-wrap:wrap;margin-top:10px">${emptySlots.map(sl => `<button class="chip" data-act="lkSlot" data-v="${sl}">+ ${esc(t("lk.slot." + sl))}</button>`).join("")}</div>`
+        : "";
+      const hasLayout = l.items.some(it => boxOk(it.box));
+      const reset = hasLayout ? `<button type="button" class="link" style="margin-top:8px" data-act="lkReset">${t("le.reset")}</button>` : "";
+
+      const preview = lookItems(l).length
+        ? `
+          <div class="sec">${t("le.pvCatalog")}</div>
+          <div class="lkgrid">${lookCard(l, true)}</div>
+          <div class="sec" style="margin-top:16px">${t("le.pvPage")}</div>
+          <div id="lkPv">${tplHTML(lookCells(l, lookSelDefault(l)))}</div>`
+        : `<p class="sub">${t("le.pvEmpty")}</p>`;
 
       const picker = k.pick
         ? `<div class="card">
@@ -7438,9 +7634,13 @@
       const styles = state.styles.map(s => `<button class="chip${s.id === l.styleId ? " on" : ""}" data-act="lkStyle" data-v="${esc(s.id)}">${esc(s.name)}</button>`).join("");
 
       return `
-        <p class="sub">${t("le.hint")}</p>
+        ${modes}
+        ${view ? `<div class="card">${preview}</div>` : `<p class="sub">${t("le.hint")}</p>
         ${tpl}
-        ${picker}
+        ${adds}
+        ${reset}
+        ${tools}
+        ${picker}`}
         <div class="card">
           <label>${t("le.name")}</label>
           <input id="lk_name" maxlength="60" value="${esc(l.name)}">
@@ -7486,6 +7686,152 @@
         box.innerHTML = lkBodyHTML();
       }
     };
+
+    // ----- Set shablonini sudrab joylash (admin) -----
+    const lkDrag = { on: false, mode: "", slot: "", pid: -1, sx: 0, sy: 0, b0: null, rect: null, moved: false, swallow: false };
+
+    const lkApplyBox = (slot, b) => {
+      const el = document.querySelector("#lkEdBox .tpl.edit .s-" + slot);
+      if (!el) {
+        return;
+      }
+      el.style.left = b.x + "%";
+      el.style.top = b.y + "%";
+      el.style.width = b.w + "%";
+      el.style.height = b.h + "%";
+      el.style.right = "auto";
+      el.style.bottom = "auto";
+    };
+
+    const lkSyncScale = it => {
+      const sl = $("lk_scale");
+      const d = DEF_BOX[it.slot];
+      if (!sl || !d) {
+        return;
+      }
+      const pct = Math.round(boxOf(it).w / d.w * 100);
+      sl.value = pct;
+      const val = $("lkScaleVal");
+      if (val) {
+        val.textContent = pct + "%";
+      }
+    };
+
+    const lkScaleTo = pct => {
+      const k = state.lk;
+      const it = k && k.sel ? lkSlotItem(k.sel) : null;
+      if (!it) {
+        return;
+      }
+      const d = DEF_BOX[it.slot];
+      const b = boxOf(it);
+      const sc = Math.max(0.3, pct / 100);
+      const w = d.w * sc;
+      const h = d.h * sc;
+      it.box = clampBox({ x: b.x + b.w / 2 - w / 2, y: b.y + b.h / 2 - h / 2, w, h });
+      lkApplyBox(it.slot, it.box);
+      lkMark();
+      const val = $("lkScaleVal");
+      if (val) {
+        val.textContent = Math.round(it.box.w / d.w * 100) + "%";
+      }
+    };
+
+    document.addEventListener("pointerdown", e => {
+      const k = state.lk;
+      if (state.tab !== "ledit" || !k || k.mode === "view" || !e.target.closest) {
+        return;
+      }
+      const sl = e.target.closest(".tpl.edit .slot[data-fill]");
+      if (!sl || (e.pointerType === "mouse" && e.button !== 0)) {
+        return;
+      }
+      const it = lkSlotItem(sl.dataset.v);
+      if (!it) {
+        return;
+      }
+      Object.assign(lkDrag, {
+        on: true,
+        mode: e.target.closest(".rz") ? "rz" : "mv",
+        slot: it.slot,
+        pid: e.pointerId,
+        sx: e.clientX,
+        sy: e.clientY,
+        b0: boxOf(it),
+        rect: sl.closest(".tpl").getBoundingClientRect(),
+        moved: false
+      });
+      try {
+        sl.setPointerCapture(e.pointerId);
+      } catch (err) {}
+    });
+
+    document.addEventListener("pointermove", e => {
+      if (!lkDrag.on || e.pointerId !== lkDrag.pid || !lkDrag.rect.width) {
+        return;
+      }
+      const dx = e.clientX - lkDrag.sx;
+      const dy = e.clientY - lkDrag.sy;
+      if (!lkDrag.moved && Math.abs(dx) + Math.abs(dy) < 5) {
+        return;
+      }
+      const it = state.lk ? lkSlotItem(lkDrag.slot) : null;
+      if (!it) {
+        return;
+      }
+      lkDrag.moved = true;
+      e.preventDefault();
+      const px = dx / lkDrag.rect.width * 100;
+      const py = dy / lkDrag.rect.height * 100;
+      const b0 = lkDrag.b0;
+      const d = DEF_BOX[it.slot];
+      if (lkDrag.mode === "rz") {
+        const maxS = Math.min((100 - b0.x) / d.w, (100 - b0.y) / d.h, 2.5);
+        const sc = Math.min(maxS, Math.max(0.3, b0.w / d.w + (px / d.w + py / d.h) / 2));
+        it.box = clampBox({ x: b0.x, y: b0.y, w: d.w * sc, h: d.h * sc });
+      } else {
+        it.box = clampBox({ x: b0.x + px, y: b0.y + py, w: b0.w, h: b0.h });
+      }
+      lkApplyBox(it.slot, it.box);
+      lkSyncScale(it);
+    });
+
+    const lkDragEnd = e => {
+      if (!lkDrag.on || (e && e.pointerId !== lkDrag.pid)) {
+        return;
+      }
+      lkDrag.on = false;
+      if (lkDrag.moved || lkDrag.mode === "rz") {
+        lkDrag.swallow = true;
+        setTimeout(() => {
+          lkDrag.swallow = false;
+        }, 150);
+      }
+      const k = state.lk;
+      const it = k && lkDrag.moved ? lkSlotItem(lkDrag.slot) : null;
+      if (!it) {
+        return;
+      }
+      lkMark();
+      const a = k.look.items;
+      let need = false;
+      if (a[a.length - 1] !== it) {
+        a.splice(a.indexOf(it), 1);
+        a.push(it);
+        need = true;
+      }
+      if (k.sel !== it.slot) {
+        k.sel = it.slot;
+        k.pick = null;
+        need = true;
+      }
+      if (need) {
+        lkRender();
+      }
+    };
+
+    document.addEventListener("pointerup", lkDragEnd);
+    document.addEventListener("pointercancel", lkDragEnd);
 
     const lookEditView = () => {
       const k = state.lk;
@@ -9053,7 +9399,7 @@
           toast(t("al.needStyle"));
           return;
         }
-        state.lk = { isNew: true, dirty: false, pick: null, q: "", saving: false,
+        state.lk = { isNew: true, dirty: false, pick: null, sel: null, mode: "edit", q: "", saving: false,
           look: { id: genId("l"), styleId: state.styles[0].id, name: "", discount: 0, items: [], active: true } };
         go("ledit");
       },
@@ -9062,20 +9408,37 @@
         if (!l) {
           return;
         }
-        state.lk = { isNew: false, dirty: false, pick: null, q: "", saving: false, look: JSON.parse(JSON.stringify(l)) };
+        state.lk = { isNew: false, dirty: false, pick: null, sel: null, mode: "edit", q: "", saving: false, look: JSON.parse(JSON.stringify(l)) };
         go("ledit");
       },
       lkSlot: v => {
+        if (lkDrag.swallow) {
+          lkDrag.swallow = false;
+          return;
+        }
         readLk();
-        state.lk.pick = state.lk.pick === v ? null : v;
-        state.lk.q = "";
+        const k = state.lk;
+        if (lkSlotItem(v)) {
+          k.sel = k.sel === v ? null : v;
+          k.pick = null;
+        } else {
+          k.pick = k.pick === v ? null : v;
+          k.sel = null;
+        }
+        k.q = "";
         lkRender();
       },
       lkPickP: v => {
         const k = state.lk;
         readLk();
+        const old = lkSlotItem(k.pick);
         k.look.items = k.look.items.filter(it => it.slot !== k.pick && it.pid !== v);
-        k.look.items.push({ pid: v, slot: k.pick, vid: null });
+        const ni = { pid: v, slot: k.pick, vid: null };
+        if (old && boxOk(old.box)) {
+          ni.box = old.box;
+        }
+        k.look.items.push(ni);
+        k.sel = k.pick;
         k.pick = null;
         lkMark();
         lkRender();
@@ -9084,7 +9447,54 @@
         readLk();
         state.lk.look.items = state.lk.look.items.filter(it => it.slot !== v);
         state.lk.pick = null;
+        state.lk.sel = null;
         lkMark();
+        lkRender();
+      },
+      lkChange: () => {
+        readLk();
+        state.lk.pick = state.lk.sel;
+        state.lk.q = "";
+        lkRender();
+      },
+      lkFront: () => {
+        const k = state.lk;
+        const it = k.sel ? lkSlotItem(k.sel) : null;
+        if (!it) {
+          return;
+        }
+        readLk();
+        k.look.items.splice(k.look.items.indexOf(it), 1);
+        k.look.items.push(it);
+        lkMark();
+        lkRender();
+      },
+      lkBack: () => {
+        const k = state.lk;
+        const it = k.sel ? lkSlotItem(k.sel) : null;
+        if (!it) {
+          return;
+        }
+        readLk();
+        k.look.items.splice(k.look.items.indexOf(it), 1);
+        k.look.items.unshift(it);
+        lkMark();
+        lkRender();
+      },
+      lkReset: () => {
+        ask(t("le.resetQ"), () => {
+          readLk();
+          state.lk.look.items.forEach(it => {
+            delete it.box;
+          });
+          lkMark();
+          lkRender();
+        });
+      },
+      lkMode: v => {
+        readLk();
+        state.lk.mode = v === "view" ? "view" : "edit";
+        state.lk.pick = null;
         lkRender();
       },
       lkColor: v => {
@@ -9976,6 +10386,8 @@
         if (hex) {
           hex.value = el.value;
         }
+      } else if (el.id === "lk_scale") {
+        lkScaleTo(Number(el.value));
       } else if (el.id === "ad_q") {
         state.adQ = el.value;
         $("adList").innerHTML = adminRowsHTML();

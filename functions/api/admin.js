@@ -167,7 +167,19 @@ function cleanPromo(p) {
   return out;
 }
 
-function cleanLook(l) {
+// Set shablonidagi kiyim joylashuvi (foizda). Noto'g'ri bo'lsa null: standart shablon ishlatiladi.
+function cleanBox(b) {
+  if (!b || typeof b !== "object") return null;
+  const n = k => (typeof b[k] === "number" ? b[k] : NaN);
+  const x = n("x"), y = n("y"), w = n("w"), h = n("h");
+  if (![x, y, w, h].every(Number.isFinite)) return null;
+  const W = Math.min(100, Math.max(5, w));
+  const H = Math.min(100, Math.max(5, h));
+  const r = v => Math.round(v * 10) / 10;
+  return { x: r(Math.min(100 - W, Math.max(0, x))), y: r(Math.min(100 - H, Math.max(0, y))), w: r(W), h: r(H) };
+}
+
+export function cleanLook(l) {
   if (!l || typeof l !== "object") return null;
 
   const id = str(l.id, 40);
@@ -188,7 +200,8 @@ function cleanLook(l) {
 
     slots.add(slot);
     pids.add(pid);
-    items.push({ pid, slot, vid: vid || null });
+    const box = cleanBox(x && x.box);
+    items.push(box ? { pid, slot, vid: vid || null, box } : { pid, slot, vid: vid || null });
   }
   if (items.length < 2) return null;
 
